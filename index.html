@@ -1,11 +1,24 @@
 <!DOCTYPE html>
-<!-- Kage source: MIT License, Copyright (c) 2026 Meng To. See LICENSE and ASSET-LICENSES.md. -->
+<!-- Original scene engine: MIT License, Copyright (c) 2026 Meng To. See LICENSE and ASSET-LICENSES.md. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Revoltz — Software we build. Websites we make.</title>
-<meta name="description" content="Revoltz builds DineTap, ClinicTap, websites and practical AI automation for Indian businesses. Explore the five-chapter experience.">
+<meta name="description" content="Revoltz builds QR ordering, clinic booking, websites and practical AI automation for Indian businesses, helping customers reach you and everyday work run smoother.">
+<link rel="canonical" href="https://revoltz-ai.github.io/Revoltz/">
+<meta property="og:title" content="Revoltz — Software and websites for Indian businesses">
+<meta property="og:description" content="QR ordering for cafes, simpler clinic booking, websites and practical AI automation. Built in India to help customers reach you and work run smoother.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://revoltz-ai.github.io/Revoltz/">
+<meta property="og:image" content="https://revoltz-ai.github.io/Revoltz/revoltz-assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="REVOLTZ over its illuminated city headquarters at night">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Revoltz — Software and websites for Indian businesses">
+<meta name="twitter:description" content="QR ordering for cafes, simpler clinic booking, websites and practical AI automation. Built in India to help customers reach you and work run smoother.">
+<meta name="twitter:image" content="https://revoltz-ai.github.io/Revoltz/revoltz-assets/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305070a'/%3E%3Ccircle cx='16' cy='17' r='8' fill='%23c4f078'/%3E%3Crect x='4' y='8' width='24' height='2.6' fill='%23dfe7e0'/%3E%3Crect x='7' y='13' width='18' height='2' fill='%23dfe7e0'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="revoltz-assets/fonts.css">
 <style>
@@ -41,6 +54,7 @@ body.is-locked{ overflow:hidden; height:100vh; }
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid #c4f078;outline-offset:5px;background-color:rgba(196,240,120,.14);}
 
 /* ============================================================= layers */
 #gl{
@@ -60,7 +74,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ============================================================= type */
 .eyebrow{
-  font-size:10px; font-weight:500; letter-spacing:.22em; text-transform:uppercase;
+  font-size:12px; font-weight:500; letter-spacing:.22em; text-transform:uppercase;
   color:var(--bone-dim); text-shadow:0 1px 16px rgba(3,6,8,.9);
 }
 .jp{ font-family:'NotoJP','Onest',sans-serif; font-weight:400; }
@@ -143,7 +157,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .brand svg{ width:34px; height:34px; display:block; }
 .brand-tx{ display:flex; flex-direction:column; line-height:1; gap:3px; }
 .brand-tx b{ font-size:12px; font-weight:500; letter-spacing:.26em; }
-.brand-tx i{ font-style:normal; font-size:8px; letter-spacing:.34em; color:var(--muted); }
+.brand-tx i{ font-style:normal; font-size:11px; letter-spacing:.28em; color:var(--bone-dim); }
 .nav-links{ display:flex; gap:clamp(18px,2.6vw,46px); margin-left:auto; }
 .nav-link{
   position:relative; font-size:11px; font-weight:500; letter-spacing:.2em; text-transform:uppercase;
@@ -182,7 +196,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(14px,2.4vw,40px);
   border-top:1px solid var(--line-soft); padding-top:18px;
 }
-.chip{ display:flex; gap:14px; align-items:flex-start; cursor:pointer; }
+.chip{ display:flex; gap:14px; align-items:flex-start; }
 .chip .num{ line-height:1; flex:0 0 auto; transition:color .4s, transform .5s var(--ease-out); }
 .chip .tx{ min-width:0; padding-top:3px; }
 .chip b{ display:block; font-size:10px; font-weight:500; letter-spacing:.2em; text-transform:uppercase;
@@ -190,9 +204,6 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   text-shadow:0 1px 16px rgba(3,6,8,.9); }
 .chip p{ margin:0; font-size:11px; line-height:1.5; color:#7d8781; max-width:22ch;
   transition:color .4s; }
-.chip:hover .num{ color:var(--ember); transform:translate3d(0,-2px,0); }
-.chip:hover b{ color:var(--bone); }
-.chip:hover p{ color:var(--bone-dim); }
 .chip.on .num{ color:var(--ember); }
 .chip.on b{ color:var(--bone); }
 /* the floating chapter preview carried over the hero */
@@ -270,7 +281,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 
 /* — chapter II: pathways cards */
 .cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(10px,1.4vw,22px); align-items:start; }
-.card{ position:relative; cursor:pointer; }
+.card{ position:relative; }
 .card:nth-child(1){ transform:translateY(0); }
 .card:nth-child(2){ transform:translateY(clamp(26px,5vw,74px)); }
 .card:nth-child(3){ transform:translateY(clamp(52px,10vw,148px)); }
@@ -282,7 +293,6 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   outline:1px solid var(--line-soft); outline-offset:-1px;
   transition:outline-color .5s var(--ease);
 }
-.card:hover .card-fr{ outline-color:rgba(223,231,224,.30); }
 .card:nth-child(1) .card-fr{
   background:
     linear-gradient(180deg,rgba(3,6,9,.04) 36%,rgba(3,6,9,.72) 100%),
@@ -333,7 +343,6 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .card-lab .jp{ font-size:11px; letter-spacing:.3em; color:rgba(223,231,224,.62); }
 .card-ar{ position:absolute; top:14px; right:14px; z-index:2; width:26px; height:26px;
   opacity:0; transform:translate3d(-4px,4px,0); transition:.5s var(--ease-out); }
-.card:hover .card-ar{ opacity:1; transform:none; }
 .card-meta{ display:flex; justify-content:space-between; margin-top:12px;
   font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
 
@@ -346,22 +355,18 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   grid-template-columns:64px minmax(0,1.05fr) minmax(0,1.25fr) 86px;
   gap:clamp(14px,2.4vw,40px);
   padding:clamp(20px,2.4vw,30px) 0; border-bottom:1px solid var(--line-soft);
-  cursor:pointer; transition:padding .5s var(--ease-out);
+  transition:padding .5s var(--ease-out);
 }
 .les::before{ content:''; position:absolute; left:calc(var(--pad) * -1); right:0; top:0; bottom:0;
   background:linear-gradient(90deg, rgba(224,35,28,.09), transparent 46%);
   opacity:0; transition:opacity .55s var(--ease); pointer-events:none; }
-.les:hover::before{ opacity:1; }
-.les:hover{ padding-left:clamp(8px,1.2vw,18px); }
 .les .k{ font-size:11px; letter-spacing:.16em; color:var(--muted); font-variant-numeric:tabular-nums; transition:color .4s; }
-.les:hover .k{ color:var(--vermilion); }
 .les h3{ font-size:clamp(16px,1.5vw,23px); font-weight:400; letter-spacing:-.005em; }
 .les h3 em{ font-style:normal; font-family:'NotoJP',sans-serif; font-size:.72em; color:var(--muted); margin-left:12px; letter-spacing:.24em; }
 .les p{ margin:0; font-size:13px; line-height:1.6; color:#909b95; text-shadow:0 1px 16px rgba(3,6,8,.92); }
 .les .t{ text-align:right; font-size:11px; letter-spacing:.14em; color:#8b958f; font-variant-numeric:tabular-nums; text-shadow:0 1px 16px rgba(3,6,8,.92); }
 .les .bar{ position:absolute; left:0; bottom:-1px; height:1px; width:100%; background:var(--vermilion);
   transform:scaleX(0); transform-origin:left; transition:transform .7s var(--ease-out); }
-.les:hover .bar{ transform:scaleX(1); }
 
 /* — chapter IV: eternity */
 .fin{ min-height:100svh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
@@ -371,7 +376,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .cta{
   position:relative; display:inline-flex; align-items:center; gap:14px; margin-top:44px;
   padding:17px 30px; border:1px solid var(--line); border-radius:100px; overflow:hidden;
-  font-size:11px; font-weight:500; letter-spacing:.22em; text-transform:uppercase;
+  font-size:13px; font-weight:500; letter-spacing:.18em; text-transform:uppercase;
   transition:color .45s var(--ease), border-color .45s;
 }
 .cta i{ position:absolute; inset:0; background:var(--bone); transform:translate3d(0,101%,0);
@@ -386,7 +391,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   border-top:1px solid var(--line-soft); }
 .foot-grid,.foot-base{ position:relative; }
 .foot-grid{ display:grid; grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,.6fr)); gap:clamp(22px,4vw,60px); }
-.foot h4{ margin:0 0 16px; font-size:10px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); }
+.foot h3{ margin:0 0 16px; font-size:10px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); }
 .foot ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
 .foot li a{ font-size:13px; color:#8f9a93; transition:color .35s; }
 .foot li a:hover{ color:var(--bone); }
@@ -549,7 +554,6 @@ body[data-layout-curriculum="b"] .les{
 body[data-layout-curriculum="b"] .les:nth-child(-n+2){ grid-column:span 3; }
 body[data-layout-curriculum="b"] .les:nth-child(n+3){ grid-column:span 2; }
 body[data-layout-curriculum="b"] .les::before{ left:0; background:linear-gradient(145deg,rgba(224,35,28,.13),transparent 58%); }
-body[data-layout-curriculum="b"] .les:hover{ padding-left:32px; }
 body[data-layout-curriculum="b"] .les h3{ font-size:clamp(20px,2vw,30px); }
 body[data-layout-curriculum="b"] .les p{ display:block; max-width:34ch; }
 body[data-layout-curriculum="b"] .les .t{ text-align:left; margin-top:auto; }
@@ -586,7 +590,7 @@ body[data-layout-footer="b"] .foot-grid > div:nth-child(n+3){
 body[data-layout-footer="b"] .foot-base{ display:grid; grid-template-columns:1fr auto 1fr; }
 body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 
-/* The city silhouettes use Kage's fixed foreground host and chapter staging. */
+/* The city silhouettes use the fixed foreground host and chapter staging. */
 .fg{position:absolute;inset:0;z-index:3;overflow:visible;pointer-events:none}
 .sec,.foot{overflow-x:clip;overflow-y:visible}
 #fg-sky{position:fixed;left:0;top:0;width:0;height:0;z-index:52;pointer-events:none}
@@ -637,7 +641,6 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 
   body[data-layout-curriculum="b"] .cur{ grid-template-columns:1fr; }
   body[data-layout-curriculum="b"] .les:nth-child(n){ grid-column:auto; min-height:0; padding:20px; }
-  body[data-layout-curriculum="b"] .les:hover{ padding-left:20px; }
 
   body[data-layout-closing="b"] .fin{ display:flex; align-items:center; text-align:center; gap:0; }
   body[data-layout-closing="b"] .fin .eyebrow{ margin:0 0 26px; }
@@ -668,10 +671,10 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   [data-rv]{ opacity:1 !important; transform:none !important; }
   .mask-line > span,.word{ opacity:1 !important; transform:none !important; }
 }
-/* Revoltz additions preserve Kage's scene, rails, and chapter layouts. */
+/* City additions preserve the scene, rails, and chapter layouts. */
 .hero-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:24px;position:relative;z-index:20}
 .hero-actions .cta{margin:0;padding:12px 20px;border:1px solid var(--vermilion);color:var(--vermilion);min-height:44px}
-.hero-actions .arrowlink{margin:0;min-height:44px;display:inline-flex;align-items:center}
+.hero-actions .arrowlink{margin:0;min-height:44px;display:inline-flex;align-items:center;font-size:13px;letter-spacing:.18em}
 .clinic-intro{padding-bottom:clamp(22px,4vw,48px)}
 .clinic-intro .arrowlink{display:inline-flex;margin-top:14px;color:var(--vermilion)}
 .pricing-scene{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,900px);gap:20px;text-align:left;z-index:2}
@@ -700,6 +703,18 @@ body[data-layout-closing="b"] .fin .eyebrow{grid-row:1;align-self:start;transfor
 .city-foreground .city-edge--right{left:auto;right:-4vw;transform:scaleX(-1);height:55vh;opacity:.55}
 @media(max-width:820px){.city-foreground .city-edge{width:12vw;opacity:.4}}
 </style>
+<noscript><style>
+  #pre,#gl,#grain,.nav-burger,.peek-play{display:none!important}
+  [data-rv],.word,.mask-line>span{opacity:1!important;transform:none!important}
+  .hero,#gate,#pathways,#lessons,#eternity{background-size:cover;background-position:center;background-repeat:no-repeat}
+  .hero{background-image:linear-gradient(90deg,rgba(5,7,10,.56),rgba(5,7,10,.18)),url('revoltz-assets/generated/city-hero.svg')}
+  #gate{background-image:linear-gradient(90deg,rgba(5,7,10,.79),rgba(5,7,10,.28)),url('revoltz-assets/generated/city-cafe.svg')}
+  #pathways{background-image:linear-gradient(90deg,rgba(5,7,10,.7),rgba(5,7,10,.2)),url('revoltz-assets/generated/city-clinic.svg')}
+  #lessons{background-image:linear-gradient(90deg,rgba(5,7,10,.76),rgba(5,7,10,.32)),url('revoltz-assets/generated/city-studio.svg')}
+  #eternity{background-image:linear-gradient(90deg,rgba(5,7,10,.7),rgba(5,7,10,.24)),url('revoltz-assets/generated/city-roof.svg')}
+  .word-fb{display:block;position:absolute;left:0;right:0;bottom:16%;z-index:1;font:600 clamp(45px,13vw,210px)/.78 'Onest',system-ui,sans-serif;letter-spacing:-.035em;text-align:center;pointer-events:none;color:#dfe7e0}
+  @media(max-width:820px){.nav-links{position:absolute;top:var(--nav-h);left:0;right:0;bottom:auto;width:100%;padding:10px var(--pad);display:flex;flex-direction:row;flex-wrap:wrap;gap:8px 20px;transform:none;opacity:1;visibility:visible;pointer-events:auto;background:#05070a;border:0}.nav-links .nav-link{width:auto;padding:6px 0;border:0;font-size:12px}.nav-links .alt{display:none}.hero-top{padding-top:calc(var(--nav-h) + 92px)}}
+</style></noscript>
 </head>
 <body data-layout-hero="b" data-layout-story="b" data-layout-gallery="b"
       data-layout-curriculum="b" data-layout-closing="b" data-layout-footer="b">
@@ -765,13 +780,13 @@ body[data-layout-closing="b"] .fin .eyebrow{grid-row:1;align-self:start;transfor
   <div class="hero-foot">
     <div class="hero-cue" data-rv="fade"><span>Scroll to enter</span><span class="track"><i></i></span></div>
     <div class="chapters" id="chips">
-      <div class="chip" data-chip="0" data-rv="up" data-cursor><span class="num">01</span>
+      <div class="chip" data-chip="0" data-rv="up"><span class="num">01</span>
         <span class="tx"><b>DineTap</b><p>QR menus and table ordering.</p></span></div>
-      <div class="chip" data-chip="1" data-rv="up" data-cursor><span class="num">02</span>
+      <div class="chip" data-chip="1" data-rv="up"><span class="num">02</span>
         <span class="tx"><b>ClinicTap</b><p>Simpler clinic appointments.</p></span></div>
-      <div class="chip" data-chip="2" data-rv="up" data-cursor><span class="num">03</span>
+      <div class="chip" data-chip="2" data-rv="up"><span class="num">03</span>
         <span class="tx"><b>Websites</b><p>Your business, on the web.</p></span></div>
-      <div class="chip" data-chip="3" data-rv="up" data-cursor><span class="num">04</span>
+      <div class="chip" data-chip="3" data-rv="up"><span class="num">04</span>
         <span class="tx"><b>Pricing</b><p>Simple, visible prices.</p></span></div>
     </div>
   </div>
@@ -812,9 +827,9 @@ body[data-layout-closing="b"] .fin .eyebrow{grid-row:1;align-self:start;transfor
   <div class="sec-head" data-rv="fade"><span class="k"><b>02</b> — ClinicTap</span><span class="rule"></span><span class="k">EARLY ACCESS</span></div>
   <div class="cur-head clinic-intro"><h2 class="display h-sec" data-rv="up">A clearer day at the clinic.</h2><p class="body-lg" data-rv="up">Simpler appointment booking for clinics. ClinicTap is in early access; join the waitlist to hear when it is ready.</p><a class="arrowlink" data-wa href="https://wa.me/917709921427" data-cursor>Join the waitlist ↗</a></div>
   <div class="cards" id="cards">
-    <article class="card" data-rv="up" data-view="0" data-cursor><div class="card-fr" data-frame><span class="card-ar">01 ↗</span><div class="card-lab"><b>Book</b><span>01 / 03</span></div></div><div class="card-meta"><span>Choose a time</span><span>CLINICTAP</span></div></article>
-    <article class="card" data-rv="up" data-view="1" data-cursor><div class="card-fr" data-frame><span class="card-ar">02 ↗</span><div class="card-lab"><b>Confirm</b><span>02 / 03</span></div></div><div class="card-meta"><span>Keep the schedule clear</span><span>EARLY ACCESS</span></div></article>
-    <article class="card" data-rv="up" data-view="2" data-cursor><div class="card-fr" data-frame><span class="card-ar">03 ↗</span><div class="card-lab"><b>Welcome</b><span>03 / 03</span></div></div><div class="card-meta"><span>Make the visit easier</span><span>INDIA</span></div></article>
+    <article class="card" data-rv="up" data-view="0"><div class="card-fr" data-frame><span class="card-ar">01 ↗</span><div class="card-lab"><b>Book</b><span>01 / 03</span></div></div><div class="card-meta"><span>Choose a time</span><span>CLINICTAP</span></div></article>
+    <article class="card" data-rv="up" data-view="1"><div class="card-fr" data-frame><span class="card-ar">02 ↗</span><div class="card-lab"><b>Confirm</b><span>02 / 03</span></div></div><div class="card-meta"><span>Keep the schedule clear</span><span>EARLY ACCESS</span></div></article>
+    <article class="card" data-rv="up" data-view="2"><div class="card-fr" data-frame><span class="card-ar">03 ↗</span><div class="card-lab"><b>Welcome</b><span>03 / 03</span></div></div><div class="card-meta"><span>Make the visit easier</span><span>INDIA</span></div></article>
   </div>
 </section>
 
@@ -825,11 +840,11 @@ body[data-layout-closing="b"] .fin .eyebrow{grid-row:1;align-self:start;transfor
   <div class="sec-head" data-rv="fade"><span class="k"><b>03</b> — Websites</span><span class="rule"></span><span class="k">DESIGN DIRECTIONS</span></div>
   <div class="cur-head"><h2 class="display h-sec" data-rv="up">We'll build yours. ₹4,999 one-time.</h2><p class="body-lg" data-rv="up">A website built around your business, with its own presence and a clear way for customers to reach you.</p></div>
   <div class="cur" id="cur">
-    <div class="les" data-les="0" data-cursor><span class="k">01</span><h3>Minimal editorial</h3><p>Quiet type. Confident spacing.</p><span class="t">STYLE</span><i class="bar"></i></div>
-    <div class="les" data-les="1" data-cursor><span class="k">02</span><h3>Bold &amp; playful</h3><p>A louder identity for a lively place.</p><span class="t">STYLE</span><i class="bar"></i></div>
-    <div class="les" data-les="2" data-cursor><span class="k">03</span><h3>Warm local business</h3><p>Familiar, human and easy to use.</p><span class="t">STYLE</span><i class="bar"></i></div>
-    <div class="les" data-les="3" data-cursor><span class="k">04</span><h3>Dark premium</h3><p>Atmosphere with a purpose.</p><span class="t">STYLE</span><i class="bar"></i></div>
-    <div class="les" data-les="4" data-cursor><span class="k">05</span><h3>Your own direction</h3><p>Tell us what your customers need.</p><span class="t">TALK</span><i class="bar"></i></div>
+    <div class="les" data-les="0"><span class="k">01</span><h3>Minimal editorial</h3><p>Quiet type. Confident spacing.</p><span class="t">STYLE</span><i class="bar"></i></div>
+    <div class="les" data-les="1"><span class="k">02</span><h3>Bold &amp; playful</h3><p>A louder identity for a lively place.</p><span class="t">STYLE</span><i class="bar"></i></div>
+    <div class="les" data-les="2"><span class="k">03</span><h3>Warm local business</h3><p>Familiar, human and easy to use.</p><span class="t">STYLE</span><i class="bar"></i></div>
+    <div class="les" data-les="3"><span class="k">04</span><h3>Dark premium</h3><p>Atmosphere with a purpose.</p><span class="t">STYLE</span><i class="bar"></i></div>
+    <div class="les" data-les="4"><span class="k">05</span><h3>Your own direction</h3><p>Tell us what your customers need.</p><span class="t">TALK</span><i class="bar"></i></div>
   </div>
 </section>
 
@@ -853,9 +868,9 @@ body[data-layout-closing="b"] .fin .eyebrow{grid-row:1;align-self:start;transfor
   <div class="fg city-foreground" data-fg="foot" aria-hidden="true"><span class="city-edge" data-fg-in="left"></span><span class="city-edge city-edge--right" data-fg-in="right"></span></div>
   <div class="foot-grid">
     <div class="foot-brand"><p><strong>REVOLTZ.</strong><br>Independent software, built in India.</p></div>
-    <div><h4>Products</h4><ul><li><a href="https://dinetap.revoltz.cc/" target="_blank" rel="noopener">DineTap</a></li><li><a href="#pathways">ClinicTap</a></li></ul></div>
-    <div><h4>Explore</h4><ul><li><a href="#lessons">Websites</a></li><li><a href="#eternity">Pricing</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li><a data-wa href="https://wa.me/917709921427">WhatsApp ↗</a></li></ul></div>
+    <div><h3>Products</h3><ul><li><a href="https://dinetap.revoltz.cc/" target="_blank" rel="noopener">DineTap</a></li><li><a href="#pathways">ClinicTap</a></li></ul></div>
+    <div><h3>Explore</h3><ul><li><a href="#lessons">Websites</a></li><li><a href="#eternity">Pricing</a></li></ul></div>
+    <div><h3>Contact</h3><ul><li><a data-wa href="https://wa.me/917709921427">WhatsApp ↗</a></li></ul></div>
   </div>
   <div class="foot-base"><span>© 2026 Revoltz AI</span><span>Built in India</span><span>Software · Websites · Automation</span></div>
 </footer>
@@ -890,7 +905,7 @@ window.__revoltzLoaderTimeout = setTimeout(function () {
 const WHATSAPP_NUMBER = "917709921427";
 document.querySelectorAll('[data-wa]').forEach(a => { a.href = `https://wa.me/${WHATSAPP_NUMBER}`; a.target = '_blank'; a.rel = 'noopener'; });
 /* =====================================================================
-   Revoltz night building, adapted from the Kage scene engine.
+   Revoltz night building, adapted from the original MIT-licensed scene engine.
    Everything on this page is generated at runtime: no photographs,
    no video, no external assets beyond three.js and two subset fonts.
    ===================================================================== */
@@ -1768,8 +1783,7 @@ function wireNav() {
   /* Which chapter each link actually points at, read off its href. The old
      rule was positional — link i lit for section i+1 — which silently assumed
      one link per section in matching order. With five links over four chapters
-     every entry past the third lit for its neighbour: standing in Afterlight
-     highlighted Stories. Reading the destination cannot drift. */
+     every entry past the third lit for its neighbour: standing in the next chapter. Reading the destination cannot drift. */
   const linkSec = links.map(l => SECS.indexOf(document.querySelector(l.getAttribute('href'))));
   window.addEventListener('scroll', () => {
     const y = scrollY;
@@ -2080,7 +2094,7 @@ function stopRendering() { running = false; cancelAnimationFrame(pendingFrame); 
 function resumeRendering() { if (!running && !document.hidden && sceneOnscreen) { running = true; tPrev = performance.now(); queue(); } }
 
 /* ======================================================== 14 · booting */
-/* Revoltz city world. Kage scene engine and choreography: MIT, Copyright (c) 2026 Meng To. */
+/* Scene engine and choreography: MIT License, Copyright (c) 2026 Meng To. See LICENSE. */
 const CITY = { base: -30, front: -22, floors: [0, 7, 14, 21] };
 const cityMat = (color, roughness = .8, metalness = .08) =>
   new THREE.MeshStandardMaterial({ color, roughness, metalness });
@@ -2317,7 +2331,7 @@ function fallback(err) {
   document.body.classList.remove('is-locked');
   preEl.classList.add('done');
   $$('[data-rv], .mask-line').forEach(e => e.classList.add('rv-in'));
-  window.__revoltz = window.__secret = { fallback: true, error: String(err && err.message || err) };
+  window.__revoltz = { fallback: true, error: String(err && err.message || err) };
 }
 
 function start() {
@@ -2354,7 +2368,7 @@ function start() {
   running = true; tPrev = performance.now();
   INTRO.t0 = shot !== null ? 0 : (REDUCE ? performance.now() - 4000 : performance.now());
   queue();
-  window.__revoltz = window.__secret = { RIG: RIG, WORLD: WORLD, WORD: WORD, CAM: CAM, POST: POST, renderer: renderer, scene: scene, camera: camera, anchors: () => anchors };
+  window.__revoltz = { RIG: RIG, WORLD: WORLD, WORD: WORD, CAM: CAM, POST: POST, renderer: renderer, scene: scene, camera: camera, anchors: () => anchors };
 }
 
 window.__revoltzFallback = fallback;

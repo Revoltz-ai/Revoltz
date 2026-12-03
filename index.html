@@ -230,7 +230,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .sec::before{
   content:''; position:absolute; inset:-22% -4%; z-index:-1; pointer-events:none;
   background:radial-gradient(110% 62% at 30% 50%, rgba(4,7,10,.88), rgba(4,7,10,.62) 42%, rgba(4,7,10,.18) 74%, rgba(4,7,10,0));
-  /* A chapter's scrim is there to hold its own copy off the sanctuary, and it
+  /* A chapter's scrim holds its copy off the city scene, and it
      is inset -22% so its edges never land as a seam. That overshoot, plus the
      section's top padding, means it was washing most of a screen of scene
      above the chapter — the frame stayed masked long after the hero had let
@@ -276,7 +276,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .card:nth-child(3){ transform:translateY(clamp(52px,10vw,148px)); }
 /* the frame is a hole punched in the page — the scene is rendered straight
    into this rectangle with a scissored viewport, so each card is a live
-   window onto a different corner of the sanctuary */
+   window onto a different floor of the building */
 .card-fr{
   position:relative; aspect-ratio:4/5; background:transparent;
   outline:1px solid var(--line-soft); outline-offset:-1px;
@@ -300,64 +300,13 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 }
 .card-fr::after{ content:''; position:absolute; inset:0;
   background:linear-gradient(transparent 46%, rgba(4,6,9,.80)); pointer-events:none; }
-/* The fabric overdraws its card by CL_BLEED on every side so the billow and
-   the contact shadow have somewhere to go, so the frame cannot clip it. The
-   card's outline is not here at all: it is drawn in the cloth shader, where it
-   can follow the folds instead of tracing the flat box behind them. */
-.cloth-out{ position:absolute; pointer-events:none; z-index:1; }
-.on-cloth{ background:none !important; outline:0 !important; overflow:visible; }
-.on-cloth::after{ display:none; }
-
-/* ------------------------------------------------- the lights in the stills
-   The three plates each have one source in them — two blood moons and a lit
-   stone lantern — and they are the only warm thing in an otherwise cold set of
-   images. A glow laid over each one, screened so it adds light rather than
-   painting over it, is enough to make a flat still look like it is burning.
-
-   Two tracks per light, at durations that do not divide into each other: the
-   wrapper swells, the gradient inside it pulses. One track on its own reads as
-   a loop within a couple of seconds; two beating against each other do not
-   come back around inside the time anyone looks at a card.
-
-   The moon and the lantern are not the same event. A flame gutters — short,
-   irregular, deep — so the lantern's track is written unevenly by hand. A moon
-   only breathes through moving air, so the moons get a slow, shallow swell and
-   nothing more. Giving them both a flicker is what makes this kind of thing
-   look like a novelty; the difference is the whole effect. */
-.card-fr{ isolation:isolate; }        /* keep the screen blend inside the card */
-.glow{
-  position:absolute; z-index:1; pointer-events:none;
-  left:var(--gx); top:var(--gy); width:calc(var(--gr) * 2); aspect-ratio:1;
-  translate:-50% -50%;                /* leaves transform free for the swell */
-  mix-blend-mode:screen;
-  animation:glow-swell var(--gt2) var(--ease-io) infinite alternate;
-}
-.glow::before{
-  content:''; position:absolute; inset:0; border-radius:50%;
-  background:radial-gradient(closest-side, var(--gc1), var(--gc2) 40%, transparent 72%);
-  animation:glow-pulse var(--gt) var(--ease-io) infinite;
-}
-@keyframes glow-swell{ from{ transform:scale(.93); } to{ transform:scale(1.07); } }
-@keyframes glow-pulse{ from{ opacity:.78; } 50%{ opacity:1; } to{ opacity:.78; } }
-/* a flame does not breathe, it gutters */
-@keyframes glow-flame{
-  0%{ opacity:.74 }   6%{ opacity:.97 }  12%{ opacity:.63 }  19%{ opacity:.90 }
-  27%{ opacity:.55 }  34%{ opacity:.94 } 42%{ opacity:.71 }  51%{ opacity:1 }
-  58%{ opacity:.60 }  66%{ opacity:.88 } 74%{ opacity:.67 }  83%{ opacity:.96 }
-  91%{ opacity:.72 } 100%{ opacity:.74 }
-}
-.glow--flame::before{ animation-name:glow-flame; }
-.glow--flame{ animation-duration:var(--gt2); }
-@media (prefers-reduced-motion:reduce){
-  .glow, .glow::before{ animation:none; }
-}
 .no-webgl .card-fr{ background:linear-gradient(150deg,#101a1d,#0a0d10 62%,#1a0c0b); }
 /* If WebGL will not start, the page stays a page: the scene simply becomes a
    still, and the wordmark moves from the 3-D layer into the document. */
 .word-fb{ display:none; }
 .no-webgl #gl, .no-webgl .peek-play{ display:none; }
 /* fixed, or the gradient is measured against a 6000-pixel body box and the
-   moon ends up somewhere around the curriculum table */
+   glow ends up somewhere around the studio floor */
 .no-webgl body{ background:
   radial-gradient(11vw 11vw at 73% 17%, rgba(196,240,120,.55), rgba(45,96,76,.35) 44%, rgba(14,45,40,.20) 64%, transparent 72%),
   radial-gradient(38vw 32vw at 50% 46%, rgba(195,146,75,.35), rgba(41,65,72,.18) 54%, transparent 74%),
@@ -637,177 +586,14 @@ body[data-layout-footer="b"] .foot-grid > div:nth-child(n+3){
 body[data-layout-footer="b"] .foot-base{ display:grid; grid-template-columns:1fr auto 1fr; }
 body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 
-/* ================================================= foreground layers (REVOLTZ)
-   The transparent PNG library in revoltz-assets/foreground/png is
-   introduced as a near plane. Each section carries one .fg box holding a few
-   cut-outs that stand between the live sanctuary and the reading: the scene
-   itself is untouched, this is only the garden that grows in front of it.
-
-   The cut-outs are the nearest plane on the page, so they sit in front of the
-   reading rather than behind it. Inside .page — itself z-index:10, above the
-   #gl canvas at 0:
-     -1   .sec::before / .foot::before   the section scrims
-      2   headings, copy, links, cards, stats, CTA
-      3   .fg                            the cut-outs: aria-hidden, inert
-   .page caps everything it holds at tier 10, which is under the fixed
-   furniture (rail 45, nav 50), so the chapter's live near plane is moved out
-   to #fg-sky at 52 — over the layout and the navigation both, and still under
-   the passes that treat the frame as one image: vignette 55, grain 60,
-   cursor 80.
-
-   A stage is only ever shown while its own chapter holds the viewport, and
-   only in the fixed bottom-anchored form. Parked back in its section it is
-   inert and invisible: a near plane that scrolls with the page reads as
-   wallpaper printed on the document rather than as something standing between
-   the camera and the scene, so there is no second, section-owned appearance.
-   Every piece is therefore placed from the bottom edge of that fixed plane —
-   left/right and bottom, never top.
-
-   The entrance is driven by the chapter, not by the scroll observer: each
-   [data-fg-in] piece rises from the edge it is anchored to when its stage goes
-   live, one every 90ms in DOM order, and the reduced-motion block at the foot
-   of this sheet flattens it. The wrapper owns the entrance and animates
-   opacity and transform only; the artwork itself remains at full opacity, with
-   the reading protected by the layer order rather than a translucent
-   foreground treatment. */
-.fg{
-  position:absolute; inset:0; z-index:3;
-  overflow:visible; pointer-events:none;
-}
-/* Nothing inside a section may widen the document. The foreground cut-outs and
-   the cloth canvases are placed to hang past the frame edges on purpose, and as
-   ordinary in-flow descendants they dragged the page box out with them — 194px
-   past a 1440 frame. Clip the horizontal axis at the section, which is exactly
-   viewport-wide, so each overhang is cut precisely where it leaves the screen.
-   `clip` pairs with `visible` without coercing it, so no scroll container is
-   created and every bit of vertical bleed survives. */
-.sec, .foot{ overflow-x:clip; overflow-y:visible; }
-/* the host for whichever chapter currently owns the near plane — no box of
-   its own, since every stage it holds is position:fixed to the viewport */
-#fg-sky{
-  position:fixed; left:0; top:0; width:0; height:0;
-  z-index:52; pointer-events:none;
-}
-.sec > *:not(.fg), .foot > *:not(.fg){ position:relative; z-index:2; }
-.fg-el{ position:absolute; display:block; opacity:0; }
-.fg-el > img{
-  width:100%; height:auto;   /* the width/height attrs hold the box before the lazy image lands */
-  opacity:1;
-  filter:saturate(.88) brightness(.86);
-}
-.fg-el--flip > img{ transform:scaleX(-1); }
-/* each piece waits off the edge it is anchored to until its chapter is called */
-[data-fg-in="up"]   { transform:translate3d(0,13%,0); }
-[data-fg-in="left"] { transform:translate3d(-11%,6%,0); }
-[data-fg-in="right"]{ transform:translate3d(11%,6%,0); }
-/* one slow breath, on the two lightest layers only */
-@keyframes fg-sway{
-  from{ transform:rotate(-.45deg) translate3d(0,2px,0); }
-  to  { transform:rotate(.45deg)  translate3d(0,-6px,0); }
-}
-.fg-el--sway > img{ animation:fg-sway 21s var(--ease-io) infinite alternate; transform-origin:0% 45%; }
-
-/* The active chapter owns a bottom-anchored near plane. Its former stage is
-   retained only long enough to dissolve into the next chapter's scene. */
-.fg.fg-active,.fg.fg-retiring{
-  position:fixed; left:0; right:0; top:auto; bottom:0; height:min(56svh,680px);
-  z-index:1; overflow:visible; pointer-events:none;
-}
-.fg.fg-active .fg-el{
-  opacity:1; transform:none;
-  transition:opacity 1.2s var(--ease-out), transform 1.5s var(--ease-out);
-  transition-delay:var(--fg-delay,0ms);
-}
-.fg .fg-el:nth-child(2){ --fg-delay:90ms; }
-.fg .fg-el:nth-child(3){ --fg-delay:180ms; }
-.fg .fg-el:nth-child(4){ --fg-delay:270ms; }
-.fg.fg-retiring .fg-el{
-  opacity:0; transform:translate3d(0,8vh,0) scale(.98); filter:blur(18px);
-  transition:opacity .68s var(--ease-out),transform .78s var(--ease-out),filter .78s var(--ease-out);
-}
-
-/* Placement is keyed off [data-fg] rather than the section id, because the
-   stage of the live chapter is re-parented into #fg-sky and stops being a
-   descendant of its own section for as long as it holds the near plane.
-
-   Every piece is anchored from the bottom of that plane, which is the bottom
-   of the viewport. The cut-outs in png/ are trimmed flush to their own lowest
-   opaque row, so a negative bottom here is a real amount of artwork buried off
-   the foot of the frame, not slack in the file — the ground-sitting pieces
-   carry enough of it that their base line never lifts off the edge. */
-
-/* — I · the gate: the wall runs along the lower-left frame, a pine holds the
-     far edge, and one bank of grass closes the foot of the chapter */
-/* Wall against the left edge, pine against the right: the chapter is framed
-   by the two of them with the court open between.
-
-   left:0, not a negative offset — the plate is trimmed to its own artwork, so
-   pulling it off-frame cuts the gate itself rather than trimming empty margin.
-   Its left edge sits on the viewport's. */
-[data-fg="gate"] .fg-wall  { left:0; bottom:-30px; width:clamp(430px,47vw,780px); }
-[data-fg="gate"] .fg-pine  { right:-4%; bottom:-46px; width:clamp(190px,21vw,370px); }
-[data-fg="gate"] .fg-grass { left:3%;   bottom:-150px; width:clamp(420px,60vw,1050px); }
-
-/* — II · still gardens: sakura and maple sweep in from the two lower corners
-     and carry their whole length, a lit lantern and a low bush hold the edges */
-[data-fg="pathways"] .fg-sakura { left:-6%;  bottom:-86px;  width:clamp(430px,50vw,880px); }
-[data-fg="pathways"] .fg-leaves { right:-6%; bottom:-62px;  width:clamp(330px,38vw,670px); }
-[data-fg="pathways"] .fg-lantern{ left:-1%;  bottom:-96px;  width:clamp(120px,13vw,215px); }
-[data-fg="pathways"] .fg-bush   { right:-4%; bottom:-38px;  width:clamp(250px,30vw,530px); }
-/* the lantern is the one lit object in the library — it keeps its ember */
-[data-fg="pathways"] .fg-lantern > img{ filter:saturate(.96) brightness(1); }
-[data-fg="pathways"] .fg-leaves > img{ transform-origin:100% 40%; }
-
-/* — III · sacred craft: basalt and a low wall fragment bracket the atlas and
-     a stand of grass ties them together, all three below the plate grid */
-[data-fg="lessons"] .fg-wall   { right:-8%; bottom:-78px; width:clamp(390px,50vw,870px); }
-[data-fg="lessons"] .fg-stones { left:-4%;  bottom:-48px; width:clamp(250px,30vw,530px); }
-[data-fg="lessons"] .fg-grass  { left:24%;  bottom:-84px; width:clamp(280px,33vw,580px); }
-
-/* — IV · afterlight: a far hill closes the horizon, the shrine ruins stand at
-     the left of it, grass banks the right, one branch hangs into the corner */
-[data-fg="eternity"] .fg-hill   { left:-8%; width:min(150vh,116%); bottom:calc(-1 * min(20vh,15.5vw)); }
-[data-fg="eternity"] .fg-ruins  { left:-5%;  bottom:-32px; width:clamp(240px,28vw,500px); }
-[data-fg="eternity"] .fg-grass  { right:-7%; bottom:-60px; width:clamp(300px,37vw,670px); }
-[data-fg="eternity"] .fg-sakura { left:-15%; bottom:-70px; width:clamp(280px,33vw,580px); }
-
-/* — colophon: one restrained planting along the lower edge, nothing above it */
-[data-fg="foot"] .fg-bush   { left:-6%;  bottom:-110px; width:clamp(230px,28vw,480px); }
-[data-fg="foot"] .fg-grass  { right:-5%; bottom:-98px;  width:clamp(255px,30vw,530px); }
-[data-fg="foot"] .fg-stones { left:36%;  bottom:-104px; width:clamp(190px,22vw,370px); }
-
-@media (max-width:1080px){
-  /* the columns have collapsed and the copy has taken the width back, so the
-     framing layers step down rather than crowd it */
-  [data-fg="gate"] .fg-wall      { width:clamp(390px,42vw,600px); }
-  [data-fg="pathways"] .fg-sakura{ width:clamp(400px,46vw,660px); }
-  [data-fg="pathways"] .fg-leaves{ width:clamp(310px,35vw,500px); }
-  [data-fg="lessons"] .fg-wall   { width:clamp(360px,45vw,640px); }
-  [data-fg="eternity"] .fg-sakura{ width:clamp(260px,30vw,430px); }
-}
-@media (max-width:820px){
-  /* one or two anchors per section: the stacked cards, the atlas plates and
-     the call to action own the whole width here, so every duplicated piece
-     of ornament goes and what stays is smaller */
-  [data-fg="gate"] .fg-pine, [data-fg="pathways"] .fg-sakura,
-  [data-fg="pathways"] .fg-leaves, [data-fg="lessons"] .fg-wall,
-  [data-fg="eternity"] .fg-sakura, [data-fg="foot"] .fg-stones{ display:none; }
-  [data-fg="gate"] .fg-wall     { left:-14%; bottom:-22px; width:min(82vw,440px); }
-  [data-fg="gate"] .fg-grass    { left:auto; right:-10%; bottom:-76px; width:min(94vw,530px); }
-  [data-fg="pathways"] .fg-lantern{ left:-4%;   bottom:-58px; width:clamp(80px,20vw,128px); }
-  [data-fg="pathways"] .fg-bush   { right:-10%; bottom:-38px; width:min(72vw,400px); }
-  [data-fg="lessons"] .fg-stones  { left:-8%; bottom:-34px; width:min(66vw,360px); }
-  [data-fg="lessons"] .fg-grass   { left:auto; right:-8%; bottom:-44px; width:min(70vw,380px); }
-  [data-fg="eternity"] .fg-ruins  { left:-8%;   bottom:-25px; width:min(54vw,300px); }
-  [data-fg="eternity"] .fg-grass  { right:-12%; bottom:-34px; width:min(80vw,440px); }
-  [data-fg="foot"] .fg-bush  { left:-12%;  bottom:-26px; width:min(68vw,340px); }
-  [data-fg="foot"] .fg-grass { right:-12%; bottom:-30px; width:min(74vw,380px); }
-}
-@media (prefers-reduced-motion:reduce){
-  .fg-el--sway > img{ animation:none; }
-  .fg.fg-retiring .fg-el{ transition:none !important; filter:none !important; }
-}
-
+/* The city silhouettes use Kage's fixed foreground host and chapter staging. */
+.fg{position:absolute;inset:0;z-index:3;overflow:visible;pointer-events:none}
+.sec,.foot{overflow-x:clip;overflow-y:visible}
+#fg-sky{position:fixed;left:0;top:0;width:0;height:0;z-index:52;pointer-events:none}
+.sec > *:not(.fg),.foot > *:not(.fg){position:relative;z-index:2}
+[data-fg-in="left"]{transform:translate3d(-11%,6%,0)}
+[data-fg-in="right"]{transform:translate3d(11%,6%,0)}
+.fg.fg-active,.fg.fg-retiring{position:fixed;left:0;right:0;top:auto;bottom:0;height:min(56svh,680px);z-index:1;overflow:visible;pointer-events:none}
 @media (max-width:1080px){
   body[data-layout-hero="b"] .chapters{ gap:16px 20px; }
   body[data-layout-story="b"] .gate-grid{ grid-template-columns:1fr; }
@@ -909,7 +695,7 @@ body[data-layout-closing="b"] .fin .eyebrow{grid-row:1;align-self:start;transfor
 @media(max-width:700px){.hero-actions{gap:12px}.pricing-scene{grid-template-columns:1fr;gap:8px}.fin h2{font-size:clamp(38px,8vw,64px)!important}.fin{padding-top:100px;padding-bottom:100px}.fin .offer{margin:16px auto!important}}
 @media(prefers-reduced-motion:reduce){.no-webgl #grain{display:none}}
 
-/* Foreground silhouettes frame the floor transitions without imported temple art. */
+/* Foreground silhouettes frame the building floor transitions. */
 .city-foreground .city-edge{position:absolute;left:-4vw;bottom:0;width:17vw;height:68vh;background:linear-gradient(90deg,#070d12 30%,#17242a 94%,transparent);clip-path:polygon(0 0,73% 0,73% 21%,88% 21%,88% 100%,0 100%);opacity:.7}
 .city-foreground .city-edge--right{left:auto;right:-4vw;transform:scaleX(-1);height:55vh;opacity:.55}
 @media(max-width:820px){.city-foreground .city-edge{width:12vw;opacity:.4}}
@@ -1600,7 +1386,7 @@ function initPost() {
       /* A touch of contrast, applied after the encode rather than before it:
          in linear the same curve mostly crushes the shadows, and this frame is
          nearly all shadow. Pivoted low, at 0.30, so it deepens the night
-         without pulling the lit paper of the hall down with it. */
+         without dimming the building sign. */
       ' e = clamp((e - 0.30) * 1.00 + 0.30, 0.0, 1.0);\n' +
       ' gl_FragColor = vec4( e, 1.0 );\n' +
       '}'
@@ -1729,7 +1515,7 @@ function layoutWord() {
   const fill = narrow ? .84 : 1.00;
   const s = (R.x - L.x) * fill / WORD.ink.w;
   /* on a tall frame the mounds sit near mid-height, so the baseline has to
-     ride above them or the whole word disappears into the grass */
+     ride above them or the wordmark disappears below the frame */
   const base = hit(0, narrow ? -.16 : -.585);
   WORD.group.scale.setScalar(s);
   WORD.group.position.set(-WORD.ink.cx * s, base.y, WORD_Z);
@@ -2114,7 +1900,7 @@ function aimCard(C, aspect) {
 /* The blit lands in the composite at the element's screen rect, and the canvas
    knows nothing about the DOM stacked over it — so a card the page has faded
    goes on painting a live view into the frame with no card around it, which is
-   what put a second lit hall in the corner once the hero exit started dimming
+   what put a second lit scene in the corner once the hero exit started dimming
    the preview. Cull on the element's effective opacity, not just its rect.
 
    Below full opacity is the right place to stop: the card's own still is
@@ -2205,7 +1991,7 @@ function updateWorld(dt) {
     h.quaternion.copy(camera.quaternion);
   });
 
-  /* the type rises from behind the grass, then dissolves as you close on it */
+  /* the type rises, then dissolves as the camera enters the building */
   if (WORD.group) {
     const near = smooth(0.02, 0.92, RIG.smooth);
     WORD.glyphs.forEach((g, i) => {

@@ -1072,6 +1072,8 @@ function buildWordmark() {
 const WORD = { glyphs: [], group: null, ink: null, reveal: 0 };
 
 /* --------------------------------------------------------- atmospherics */
+const WISP_D = 3.4;
+const WISP = { list: [], i: 0, acc: 0, ex: 0, ey: 0, lx: 0, ly: 0, idle: 0, seen: false };
 function buildWisps() {
   if (COARSE) return;
   /* The motes are round, so nothing here is oriented: no per-particle angle,
@@ -2049,10 +2051,16 @@ function frame(now) {
   applyCamera();
   updateWorld(dt);
   render();
+  if (!revealed) { revealed = true; clearTimeout(watchdog); }
   queue();
 }
 let pendingFrame = 0, sceneOnscreen = true;
-function queue() { if (running && !document.hidden) pendingFrame = requestAnimationFrame(frame); }
+function queue() {
+  if (running && !document.hidden) pendingFrame = requestAnimationFrame(now => {
+    try { frame(now); }
+    catch (err) { fallback(err); }
+  });
+}
 function stopRendering() { running = false; cancelAnimationFrame(pendingFrame); pendingFrame = 0; }
 function resumeRendering() { if (!running && !document.hidden && sceneOnscreen) { running = true; tPrev = performance.now(); queue(); } }
 
@@ -2251,33 +2259,43 @@ const JOBS = [
   }]
 ];
 
+let revealed = false, failed = false, watchdog = 0;
 function boot() {
-  if (REDUCE) { measure(); wireNav(); fallback(new Error('Reduced motion')); return; }
-  makeGrain();
-  wireReveals(); wireForegroundStages(); wireNav(); wireHeroExit(); wireFocus(); wireCursor();
-  document.body.classList.add('is-locked');
-  let i = 0;
-  const step = () => {
-    const j = JOBS[i];
-    const done = () => {
-      i++;
-      const p = i / JOBS.length;
-      preFill.style.right = ((1 - p) * 100).toFixed(1) + '%';
-      prePct.textContent = Math.round(p * 100);
-      if (i < JOBS.length) setTimeout(step, 16); else setTimeout(start, 220);
+  // A stalled font promise, scene job, or first frame must never hold the page hostage.
+  watchdog = setTimeout(() => fallback(new Error('Scene startup timed out')), 8000);
+  try {
+    if (REDUCE) { measure(); wireNav(); fallback(new Error('Reduced motion')); return; }
+    makeGrain();
+    wireReveals(); wireForegroundStages(); wireNav(); wireHeroExit(); wireFocus(); wireCursor();
+    document.body.classList.add('is-locked');
+    let i = 0;
+    const step = () => {
+      if (failed) return;
+      const j = JOBS[i];
+      const done = () => {
+        if (failed) return;
+        i++;
+        const p = i / JOBS.length;
+        preFill.style.right = ((1 - p) * 100).toFixed(1) + '%';
+        prePct.textContent = Math.round(p * 100);
+        if (i < JOBS.length) setTimeout(step, 16);
+        else setTimeout(() => { if (!failed) { try { start(); } catch (err) { fallback(err); } } }, 220);
+      };
+      try {
+        const r = j[1]();
+        (r && typeof r.then === 'function') ? r.then(done, fallback) : done();
+      } catch (err) { fallback(err); }
     };
-    let r;
-    try { r = j[1](); }
-    catch (err) {
-      console.error('[revoltz] job "' + j[0] + '" failed', err);
-      if (i <= 1) return fallback(err);          /* no renderer, no scene */
-    }
-    (r && r.then) ? r.then(done, done) : done();
-  };
-  setTimeout(step, 60);
+    setTimeout(step, 60);
+  } catch (err) { fallback(err); }
 }
 
 function fallback(err) {
+  if (failed) return;
+  failed = true;
+  clearTimeout(watchdog);
+  stopRendering();
+  console.error('[revoltz] showing static chapter posters', err);
   document.documentElement.classList.add('no-webgl');
   document.body.classList.add('no-webgl');
   document.body.classList.remove('is-locked');

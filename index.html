@@ -869,6 +869,21 @@ body[data-layout-closing="b"] .fin .eyebrow{grid-row:1;align-self:start;transfor
 
 <div class="rail" id="rail"></div>
 
+<script>
+// Independent guard: still works if the Three.js file or the scene script never runs.
+window.__revoltzLoaderTimeout = setTimeout(function () {
+  window.__revoltzLoaderTimedOut = true;
+  if (typeof window.__revoltzFallback === 'function') {
+    window.__revoltzFallback(new Error('Scene startup timed out'));
+    return;
+  }
+  document.documentElement.classList.add('no-webgl');
+  document.body.classList.add('no-webgl');
+  document.body.classList.remove('is-locked');
+  document.getElementById('pre').classList.add('done');
+  document.querySelectorAll('[data-rv], .mask-line').forEach(function (el) { el.classList.add('rv-in'); });
+}, 8000);
+</script>
 <script src="revoltz-assets/three.min.js"></script>
 <script>
 // Revoltz WhatsApp contact; update this single constant to change every WhatsApp CTA.
@@ -2262,7 +2277,8 @@ const JOBS = [
 let revealed = false, failed = false, watchdog = 0;
 function boot() {
   // A stalled font promise, scene job, or first frame must never hold the page hostage.
-  watchdog = setTimeout(() => fallback(new Error('Scene startup timed out')), 8000);
+  watchdog = window.__revoltzLoaderTimeout;
+  if (window.__revoltzLoaderTimedOut) return fallback(new Error('Scene startup timed out'));
   try {
     if (REDUCE) { measure(); wireNav(); fallback(new Error('Reduced motion')); return; }
     makeGrain();
@@ -2341,6 +2357,7 @@ function start() {
   window.__revoltz = window.__secret = { RIG: RIG, WORLD: WORLD, WORD: WORD, CAM: CAM, POST: POST, renderer: renderer, scene: scene, camera: camera, anchors: () => anchors };
 }
 
+window.__revoltzFallback = fallback;
 if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 0);
 else addEventListener('DOMContentLoaded', boot);
 })();

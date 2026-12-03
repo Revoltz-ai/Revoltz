@@ -1,25 +1,12 @@
-// WhatsApp number placeholder: replace with the business number in international digits, without + or spaces.
-const WHATSAPP_NUMBER = "REPLACE_WITH_WHATSAPP_NUMBER";
+// Business WhatsApp number in international digits, without + or spaces. Edit here for every site CTA.
+const WHATSAPP_NUMBER = "917709921427";
 
 (() => {
   "use strict";
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const numberIsReady = /^\d{10,15}$/.test(WHATSAPP_NUMBER);
-  const status = document.querySelector("#contact-status");
-
   document.querySelectorAll("[data-wa]").forEach((link) => {
-    if (numberIsReady) {
-      link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(link.dataset.wa)}`;
-    } else {
-      link.removeAttribute("target");
-      link.removeAttribute("rel");
-      link.addEventListener("click", (event) => {
-        event.preventDefault();
-        status.hidden = false;
-        document.querySelector("#contact").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
-      });
-    }
+    link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(link.dataset.wa)}`;
   });
 
   document.querySelector("#year").textContent = new Date().getFullYear();

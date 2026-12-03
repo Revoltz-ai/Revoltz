@@ -1,17 +1,9 @@
-# Revoltz
+# Revoltz.cc — Kage port (Part 1)
 
-The company site for Revoltz, an independent software company in India. It introduces DineTap and ClinicTap, shows clearly labeled website design samples, and explains website and AI automation pricing.
+A five-chapter cinematic company site for Revoltz AI: hero, DineTap, ClinicTap, websites, and pricing/contact. This is a direct content and brand port of the Kage landing page from the MIT-licensed ThreeUI project, not a new site template. Part 2 will add the website style portfolio.
 
-## Run locally
+Open `index.html` on a static host. No build step, package manager or external CDN is required. The Three.js distribution and font subsets are local in `secret-pathways-assets/`. `WHATSAPP_NUMBER` is the single contact constant at the start of the inline page script.
 
-Open `index.html` in a browser, or serve this directory with any static file server. There is no build step, package installation, external font, or paid dependency.
+The WebGL scene caps its device pixel ratio at 2, stops when the tab is hidden, and uses the supplied poster images when reduced motion is requested or WebGL fails. Foreground and poster WebP images were recompressed for this port.
 
-## Before publishing
-
-The business WhatsApp number is configured once in `WHATSAPP_NUMBER` at the top of `script.js`, using international digits without `+` or spaces. Every WhatsApp link is generated from that constant.
-
-The four files are `index.html`, `styles.css`, `script.js`, and this README. The illustrations and motifs are local HTML, CSS, and inline SVG. The QR shape is decorative; the DineTap text link opens the actual live site.
-
-## Content
-
-The four website examples are imaginary and labeled as design samples. No client claims, reviews, or product dashboards are presented as real. Confirm prices and the founding offer before changing them.
+Licenses: the original ThreeUI/Kage code and illustrations are MIT (see `LICENSE` and `ASSET-LICENSES.md`); bundled Three.js is MIT (license header in `three.min.js`); bundled font subsets are SIL OFL 1.1 (see `FONT-LICENSES.md`). Changes to the original page are documented by this README and remain under MIT.

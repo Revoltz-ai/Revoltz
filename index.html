@@ -4636,10 +4636,10 @@ function frame(now) {
   render();
   queue();
 }
-let pendingFrame = 0;
+let pendingFrame = 0, sceneOnscreen = true;
 function queue() { if (running && !document.hidden) pendingFrame = requestAnimationFrame(frame); }
 function stopRendering() { running = false; cancelAnimationFrame(pendingFrame); pendingFrame = 0; }
-function resumeRendering() { if (!running && !document.hidden) { running = true; tPrev = performance.now(); queue(); } }
+function resumeRendering() { if (!running && !document.hidden && sceneOnscreen) { running = true; tPrev = performance.now(); queue(); } }
 
 /* ======================================================== 14 · booting */
 const JOBS = [
@@ -4728,7 +4728,14 @@ function start() {
   addEventListener('resize', () => { resize(); }, { passive: true });
   addEventListener('orientationchange', () => setTimeout(resize, 250));
   document.addEventListener('visibilitychange', () => document.hidden ? stopRendering() : resumeRendering());
-  addEventListener('pagehide', stopRendering);
+  // An embedded page can be out of view while its document remains visible.
+  const sceneObserver = new IntersectionObserver(entries => {
+    sceneOnscreen = entries[0].isIntersecting;
+    sceneOnscreen ? resumeRendering() : stopRendering();
+  });
+  sceneObserver.observe($('#gl'));
+  addEventListener('pagehide', () => { stopRendering(); sceneObserver.disconnect(); });
+  addEventListener('pageshow', () => { sceneObserver.observe($('#gl')); resumeRendering(); });
   resize();
 
   const shot = Q.get('shot');

@@ -82,4 +82,3 @@ const WHATSAPP_NUMBER = "REPLACE_WITH_WHATSAPP_NUMBER";
   document.querySelector("#hero-title").classList.add("is-visible");
   window.addEventListener("pagehide", () => observer.disconnect(), { once: true });
 })();
-

@@ -15,4 +15,3 @@ The four files are `index.html`, `styles.css`, `script.js`, and this README. The
 ## Content
 
 The four website examples are imaginary and labeled as design samples. No client claims, reviews, or product dashboards are presented as real. Confirm prices and the founding offer before changing them.
-

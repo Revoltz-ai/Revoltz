@@ -1024,12 +1024,23 @@ const AUDIT_API_BASE_URL = "https://revoltz-agencyos.onrender.com";
       showError(message.length > 3000 ? 'Please shorten your message to include your WhatsApp number.' : 'Please complete the required fields.');
       return;
     }
-    button.disabled = true; status.textContent = '';
+    button.disabled = true;
+    status.textContent = 'Sending... first message after idle can take up to a minute';
+    const timeoutMs = 120_000;
+    let timeoutId;
+    let signal;
     try {
+      if (typeof AbortSignal.timeout === 'function') {
+        signal = AbortSignal.timeout(timeoutMs);
+      } else {
+        const controller = new AbortController();
+        signal = controller.signal;
+        timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+      }
       const response = await fetch(AUDIT_API_BASE_URL + '/api/audit/requests', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        signal: AbortSignal.timeout(15000),
+        signal,
         body: JSON.stringify({ name, business, email, service, message })
       });
       const data = await response.json().catch(() => ({}));
@@ -1044,11 +1055,14 @@ const AUDIT_API_BASE_URL = "https://revoltz-agencyos.onrender.com";
       console.warn('[REVOLTZ audit form] Request failed:', error);
       const known = error.message === 'We have received several requests from this connection. Please try again later.' ||
         error.message === 'The enquiry form is temporarily unavailable.';
-      showError(error.name === 'TimeoutError'
+      showError(signal?.aborted
         ? 'The request took too long and may not have reached us. Please try once more, or contact us directly.'
         : known ? error.message
         : 'We could not confirm your request was received. Please try again, or contact us directly.');
-    } finally { button.disabled = false; }
+    } finally {
+      clearTimeout(timeoutId);
+      button.disabled = false;
+    }
   });
 })();
 /* =====================================================================

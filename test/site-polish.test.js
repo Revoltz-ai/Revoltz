@@ -32,8 +32,8 @@ test('hero copy, local Lenis assets, anchors and contact-floor staging are prese
     assert.ok(fs.statSync(path.join(root, 'revoltz-assets', file)).size > 100);
   assert.match(scene, /floor === 6 \? 5 : floor \+ 1/);
   assert.match(scene, /rear\+\(index===6\?\.62:\.43\)/);
-  assert.match(scene, /WORLD\.contactWalker = contact/);
-  assert.match(scene, /figure\.position\.set\(lerp\(-3\.1,2\.0,route\)/);
+  assert.match(scene, /WORLD\.walker = figure/);
+  assert.match(scene, /figure\.position\.set\(lerp\(-3\.1, 2\.0, route\)/);
   assert.match(scene, /const ceilingGlow = new THREE\.PointLight/);
 });
 

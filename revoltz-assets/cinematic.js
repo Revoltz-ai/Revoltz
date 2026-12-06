@@ -1381,6 +1381,26 @@ function roomPanel(name, floor, accent) {
   return {map, draw};
 }
 
+function makeQrMaterial() {
+  if (WORLD.qrMaterial) return WORLD.qrMaterial;
+  const size = 84, modules = 21, cell = size / modules, canvas = cvs(size, size), x = canvas.getContext('2d');
+  x.fillStyle = '#f1f6e9'; x.fillRect(0, 0, size, size);
+  x.fillStyle = '#10221f';
+  const finder = (ox, oy) => {
+    x.fillRect(ox * cell, oy * cell, cell * 7, cell * 7);
+    x.fillStyle = '#f1f6e9'; x.fillRect((ox + 1) * cell, (oy + 1) * cell, cell * 5, cell * 5);
+    x.fillStyle = '#10221f'; x.fillRect((ox + 2) * cell, (oy + 2) * cell, cell * 3, cell * 3);
+  };
+  finder(0, 0); finder(14, 0); finder(0, 14);
+  for (let row = 0; row < modules; row++) for (let col = 0; col < modules; col++) {
+    const inFinder = (col < 8 && row < 8) || (col > 12 && row < 8) || (col < 8 && row > 12);
+    if (!inFinder && ((row * 13 + col * 7 + row * col) % 5 < 2)) x.fillRect(col * cell, row * cell, cell, cell);
+  }
+  WORLD.qrMaterial = new THREE.MeshBasicMaterial({map:tx(canvas,{srgb:false}),toneMapped:false});
+  WORLD.qrGeometry = new THREE.PlaneGeometry(.46,.46);
+  return WORLD.qrMaterial;
+}
+
 function buildCityBuilding() {
   const tower = new THREE.Group();
   tower.name = 'Revoltz tower';
@@ -1470,6 +1490,7 @@ function buildFloor(frame, index, stone, steel, threshold, rear) {
   const fabric = cityMat(index===6 ? 0x556b57 : 0x344d52,.91,.01);
   const wall = cityMat(0x3f5054,.8,.03);
   const floorWash = new THREE.MeshStandardMaterial({color:0x788583,map:WORLD.floorMap,emissive:0x593c2b,emissiveIntensity:.25,roughness:.76});
+  const qrMaterial = index === 1 ? makeQrMaterial() : null;
   WORLD.floorLights.push([warm,screen,floorWash]);
   // The front-left slab cut-out is continuous from lobby to rooftop.
   frame.add(stone,20.4,.26,22.4,3.26,y-.1,-32.23);
@@ -1521,6 +1542,30 @@ function buildFloor(frame, index, stone, steel, threshold, rear) {
       boxes.add(warm,.14,.32,.14,x-.58,y+1.24,z-.15);
       boxes.add(screen,.43,.055,.35,x+.50,y+1.12,z+.2);
     }
+    if (index === 1 && qrMaterial) {
+      const qr = new THREE.Mesh(WORLD.qrGeometry, qrMaterial);
+      qr.rotation.x = -Math.PI / 2;
+      qr.position.set(x, y + 1.145, z - .08);
+      room.add(qr);
+    }
+  }
+  if (index === 2) {
+    boxes.add(wood,5.4,1.02,.9,2.8,y+.54,-27.25);
+    boxes.add(steel,5.15,.055,.72,2.8,y+1.08,-27.25);
+    boxes.add(screen,1.75,.9,.08,2.8,y+1.62,-27.72);
+    boxes.add(CITY_M.lime,.18,.72,.12,.92,y+1.48,-27.72);
+    boxes.add(CITY_M.lime,.72,.18,.12,.92,y+1.48,-27.72);
+    const clinicSign = cityText('CLINICTAP',4.6,1.02,'#b8e7d2',68);
+    clinicSign.position.set(.4,y+4.62,rear+.45); room.add(clinicSign);
+  }
+  if (index === 3) {
+    for (const x of [-4.9, .2, 5.3]) {
+      boxes.add(wood,3.7,.12,1.35,x,y+.92,-28.2);
+      boxes.add(screen,1.15,.72,.06,x,y+1.48,-28.84);
+      boxes.add(steel,.08,.9,.08,x,y+.44,-28.2);
+    }
+    const studioSign = cityText('WEB STUDIO',5.8,1.02,'#d5e9dc',64);
+    studioSign.position.set(.4,y+4.62,rear+.45); room.add(studioSign);
   }
   // Recessed rear joinery and a furnished foreground give the room multiple depth planes.
   if (index < 6) {

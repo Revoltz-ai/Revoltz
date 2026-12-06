@@ -1089,31 +1089,29 @@ let activeReveal = 0;
 function updateWorld(dt) {
   WORLD.uT.value = clock;
 
-  // The street figure leads the first approach; the shaft then takes over.
+  // One visitor leads the entire tour; floor changes happen at the same
+  // shaft passage as the camera, so there is never a duplicate figure.
   if (WORLD.walker) {
-    const walk = smooth(.08, .72, RIG.smooth);
-    WORLD.walker.position.set(lerp(-5.2, SHAFT_X, walk), 0, 8 - 29 * walk);
-    WORLD.walker.scale.setScalar(1 - .53 * walk);
-    const stride = Math.sin(walk * Math.PI * 8) * .28 * (1 - walk);
-    WORLD.walker.userData.legs[0].rotation.x = stride;
-    WORLD.walker.userData.legs[1].rotation.x = -stride;
-  }
-
-  // A second low-poly silhouette crosses the contact floor on a quiet loop.
-  if (WORLD.contactWalker) {
-    const figure = WORLD.contactWalker;
-    const proximity = smooth(6.55,6.95,RIG.smooth);
-    figure.visible = proximity > .01;
-    if (figure.visible) {
-      const cycle = (clock * .105) % 1;
-      const route = smooth(0,.82,cycle);
-      const fade = smooth(0,.12,cycle) * (1 - smooth(.76,.96,cycle));
-      figure.position.set(lerp(-3.1,2.0,route),6*FLOOR_HEIGHT,lerp(-29.3,-38,route));
-      figure.scale.setScalar(lerp(.84,.67,route) * fade * proximity);
-      const stride = Math.sin(cycle * Math.PI * 12) * .26 * (1 - smooth(.72,.9,cycle));
+    const figure = WORLD.walker;
+    const tour = clamp(RIG.smooth, 0, SECS.length - 1);
+    if (tour < 1) {
+      const walk = smooth(.08, .72, tour);
+      figure.position.set(lerp(-5.2, SHAFT_X, walk), 0, 8 - 29 * walk);
+      figure.scale.setScalar(1 - .53 * walk);
+      const stride = Math.sin(walk * Math.PI * 8) * .28 * (1 - walk);
+      figure.userData.legs[0].rotation.x = stride;
+      figure.userData.legs[1].rotation.x = -stride;
+    } else {
+      const interior = tour - 1;
+      const floorIndex = Math.min(FLOOR_NAMES.length - 1, Math.floor(interior));
+      const route = smooth(0, .82, interior - floorIndex);
+      figure.position.set(lerp(-3.1, 2.0, route), floorIndex * FLOOR_HEIGHT, lerp(-29.3, -38, route));
+      figure.scale.setScalar(lerp(.86, .68, route));
+      const stride = Math.sin((interior - floorIndex) * Math.PI * 12) * .26 * (1 - smooth(.72, .9, route));
       figure.userData.legs[0].rotation.x = stride;
       figure.userData.legs[1].rotation.x = -stride;
     }
+    figure.visible = true;
   }
 
   const floorPosition = RIG.smooth - 1;
@@ -1642,10 +1640,10 @@ function makeWalkInFigure() {
   return figure;
 }
 function buildWalkInFigure() {
+  /* One visitor, one route: the same low-poly figure leads from the street
+     through each floor and ends at the reception desk. */
   const figure = makeWalkInFigure(); scene.add(figure); WORLD.walker = figure;
   figure.position.set(-5.2,0,8);
-  const contact = makeWalkInFigure(); scene.add(contact); WORLD.contactWalker = contact;
-  contact.visible = false;
 }
 function buildCityAtmosphere() {
   const rnd=mulberry32(500), n=LOW?80:160, p=new Float32Array(n*3);

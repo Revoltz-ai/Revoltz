@@ -1094,6 +1094,23 @@ function updateWorld(dt) {
     WORLD.walker.userData.legs[1].rotation.x = -stride;
   }
 
+  // A second low-poly silhouette crosses the contact floor on a quiet loop.
+  if (WORLD.contactWalker) {
+    const figure = WORLD.contactWalker;
+    const proximity = smooth(6.55,6.95,RIG.smooth);
+    figure.visible = proximity > .01;
+    if (figure.visible) {
+      const cycle = (clock * .105) % 1;
+      const route = smooth(0,.82,cycle);
+      const fade = smooth(0,.12,cycle) * (1 - smooth(.76,.96,cycle));
+      figure.position.set(lerp(-3.1,2.0,route),6*FLOOR_HEIGHT,lerp(-29.3,-38,route));
+      figure.scale.setScalar(lerp(.84,.67,route) * fade * proximity);
+      const stride = Math.sin(cycle * Math.PI * 12) * .26 * (1 - smooth(.72,.9,cycle));
+      figure.userData.legs[0].rotation.x = stride;
+      figure.userData.legs[1].rotation.x = -stride;
+    }
+  }
+
   const floorPosition = RIG.smooth - 1;
   WORLD.floorLights.forEach((materials, index) => {
     const proximity = 1 - smooth(.15, 1.03, Math.abs(floorPosition - index));
@@ -1342,7 +1359,7 @@ function roomPanel(name, floor, accent) {
     ctx.fillStyle = accent;
     ctx.fillRect(28,35,65,3);
     ctx.font = '600 20px system-ui,sans-serif';
-    ctx.fillText('REVOLTZ  /  ' + String(floor + 1).padStart(2,'0'),28,68);
+    ctx.fillText('REVOLTZ  /  ' + String(floor === 6 ? 5 : floor + 1).padStart(2,'0'),28,68);
     ctx.fillStyle = '#f0f4e9';
     ctx.font = '700 40px system-ui,sans-serif';
     ctx.fillText(name,28,132,456);
@@ -1469,6 +1486,12 @@ function buildFloor(frame, index, stone, steel, threshold, rear) {
     boxes.add(wall,27.0,1.12,.23,0,y+.55,rear+.24);
     boxes.add(wall,8.25,4.65,.25,3.5,y+2.35,rear+.33);
     boxes.add(floorWash,19.6,.065,21.6,3.15,y+.055,-32.18);
+    // A dim ceiling plane and recessed washes give the upper room depth.
+    boxes.add(stone,20.4,.16,21.6,3.15,y+6.27,-32.18);
+    boxes.add(warm,13.6,.026,.09,2.2,y+6.12,-26.3);
+    boxes.add(warm,11.4,.026,.09,2.2,y+6.12,-36.8);
+    const ceilingGlow = new THREE.PointLight(0xb8d6aa,.72,15,2);
+    ceilingGlow.position.set(1.2,y+5.55,-33.2); room.add(ceilingGlow);
   }
   for (let strip=0; strip<(LOW?3:5); strip++) {
     const z = -25.7 - strip*(LOW?5.1:3.1);
@@ -1521,20 +1544,21 @@ function buildFloor(frame, index, stone, steel, threshold, rear) {
   const panel = new THREE.Mesh(new THREE.PlaneGeometry(7.9,3.65),
     new THREE.MeshBasicMaterial({map:art.map,toneMapped:false,transparent:true}));
   WORLD.floorMotion.push({panel,tablet,draw:art.draw,phase:-1,tabletY:tablet.position.y});
-  panel.position.set(.8,y+2.76,rear+.43);
+  // The contact wall projects toward the camera; keep its panel in front of the wall face.
+  panel.position.set(.8,y+2.76,rear+(index===6?.62:.43));
   room.add(panel);
   boxes.add(warm,7.9,.045,.13,.8,y+4.68,rear+.42);
   boxes.add(wood,4.8,.75,.64,.8,y+.41,rear+.75);
   for (const x of [-4.9,11.4]) {
     boxes.add(wood,.62,.57,.62,x,y+.32,-40.8);
     boxes.add(fabric,.35,1.24,.35,x,y+1.15,-40.8);
-    boxes.add(warm,.034,2.4,.04,x,y+2.9,rear+.4);
+    if (index!==6) boxes.add(warm,.034,2.4,.04,x,y+2.9,rear+.4);
   }
   boxes.finish();
 }
 
-function buildWalkInFigure() {
-  const figure = new THREE.Group(); scene.add(figure); WORLD.walker = figure;
+function makeWalkInFigure() {
+  const figure = new THREE.Group();
   const silhouette = new THREE.MeshBasicMaterial({color:0x071013});
   const rim = new THREE.MeshBasicMaterial({color:0x8cae86});
   const head = new THREE.Mesh(new THREE.SphereGeometry(.31,10,8),silhouette);
@@ -1546,7 +1570,14 @@ function buildWalkInFigure() {
     const pivot = new THREE.Group(); pivot.position.set(x,1.08,0); figure.add(pivot);
     cityBox(pivot,.2,1.06,.22,0,-.53,0,silhouette); return pivot;
   });
-  figure.userData.legs = legs; figure.position.set(-5.2,0,8);
+  figure.userData.legs = legs;
+  return figure;
+}
+function buildWalkInFigure() {
+  const figure = makeWalkInFigure(); scene.add(figure); WORLD.walker = figure;
+  figure.position.set(-5.2,0,8);
+  const contact = makeWalkInFigure(); scene.add(contact); WORLD.contactWalker = contact;
+  contact.visible = false;
 }
 function buildCityAtmosphere() {
   const rnd=mulberry32(500), n=LOW?80:160, p=new Float32Array(n*3);

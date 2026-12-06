@@ -21,6 +21,7 @@
 <meta name="twitter:image" content="https://revoltz-ai.github.io/Revoltz/revoltz-assets/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305070a'/%3E%3Ccircle cx='16' cy='17' r='8' fill='%23c4f078'/%3E%3Crect x='4' y='8' width='24' height='2.6' fill='%23dfe7e0'/%3E%3Crect x='7' y='13' width='18' height='2' fill='%23dfe7e0'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="revoltz-assets/fonts.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="revoltz-assets/lenis.css">
 <style>
 /* ============================================================= tokens */
 :root{
@@ -942,9 +943,15 @@ body.scene-active .page section.sec[data-cam]{
   color:#deeadf;background:#08151eee;place-items:center;cursor:pointer
 }
 #ambience-toggle:not([hidden]){display:grid}
-#ambience-toggle .sound-off,#ambience-toggle[aria-pressed="true"] .sound-waves{display:none}
-#ambience-toggle[aria-pressed="true"] .sound-off{display:block}
-.no-webgl #ambience-toggle{display:none}
+#ambience-toggle .sound-waves,#ambience-toggle[aria-pressed="true"] .sound-off{display:none}
+#ambience-toggle[aria-pressed="true"] .sound-waves{display:block}
+.sound-hint{
+  position:fixed;right:max(66px,calc(54px + env(safe-area-inset-right)));
+  bottom:max(22px,calc(10px + env(safe-area-inset-bottom)));z-index:57;
+  max-width:160px;padding:5px 9px;border:1px solid #49635a;border-radius:5px;
+  background:#08151eee;color:#deeadf;font-size:11px;line-height:1.3;text-align:right;pointer-events:none
+}
+.sound-hint[hidden]{display:none}
 .portfolio-grid,.scene-active .page .portfolio-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:none;border:0}
 .scene-active .page #portfolio>.floor-panel{width:min(62%,900px);background:none;border:0;box-shadow:none;padding:0}
 .scene-active .page #portfolio :is(.sec-head,.portfolio-head){background:#0a1720f2;border-radius:8px;padding:12px 16px}
@@ -975,7 +982,7 @@ body.scene-active .page section.sec[data-cam]{
   .showcase-frame{aspect-ratio:16/8}
 }
 @media(prefers-reduced-motion:reduce){
-  #pre,#ambience-toggle{display:none!important}
+  #pre{display:none!important}
   :is(.opening-scroll,.sales-button,.cta,.story-services .arrowlink,.showcase a),.cta-arrow{translate:none;transform:none;transition:none}
   :is(.opening-scroll,.sales-button,.cta,.story-services .arrowlink,.showcase a)::after{display:none}
 }
@@ -1007,7 +1014,8 @@ body.scene-active .page section.sec[data-cam]{
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="grain" aria-hidden="true"></div>
 <div class="cur-dot" id="cursor" aria-hidden="true"></div>
-<button type="button" id="ambience-toggle" aria-label="Mute ambience" aria-pressed="false" hidden>
+<span id="ambience-status" class="sound-hint" role="status" hidden>Tap anywhere for sound</span>
+<button type="button" id="ambience-toggle" aria-label="Turn ambience on" aria-pressed="false" hidden>
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="sound-waves" d="M16 9c1.4 1.5 1.4 4.5 0 6m2-8c2.8 2.4 2.8 7.6 0 10"/><path class="sound-off" d="m16 9 5 6m0-6-5 6"/></svg>
 </button>
 
@@ -1026,9 +1034,9 @@ body.scene-active .page section.sec[data-cam]{
 <section class="hero" id="hero" data-cam="0" aria-labelledby="opening-title">
   <div class="opening-overlay">
     <h1 id="opening-title">REVOLTZ</h1>
-    <p>QR menus + table ordering for cafes, built with DineTap.</p>
+    <p>Premium websites, software and AI tools for businesses.</p>
 
-    <a class="opening-scroll" href="#gate">See DineTap in action <svg class="cta-arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 12.5l9-9m-6 0h6v6" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    <a class="opening-scroll" href="#portfolio">See our work <svg class="cta-arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 12.5l9-9m-6 0h6v6" stroke="currentColor" stroke-width="1.5"/></svg></a>
   </div>
   <div id="pre" aria-hidden="true">
     <div class="pre-in">
@@ -1276,71 +1284,99 @@ const AUDIT_API_BASE_URL = "https://revoltz-agencyos.onrender.com";
     document.getElementById('pre').classList.add('done');
     document.dispatchEvent(new Event('revoltz-static'));
   };
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).get('nogl') === '1') {
-    fail();
-    return;
-  }
   const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
   if (AudioContextCtor) {
     const toggle = document.getElementById('ambience-toggle');
     const status = document.getElementById('ambience-status');
     const AUDIO_URL = 'revoltz-assets/ambience.mp3';
-    let context, gain, buffer, source, muted = false, started = false, stopped = false, probeFailed = false;
-
-    function showUnavailable() {
-      toggle.hidden = true;
-      status.textContent = 'audio unavailable';
-      setTimeout(() => { status.textContent = ''; }, 2400);
+    let context, gain, source, started = false, starting = false, muted = false, stopped = false;
+    const loadAudio = async () => {
+      const response = await fetch(AUDIO_URL);
+      if (!response.ok) throw new Error('Audio file unavailable');
+      return response.arrayBuffer();
+    };
+    const audioData = loadAudio().catch(() => null);
+    function syncUi() {
+      if (stopped) return;
+      const audible = started && !muted && context?.state === 'running';
+      toggle.setAttribute('aria-pressed', String(audible));
+      toggle.setAttribute('aria-label', audible ? 'Mute ambience' : 'Turn ambience on');
+      status.textContent = audible ? 'Sound on' : started ? 'Sound off' : 'Tap anywhere for sound';
     }
     function level(seconds) {
-      toggle.setAttribute('aria-pressed', String(muted));
       if (!gain || !context) return;
       const now = context.currentTime;
       gain.gain.cancelScheduledValues(now);
       gain.gain.setValueAtTime(gain.gain.value, now);
-      gain.gain.linearRampToValueAtTime(muted ? 0 : .24, now + seconds);
-      toggle.setAttribute('aria-label', muted ? 'Unmute ambience' : 'Mute ambience');
+      gain.gain.linearRampToValueAtTime(muted ? 0 : .46, now + seconds);
+      syncUi();
     }
-    function stopAmbience() {
-      if (stopped) return;
+    function removeGestures() {
+      document.removeEventListener('pointerdown', onGesture, true);
+      document.removeEventListener('click', onGesture, true);
+      document.removeEventListener('keydown', onGesture, true);
+    }
+    function showUnavailable() {
       stopped = true;
+      removeGestures();
       toggle.hidden = true;
+      status.hidden = false;
+      status.textContent = 'Sound unavailable';
       if (source) { try { source.stop(); } catch {} source.disconnect(); }
-      if (context) context.close().catch(() => {});
+      if (context) { context.onstatechange = null; context.close().catch(() => {}); }
     }
-    const audioData = fetch(AUDIO_URL, { cache: 'no-store' }).then(response => {
-      if (!response.ok) return null;
-      return response.arrayBuffer();
-    }).catch(() => { probeFailed = true; return null; });
-
     async function startAmbience() {
-      if (stopped || started) return;
+      if (stopped || started || starting) return;
+      starting = true;
+      toggle.hidden = false;
+      status.hidden = false;
+      status.textContent = 'Starting sound…';
       try {
-        const data = await audioData;
-        if (!data) throw new Error('audio file unavailable');
+        // Unlock the context synchronously within the first user gesture.
         context = new AudioContextCtor();
-        await context.resume();
-        buffer = await context.decodeAudioData(data.slice(0));
+        const unlocked = context.resume();
+        let data = await audioData;
+        if (!data) data = await loadAudio();
+        await unlocked;
+        const buffer = await context.decodeAudioData(data.slice(0));
         gain = context.createGain();
         gain.gain.value = 0;
         gain.connect(context.destination);
         source = context.createBufferSource();
-        source.buffer = buffer; source.loop = true; source.connect(gain); source.start();
-        started = true; level(1.5);
+        source.buffer = buffer;
+        source.loop = true;
+        source.connect(gain);
+        source.start();
+        started = true;
+        context.onstatechange = syncUi;
+        level(.9);
+        removeGestures();
       } catch {
-        stopAmbience();
         showUnavailable();
+      } finally {
+        starting = false;
       }
+    }
+    function onGesture(event) {
+      if (event.target.closest?.('#ambience-toggle')) return;
+      startAmbience();
     }
     toggle.addEventListener('click', () => {
       if (!started) { startAmbience(); return; }
-      muted = !muted; level(.25);
+      muted = context.state === 'running' && !muted;
+      if (!muted && context.state !== 'running') context.resume().then(() => level(.3)).catch(showUnavailable);
+      else level(.3);
     });
-    document.addEventListener('revoltz-rendered', () => {
-      if (stopped || probeFailed) return;
-      audioData.then(data => { if (data && !stopped) toggle.hidden = false; });
-    }, { once: true });
-    document.addEventListener('revoltz-static', stopAmbience, { once: true });
+    document.addEventListener('pointerdown', onGesture, true);
+    document.addEventListener('click', onGesture, true);
+    document.addEventListener('keydown', onGesture, true);
+    audioData.then(data => {
+      if (!stopped && data) { toggle.hidden = false; status.hidden = false; syncUi(); }
+    });
+  }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).get('nogl') === '1') {
+    fail();
+    return;
   }
   // Leave a full rendering opportunity for the poster and opening copy.
   requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -1365,10 +1401,15 @@ const AUDIT_API_BASE_URL = "https://revoltz-agencyos.onrender.com";
   }));
 })();
 </script>
+<script src="revoltz-assets/lenis.min.js"></script>
 <script>
 (() => {
   const nav = document.getElementById('nav');
   const targetIds = new Set(['top','what-we-do','gate','portfolio','faq','walkin','eternity','pathways','lessons']);
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const makeScroller = () => !motion.matches && window.Lenis ? new window.Lenis({autoRaf:true,duration:1.08,lerp:0,smoothWheel:true}) : null;
+  let scroller = makeScroller();
+  motion.addEventListener('change', () => { scroller?.destroy(); scroller = makeScroller(); });
   let ready = false, pending = location.hash, pendingBehavior = 'auto';
   const measureHeader = () => {
     const height = Math.ceil(nav?.getBoundingClientRect().height || 0);
@@ -1381,8 +1422,9 @@ const AUDIT_API_BASE_URL = "https://revoltz-agencyos.onrender.com";
     const target = document.getElementById(id);
     if (!target) return;
     measureHeader();
-    const top = Math.max(0, target.getBoundingClientRect().top + scrollY - (id === 'top' ? 0 : (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sticky-header-height')) || 0) + 8));
-    scrollTo({ top, behavior });
+    const top = id === 'top' ? 0 : Math.max(0, target.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sticky-header-height')) || 0) - 8);
+    if (scroller) scroller.scrollTo(top, { immediate: behavior !== 'smooth', duration: 1.08 });
+    else scrollTo({ top, behavior: motion.matches ? 'auto' : behavior });
   };
   const settle = () => {
     requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => {
@@ -1393,6 +1435,7 @@ const AUDIT_API_BASE_URL = "https://revoltz-agencyos.onrender.com";
   };
   document.addEventListener('revoltz-rendered', settle, { once: true});
   document.addEventListener('revoltz-static', settle, { once: true});
+  if (document.documentElement.classList.contains('no-webgl')) settle();
   document.addEventListener('click', event => {
     const link = event.target.closest?.('a[href^="#"]');
     if (!link) return;
@@ -1404,8 +1447,9 @@ const AUDIT_API_BASE_URL = "https://revoltz-agencyos.onrender.com";
     if (ready) alignHash('smooth');
   });
   addEventListener('hashchange', () => {
-    pending = location.hash; pendingBehavior = 'smooth';
-    if (ready) alignHash('smooth');
+    // Back and forward use the browser's restored position, without an old inertia target.
+    pending = location.hash; pendingBehavior = 'auto';
+    if (ready) requestAnimationFrame(() => { scroller?.reset(); if (pending) alignHash('auto'); });
   }, { passive: true });
   addEventListener('resize', () => { measureHeader(); }, { passive: true });
   measureHeader();

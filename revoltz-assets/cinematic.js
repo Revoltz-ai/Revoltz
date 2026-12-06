@@ -1567,6 +1567,24 @@ function buildFloor(frame, index, stone, steel, threshold, rear) {
     const studioSign = cityText('WEB STUDIO',5.8,1.02,'#d5e9dc',64);
     studioSign.position.set(.4,y+4.62,rear+.45); room.add(studioSign);
   }
+  if (index === 4) {
+    /* The pricing floor opens onto a compact procedural skyline. It uses the
+       existing low-poly batches and warm window material, so the rooftop adds
+       atmosphere without adding image weight. */
+    const skyline = [
+      [-11,2.8,2.2],[-8.2,4.4,2.8],[-4.8,2.2,2.0],[-1.4,5.1,3.1],[2.6,3.4,2.4],
+      [6.1,4.8,2.7],[9.7,2.6,2.1],[12.1,3.8,2.4]
+    ];
+    skyline.forEach(([xPos,height,width], buildingIndex) => {
+      const zPos = -22.6 - (buildingIndex % 2) * 1.2;
+      boxes.add(wall,width,height,.45,xPos,y+.12+height/2,zPos);
+      for (let row=0; row<2; row++) for (let col=0; col<2; col++) {
+        if ((row + col + buildingIndex) % 3 === 0) continue;
+        boxes.add(warm,.16,.22,.035,xPos-width/2+.45+col*(width*.38),y+.55+row*(height*.28),zPos-.24);
+      }
+    });
+    boxes.add(steel,26.4,.08,.12,0,y+.18,-21.9);
+  }
   // Recessed rear joinery and a furnished foreground give the room multiple depth planes.
   if (index < 6) {
     for (const x of [-10.5,-7.4,-4.3,6.4,9.5,12.6]) {

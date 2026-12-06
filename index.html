@@ -1303,14 +1303,15 @@ const AUDIT_API_BASE_URL = "https://revoltz-agencyos.onrender.com";
       if (context) context.close().catch(() => {});
     }
     const audioData = fetch(AUDIO_URL, { cache: 'no-store' }).then(response => {
-      if (!response.ok) throw new Error('audio file unavailable');
+      if (!response.ok) return null;
       return response.arrayBuffer();
-    }).catch(() => { probeFailed = true; throw new Error('audio file unavailable'); });
+    }).catch(() => { probeFailed = true; return null; });
 
     async function startAmbience() {
       if (stopped || started) return;
       try {
         const data = await audioData;
+        if (!data) throw new Error('audio file unavailable');
         context = new AudioContextCtor();
         await context.resume();
         buffer = await context.decodeAudioData(data.slice(0));
@@ -1331,7 +1332,7 @@ const AUDIT_API_BASE_URL = "https://revoltz-agencyos.onrender.com";
     });
     document.addEventListener('revoltz-rendered', () => {
       if (stopped || probeFailed) return;
-      audioData.then(() => { if (!stopped) toggle.hidden = false; }, () => { if (!stopped) showUnavailable(); });
+      audioData.then(data => { if (data && !stopped) toggle.hidden = false; });
     }, { once: true });
     document.addEventListener('revoltz-static', stopAmbience, { once: true });
   }
@@ -1374,7 +1375,7 @@ const AUDIT_API_BASE_URL = "https://revoltz-agencyos.onrender.com";
     const target = document.getElementById(id);
     if (!target) return;
     measureHeader();
-    const top = Math.max(0, target.getBoundingClientRect().top + scrollY - (id === 'top' ? 0 : (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sticky-header-height')) || 0) - 8));
+    const top = Math.max(0, target.getBoundingClientRect().top + scrollY - (id === 'top' ? 0 : (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sticky-header-height')) || 0) + 8));
     scrollTo({ top, behavior });
   };
   const settle = () => {

@@ -549,7 +549,7 @@ function renderPost() {
 }
 
 /* ================================================= 8 · the camera rig */
-const FLOOR_NAMES = ['WHAT WE DO', 'DINETAP', 'HOW IT WORKS', 'PORTFOLIO', 'PRICING', 'FAQ', 'CONTACT'];
+const FLOOR_NAMES = ['LOBBY / RECEPTION', 'DINETAP CAFE', 'CLINICTAP CLINIC', 'WEB DESIGN STUDIO', 'ROOFTOP / PRICING', 'BUILDING DIRECTORY', 'EXIT / FRONT DESK'];
 const FLOOR_HEIGHT = 6.4;
 const SHAFT_X = -9.7;
 const SHAFT_Z = -25.2;
@@ -587,13 +587,18 @@ function applyCamera() {
     const floor = Math.min(Math.floor(progress), CAM.length - 2);
     const part = progress - floor;
     const from = CAM[floor], to = CAM[floor + 1];
-    const rise = smooth(.26, .73, part);
-    const arrive = smooth(.74, 1, part);
-    _p.set(lerp(from.p[0], SHAFT_X, smooth(0, .25, part)), lerp(from.p[1], to.p[1], rise),
-      lerp(from.p[2], SHAFT_Z, smooth(0, .25, part)));
+    /* Each gap is a short building passage: step into the shaft, rise, then
+       settle into the next room. Keeping the three beats separate makes the
+       tour read as one continuous walk instead of a vertical camera lerp. */
+    const shaftEntry = smooth(.03, .28, part);
+    const rise = smooth(.22, .76, part);
+    const arrive = smooth(.72, .98, part);
+    _p.set(lerp(from.p[0], SHAFT_X, shaftEntry), lerp(from.p[1], to.p[1], rise),
+      lerp(from.p[2], SHAFT_Z, shaftEntry));
     _p.lerp(floorPoint.set(...to.p), arrive);
     _t.set(lerp(from.t[0], to.t[0], rise), lerp(from.t[1], to.t[1], rise), lerp(from.t[2], to.t[2], rise));
-    _t.x = lerp(_t.x, -4.8, smooth(.04,.28,part) * (1 - arrive));
+    _t.x = lerp(_t.x, -4.8, smooth(.04,.30,part) * (1 - arrive));
+    _t.y += (1 - arrive) * .28;
     fov = lerp(from.fov, to.fov, rise) + mobile * 8;
   }
   const interior = smooth(.53, .94, progress);

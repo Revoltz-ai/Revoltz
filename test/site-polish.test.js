@@ -37,34 +37,34 @@ test('hero copy, local Lenis assets, anchors and contact-floor staging are prese
   assert.match(scene, /const ceilingGlow = new THREE\.PointLight/);
 });
 
-function audioHarness(fetcher) {
+function audioHarness(audioPlay=()=>Promise.resolve()) {
   const events = new Map(),calls = [],attrs = {};
   const toggle = {hidden:true,setAttribute(key,value){attrs[key]=value;},addEventListener(name,handler){events.set('toggle:'+name,handler);}};
   const status = {hidden:true,textContent:''};
+  const audio = {play(){calls.push('play');return audioPlay();},pause(){calls.push('pause');}};
   class AudioContext {
     state='suspended';currentTime=0;destination={};
     resume(){calls.push('resume');this.state='running';return Promise.resolve();}
-    decodeAudioData(){calls.push('decode');return Promise.resolve({});}
+    createMediaElementSource(){return {connect(){}};}
     createGain(){const gain={value:0,cancelScheduledValues(){},setValueAtTime(){},linearRampToValueAtTime(value){calls.push('gain:'+value);}};return {gain,connect(){}};}
-    createBufferSource(){return {connect(){},start(){calls.push('start');},stop(){},disconnect(){}};}
     close(){return Promise.resolve();}
   }
-  const document = {getElementById(id){return id==='ambience-toggle'?toggle:status;},
+  const document = {getElementById(id){return id==='ambience-toggle'?toggle:id==='ambience-audio'?audio:status;},
     addEventListener(name,handler){events.set(name,handler);},removeEventListener(name){events.delete(name);}};
   const code = scripts.find(script => script.includes('const AudioContextCtor'));
   assert.ok(code);
-  vm.runInNewContext(code,{window:{AudioContext},document,fetch:fetcher,matchMedia:()=>({matches:false}),
+  vm.runInNewContext(code,{window:{AudioContext},document,matchMedia:()=>({matches:false}),
     URLSearchParams,location:{search:''},requestAnimationFrame(){},setTimeout(){},Event});
   return {events,calls,attrs,toggle,status};
 }
 
-test('first pointer gesture unlocks audio before decode and mute reflects playback', async () => {
-  const h=audioHarness(async()=>({ok:true,arrayBuffer:async()=>new ArrayBuffer(4)}));
+test('toggle tap starts native audio in the gesture and mute reflects playback', async () => {
+  const h=audioHarness();
   await tick();
-  h.events.get('pointerdown')({target:{closest(){return null;}}});
+  h.events.get('toggle:click')();
   await tick();
-  assert.ok(h.calls.indexOf('resume') < h.calls.indexOf('decode'));
-  assert.ok(h.calls.includes('start'));
+  assert.ok(h.calls.indexOf('resume') < h.calls.indexOf('play'));
+  assert.ok(h.calls.includes('play'));
   assert.ok(h.calls.includes('gain:0.46'));
   assert.equal(h.status.textContent,'Sound on');
   assert.equal(h.attrs['aria-pressed'],'true');
@@ -72,13 +72,14 @@ test('first pointer gesture unlocks audio before decode and mute reflects playba
   assert.equal(h.status.textContent,'Sound off');
   assert.equal(h.attrs['aria-pressed'],'false');
   h.events.get('toggle:click')();
+  await tick();
   assert.equal(h.status.textContent,'Sound on');
 });
 
-test('audio fetch failure has a visible fallback without an unhandled error', async () => {
-  const h=audioHarness(async()=>{throw Error('network unavailable');});
+test('audio play failure has a visible fallback without an unhandled error', async () => {
+  const h=audioHarness(()=>Promise.reject(Error('audio unavailable')));
   await tick();
-  h.events.get('pointerdown')({target:{closest(){return null;}}});
+  h.events.get('toggle:click')();
   await tick();
   assert.equal(h.toggle.hidden,true);
   assert.equal(h.status.textContent,'audio unavailable');

@@ -24,17 +24,23 @@ test('form markup and wireContactForm remain byte-for-byte unchanged', () => {
 });
 
 test('hero copy, local Lenis assets, anchors and contact-floor staging are present', () => {
-  assert.match(html, /Premium websites, DineTap and ClinicTap for businesses\./);
+  assert.match(html, /Premium websites, DineTap, ClinicTap and AI automation for businesses\./);
   assert.match(html, /href="#portfolio">See our work/);
+  assert.match(html, /04 \/ AI AUTOMATION/);
+  assert.match(html, /Price depends on the work/);
   for (const id of ['top','what-we-do','gate','portfolio','faq','walkin','eternity','pathways','lessons'])
     assert.match(html, new RegExp('id="' + id + '"'));
   for (const file of ['lenis.min.js','lenis.css','LENIS-LICENSE.txt'])
     assert.ok(fs.statSync(path.join(root, 'revoltz-assets', file)).size > 100);
-  assert.match(scene, /floor === 6 \? 5 : floor \+ 1/);
+  assert.match(scene, /floor === 0 \? 'GROUND' : floor <= 4/);
   assert.match(scene, /rear\+\(index===6\?\.62:\.43\)/);
   assert.match(scene, /WORLD\.walker = figure/);
   assert.match(scene, /figure\.position\.set\(lerp\(-3\.1, 2\.0, route\)/);
   assert.match(scene, /const ceilingGlow = new THREE\.PointLight/);
+  assert.match(scene, /getContext\('webgl2'/);
+  assert.match(scene, /Math\.min\(2, Math\.max/);
+  assert.match(scene, /webglcontextrestored/);
+  assert.match(scene, /PERF\.post/);
 });
 
 function audioHarness(audioPlay=()=>Promise.resolve()) {
@@ -88,7 +94,7 @@ test('audio play failure has a visible fallback without an unhandled error', asy
 test('hash navigation uses Lenis, while browser history resets inertia', () => {
   const calls=[],events=new Map(),location={hash:'',search:''};
   class Lenis {
-    constructor(options){assert.equal(options.autoRaf,true);}
+    constructor(options){assert.equal(options.autoRaf,false);assert.equal(options.anchors,true);assert.equal(options.syncTouch,false);assert.equal(options.touchMultiplier,1);}
     scrollTo(top,options){calls.push(['scroll',top,options.immediate]);}
     reset(){calls.push(['reset']);}
     destroy(){}

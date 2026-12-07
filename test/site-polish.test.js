@@ -24,7 +24,7 @@ test('form markup and wireContactForm remain byte-for-byte unchanged', () => {
 });
 
 test('hero copy, local Lenis assets, anchors and contact-floor staging are present', () => {
-  assert.match(html, /Premium websites, software and AI tools for businesses\./);
+  assert.match(html, /Premium websites, DineTap and ClinicTap for businesses\./);
   assert.match(html, /href="#portfolio">See our work/);
   for (const id of ['top','what-we-do','gate','portfolio','faq','walkin','eternity','pathways','lessons'])
     assert.match(html, new RegExp('id="' + id + '"'));

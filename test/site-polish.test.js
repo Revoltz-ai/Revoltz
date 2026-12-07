@@ -81,7 +81,7 @@ test('audio fetch failure has a visible fallback without an unhandled error', as
   h.events.get('pointerdown')({target:{closest(){return null;}}});
   await tick();
   assert.equal(h.toggle.hidden,true);
-  assert.equal(h.status.textContent,'Sound unavailable');
+  assert.equal(h.status.textContent,'audio unavailable');
 });
 
 test('hash navigation uses Lenis, while browser history resets inertia', () => {

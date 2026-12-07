@@ -1309,12 +1309,20 @@ const AUDIT_API_BASE_URL = "https://revoltz-agencyos.onrender.com";
     const status = document.getElementById('ambience-status');
     const AUDIO_URL = 'revoltz-assets/ambience.mp3';
     let context, gain, source, started = false, starting = false, muted = false, stopped = false;
+    let audioData, availability;
     const loadAudio = async () => {
       const response = await fetch(AUDIO_URL);
       if (!response.ok) throw new Error('Audio file unavailable');
       return response.arrayBuffer();
     };
-    const audioData = loadAudio().catch(() => null);
+    const probeAudio = async () => {
+      const response = await fetch(AUDIO_URL, {method:'HEAD', cache:'no-store'});
+      if (response.ok) return true;
+      if (response.status !== 405 && response.status !== 501) return false;
+      const ranged = await fetch(AUDIO_URL, {headers:{Range:'bytes=0-0'}, cache:'no-store'});
+      return ranged.ok;
+    };
+    const getAudioData = () => audioData || (audioData = loadAudio().catch(() => null));
     function syncUi() {
       if (stopped) return;
       const audible = started && !muted && context?.state === 'running';
@@ -1340,22 +1348,21 @@ const AUDIT_API_BASE_URL = "https://revoltz-agencyos.onrender.com";
       removeGestures();
       toggle.hidden = true;
       status.hidden = false;
-      status.textContent = 'Sound unavailable';
+      status.textContent = 'audio unavailable';
       if (source) { try { source.stop(); } catch {} source.disconnect(); }
       if (context) { context.onstatechange = null; context.close().catch(() => {}); }
     }
     async function startAmbience() {
       if (stopped || started || starting) return;
       starting = true;
-      toggle.hidden = false;
       status.hidden = false;
       status.textContent = 'Starting sound…';
       try {
         // Unlock the context synchronously within the first user gesture.
         context = new AudioContextCtor();
         const unlocked = context.resume();
-        let data = await audioData;
-        if (!data) data = await loadAudio();
+        const data = await getAudioData();
+        if (!data) throw new Error('Audio file unavailable');
         await unlocked;
         const buffer = await context.decodeAudioData(data.slice(0));
         gain = context.createGain();
@@ -1367,6 +1374,7 @@ const AUDIT_API_BASE_URL = "https://revoltz-agencyos.onrender.com";
         source.connect(gain);
         source.start();
         started = true;
+        toggle.hidden = false;
         context.onstatechange = syncUi;
         level(.9);
         removeGestures();
@@ -1389,9 +1397,14 @@ const AUDIT_API_BASE_URL = "https://revoltz-agencyos.onrender.com";
     document.addEventListener('pointerdown', onGesture, true);
     document.addEventListener('click', onGesture, true);
     document.addEventListener('keydown', onGesture, true);
-    audioData.then(data => {
-      if (!stopped && data) { toggle.hidden = false; status.hidden = false; syncUi(); }
-    });
+    const revealIfAvailable = () => {
+      availability = probeAudio().then(available => {
+        if (available && !stopped) { toggle.hidden = false; status.hidden = false; syncUi(); }
+        else if (!available) showUnavailable();
+      }).catch(showUnavailable);
+    };
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(revealIfAvailable, {timeout:2500});
+    else setTimeout(revealIfAvailable, 1500);
   }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).get('nogl') === '1') {
     fail();

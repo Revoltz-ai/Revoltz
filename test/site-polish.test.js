@@ -31,9 +31,15 @@ test('hero copy, local Lenis assets, anchors and contact-floor staging are prese
   assert.doesNotMatch(html, /<h1 id="opening-title">REVOLTZ<\/h1>/);
   assert.match(html, /id="ambience-toggle" aria-label="Toggle sound"/);
   assert.match(scene, /uExp: \{ value: \.70 \}/);
-  assert.match(scene, /new THREE\.Fog\(0x071018, LOW \? 20 : 28, LOW \? 132 : 160\)/);
-  assert.match(scene, /new THREE\.HemisphereLight\(0x8aaeb9, 0x1c120f, \.68\)/);
-  assert.match(scene, /new THREE\.DirectionalLight\(0x91bbc4, 1\.18\)/);
+  assert.match(scene, /new THREE\.Fog\(0x071018, LOW \? 22 : 30, LOW \? 146 : 172\)/);
+  assert.match(scene, /new THREE\.HemisphereLight\(0x9cc7ce, 0x24150e, \.82\)/);
+  assert.match(scene, /new THREE\.DirectionalLight\(0xb0d4dc, 1\.32\)/);
+  assert.match(scene, /opacity:\.46, depthWrite:true/);
+  assert.doesNotMatch(scene, /sideGlass/);
+  assert.doesNotMatch(scene, /CITY_M\.lime,\.18/);
+  assert.match(html, /text-wrap:balance/);
+  assert.match(html, /safe-area-inset-bottom/);
+  assert.match(html, /flex-wrap:nowrap/);
   assert.doesNotMatch(html, /Sound on|Sound off|Tap for sound/);
   assert.match(html, /href="#portfolio"><span class="magnetic-inner">See our work/);
   assert.match(html, /04 \/ AI AUTOMATION/);

@@ -1,1 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#061019"/><stop offset="1" stop-color="#293e42"/></linearGradient><radialGradient id="glow"><stop stop-color="#c4f078" stop-opacity=".23"/><stop offset="1" stop-color="#c4f078" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="800" fill="url(#sky)"/><circle cx="680" cy="360" r="520" fill="url(#glow)"/><rect x="250" y="90" width="700" height="600" fill="#15242a" stroke="#54716d" stroke-width="5"/><rect x="280" y="190" width="72" height="58" fill="#4b6d71" opacity=".78"/><rect x="280" y="310" width="72" height="58" fill="#b48655" opacity=".78"/><rect x="280" y="430" width="72" height="58" fill="#9bb4a1" opacity=".78"/><rect x="280" y="550" width="72" height="58" fill="#b48655" opacity=".78"/><rect x="410" y="190" width="72" height="58" fill="#b48655" opacity=".78"/><rect x="410" y="310" width="72" height="58" fill="#4b6d71" opacity=".78"/><rect x="410" y="430" width="72" height="58" fill="#b48655" opacity=".78"/><rect x="410" y="550" width="72" height="58" fill="#9bb4a1" opacity=".78"/><rect x="540" y="190" width="72" height="58" fill="#4b6d71" opacity=".78"/><rect x="540" y="310" width="72" height="58" fill="#b48655" opacity=".78"/><rect x="540" y="430" width="72" height="58" fill="#9bb4a1" opacity=".78"/><rect x="540" y="550" width="72" height="58" fill="#b48655" opacity=".78"/><rect x="670" y="190" width="72" height="58" fill="#b48655" opacity=".78"/><rect x="670" y="310" width="72" height="58" fill="#9bb4a1" opacity=".78"/><rect x="670" y="430" width="72" height="58" fill="#b48655" opacity=".78"/><rect x="670" y="550" width="72" height="58" fill="#9bb4a1" opacity=".78"/><rect x="800" y="190" width="72" height="58" fill="#4b6d71" opacity=".78"/><rect x="800" y="310" width="72" height="58" fill="#b48655" opacity=".78"/><rect x="800" y="430" width="72" height="58" fill="#9bb4a1" opacity=".78"/><rect x="800" y="550" width="72" height="58" fill="#b48655" opacity=".78"/><path d="M0 690H1200" stroke="#8aa9a0" stroke-width="9"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <radialGradient id="sky" cx=".5" cy=".33" r=".69">
+      <stop stop-color="#314d55"/><stop offset="1" stop-color="#071018"/>
+    </radialGradient>
+    <linearGradient id="glass" x2="1" y2="1">
+      <stop stop-color="#42636e"/><stop offset=".52" stop-color="#203841"/><stop offset="1" stop-color="#101f29"/>
+    </linearGradient>
+    <pattern id="windows" width="36" height="33" patternUnits="userSpaceOnUse">
+      <path d="M0 0H36V33" fill="none" stroke="#799a98" stroke-opacity=".38"/>
+      <path d="M6 25h22" stroke="#84a8a1" stroke-opacity=".55" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v800H0z"/>
+  <path fill="#142731" d="M0 565h130v-87h100v54h83v-118h102v201h355V450h104v-44h108v107h101v-58h117v345H0z"/>
+  <path fill="#0d1a22" d="M0 658l1200-23v165H0z"/>
+  <ellipse cx="594" cy="670" rx="276" ry="31" fill="#182b31"/>
+  <path fill="#101d26" stroke="#456369" d="m534 151 185-21 67 48v341l-67 24-185-9z"/>
+  <path fill="url(#glass)" stroke="#6b8b8d" d="m534 151 185-21v404H534z"/>
+  <path fill="url(#windows)" d="m539 155 175-20v396H539z"/>
+  <path d="m534 151 185-21 67 48M568 147V102" fill="none" stroke="#adc6af" stroke-width="3"/>
+  <path fill="#101f26" d="m556 175 136-13v32l-136 12z"/>
+  <text x="624" y="191" text-anchor="middle" fill="#c4f078" font-family="system-ui,sans-serif" font-size="22" font-weight="700" letter-spacing="3">REVOLTZ</text>
+  <path fill="#10212a" stroke="#526d70" d="m465 418 285-12 65 41v180l-65 27-285-9z"/>
+  <path fill="url(#glass)" stroke="#6b8b8d" d="m465 418 285-12v248l-285-9z"/>
+  <path fill="url(#windows)" d="m471 424 272-12v237l-272-8z"/>
+  <path d="m465 470 285-9m-285 69 285-3m-285 65 285 3" stroke="#97b9b1" stroke-width="3" stroke-opacity=".66"/>
+  <path d="M480 611h60m25 0h31m67 2h66m-186-98h71m28-56h28" stroke="#e4aa64" stroke-width="4" stroke-opacity=".8"/>
+  <path fill="#172c2c" stroke="#c4f078" stroke-opacity=".75" stroke-width="2" d="M579 572h53v77h-53z"/>
+  <path d="M605 572v77m-173 8 365 7" stroke="#91b6a4" stroke-width="2" stroke-opacity=".48"/>
+</svg>

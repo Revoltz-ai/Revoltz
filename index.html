@@ -4,23 +4,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Revoltz — Software we build. Websites we make.</title>
-<meta name="description" content="Revoltz builds QR ordering, clinic booking, websites and practical AI automation for Indian businesses, helping customers reach you and everyday work run smoother.">
-<link rel="canonical" href="https://revoltz-ai.github.io/Revoltz/">
-<meta property="og:title" content="Revoltz — Software and websites for Indian businesses">
-<meta property="og:description" content="QR ordering for cafes, simpler clinic booking, websites and practical AI automation. Built in India to help customers reach you and work run smoother.">
+<title>Revoltz - QR menus, clinic booking, websites and AI tools</title>
+<meta name="description" content="Revoltz builds premium websites, DineTap, ClinicTap and AI automation for businesses.">
+<link rel="canonical" href="https://revoltz.cc/">
+<meta property="og:title" content="Revoltz — Premium websites, DineTap, ClinicTap and AI automation for businesses.">
+<meta property="og:description" content="Premium websites, DineTap, ClinicTap and AI automation for businesses.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://revoltz-ai.github.io/Revoltz/">
-<meta property="og:image" content="https://revoltz-ai.github.io/Revoltz/revoltz-assets/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://revoltz.cc/">
+<meta property="og:image" content="https://revoltz.cc/revoltz-assets/og-image.jpg">
+<meta property="og:image:width" content="1731">
+<meta property="og:image:height" content="909">
 <meta property="og:image:alt" content="REVOLTZ over its illuminated city headquarters at night">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Revoltz — Software and websites for Indian businesses">
-<meta name="twitter:description" content="QR ordering for cafes, simpler clinic booking, websites and practical AI automation. Built in India to help customers reach you and work run smoother.">
-<meta name="twitter:image" content="https://revoltz-ai.github.io/Revoltz/revoltz-assets/og-image.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305070a'/%3E%3Ccircle cx='16' cy='17' r='8' fill='%23c4f078'/%3E%3Crect x='4' y='8' width='24' height='2.6' fill='%23dfe7e0'/%3E%3Crect x='7' y='13' width='18' height='2' fill='%23dfe7e0'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="revoltz-assets/fonts.css">
+<meta name="twitter:title" content="Revoltz — Premium websites, DineTap, ClinicTap and AI automation for businesses.">
+<meta name="twitter:description" content="Premium websites, DineTap, ClinicTap and AI automation for businesses.">
+<meta name="twitter:image" content="https://revoltz.cc/revoltz-assets/og-image.jpg">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="revoltz-assets/favicon.svg" type="image/svg+xml">
+<script>
+  try {
+    if (sessionStorage.getItem('revoltz-preloader-seen') === '1') document.documentElement.classList.add('preloader-skip');
+    else sessionStorage.setItem('revoltz-preloader-seen', '1');
+  } catch (_) {}
+</script>
+<link rel="stylesheet" href="revoltz-assets/fonts.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="revoltz-assets/lenis.css">
 <style>
 /* ============================================================= tokens */
 :root{
@@ -48,27 +56,40 @@ body{
   font-weight:300; font-size:16px; line-height:1.6;
   -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
   overflow-x:hidden;
+  overflow-wrap:break-word;
 }
 body.is-locked{ overflow:hidden; height:100vh; }
 ::selection{ background:var(--vermilion); color:#fff; }
 img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
+a{color:inherit;text-decoration:none;overflow-wrap:anywhere}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a:focus-visible,button:focus-visible{outline:2px solid #c4f078;outline-offset:5px;background-color:rgba(196,240,120,.14);}
 
 /* ============================================================= layers */
 #gl{
   position:fixed; inset:0; width:100%; height:100%;
-  display:block; z-index:0; background:#05070a;
+  display:block; z-index:0; background:#071018;
 }
 #grain{
   position:fixed; inset:-1px; z-index:60; pointer-events:none;
   opacity:.055; mix-blend-mode:overlay;
   background-repeat:repeat; background-size:180px 180px;
 }
+#floor-progress{display:none}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:scroll()){
+    @keyframes floor-progress-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    #floor-progress{
+      display:block;position:fixed;inset:0 0 auto;width:100%;height:2px;z-index:70;
+      pointer-events:none;background:var(--vermilion);transform-origin:left;
+      animation:floor-progress-fill auto linear;
+      animation-timeline:scroll(root block);
+    }
+  }
+}
 #vignette{
   position:fixed; inset:0; z-index:55; pointer-events:none;
-  background:radial-gradient(125% 95% at 50% 42%, transparent 40%, rgba(2,4,6,.55) 100%);
+  background:radial-gradient(150% 118% at 50% 44%, transparent 34%, rgba(2,4,6,.27) 78%, rgba(2,4,6,.38) 100%);
 }
 .page{ position:relative; z-index:10; }
 
@@ -123,6 +144,15 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .pre-meta{ display:flex; justify-content:space-between; margin-top:12px;
   font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
 .pre-meta b{ font-weight:500; color:var(--bone-dim); font-variant-numeric:tabular-nums; }
+@keyframes revoltz-pre-wordmark-draw{
+  0%{opacity:0;letter-spacing:.9em;clip-path:inset(0 50% 0 50%)}
+  68%{opacity:1;letter-spacing:.5em;clip-path:inset(0 0 0 0)}
+  100%{opacity:1;letter-spacing:.5em;clip-path:inset(0)}
+}
+#pre{transition:opacity .3s var(--ease),visibility .3s}
+#pre .pre-label{animation:revoltz-pre-wordmark-draw .95s var(--ease-out) both}
+#pre.done .pre-label{opacity:0;transform:translateY(-8px);transition:opacity .24s var(--ease-out),transform .24s var(--ease-out)}
+.preloader-skip #pre{display:none!important}
 
 /* ============================================================= nav */
 .nav{
@@ -143,7 +173,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .nav::before{
   content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
   background:rgba(5,7,10,.62);
-  backdrop-filter:blur(14px) saturate(1.1); -webkit-backdrop-filter:blur(14px) saturate(1.1);
+  -webkit-backdrop-filter:blur(14px) saturate(1.1); backdrop-filter:blur(14px) saturate(1.1);
   opacity:0; transition:opacity .5s linear;
 }
 .nav.stuck::before{ opacity:1; }
@@ -175,9 +205,10 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .nav-burger i:nth-child(2){ top:11px; width:17px; }
 .nav-burger:hover i:nth-child(2){ width:26px; }
 .nav-burger:hover i:nth-child(1){ width:17px; }
+.skip-link{display:inline-flex;align-items:center;min-inline-size:44px;min-block-size:44px;padding-inline:12px}
 
 /* ============================================================= hero */
-.hero{ position:relative; min-height:100svh; padding:0 var(--pad); display:flex; flex-direction:column; }
+.hero{ position:relative; min-height:100svh; min-height:100dvh; padding:0 var(--pad); display:flex; flex-direction:column; }
 .hero::before{ content:''; position:absolute; left:0; right:0; top:0; height:46%; pointer-events:none;
   background:linear-gradient(rgba(3,6,9,.72), rgba(3,6,9,.34) 46%, transparent); }
 .hero-top{ padding-top:calc(var(--nav-h) + clamp(12px,2.6vh,34px)); max-width:min(560px,46vw); position:relative; z-index:2; }
@@ -393,7 +424,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   transform:scaleX(0); transform-origin:left; transition:transform .7s var(--ease-out); }
 
 /* — chapter IV: eternity */
-.fin{ min-height:100svh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+.fin{ min-height:100svh; min-height:100dvh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
 .fin .eyebrow{ margin-bottom:26px; }
 .fin h2{ font-size:clamp(38px,7.4vw,124px); line-height:.94; letter-spacing:-.03em; text-transform:uppercase; }
 .fin p{ max-width:44ch; margin:26px auto 0; }
@@ -419,10 +450,21 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .foot ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
 .foot li a{ font-size:13px; color:#8f9a93; transition:color .35s; }
 .foot li a:hover{ color:var(--bone); }
+.foot li a{ position:relative; display:inline-block; }
+.foot li a::after{ content:''; position:absolute; left:0; right:0; bottom:.18em; height:1px;
+  background:var(--vermilion); transform:scaleX(0); transform-origin:left; transition:transform .35s var(--ease-out); }
+.foot li a:is(:hover,:focus-visible)::after{ transform:scaleX(1); }
+@media(prefers-reduced-motion:reduce){ .foot li a::after{ transform:scaleX(1); transition:none; } }
 .foot-brand p{ margin:16px 0 0; max-width:34ch; font-size:13px; color:#79847e; }
 .foot-base{ display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;
   margin-top:clamp(38px,6vh,74px); padding-top:20px; border-top:1px solid var(--line-soft);
   font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+.founder-note{text-transform:none;letter-spacing:.08em;color:#9ca9a1}
+.direct-contact{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 22px}
+.direct-contact a{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--bone-dim);font-size:12px;letter-spacing:.04em;transition:color .3s,filter .3s,transform .3s}
+.direct-contact svg{width:15px;height:15px;flex:none;color:var(--vermilion)}
+.direct-contact a:is(:hover,:focus-visible){color:var(--bone);filter:drop-shadow(0 0 8px rgba(196,240,120,.24));transform:translateY(-1px)}
+.foot .contact-icon{width:14px;height:14px;margin-right:6px;vertical-align:-2px;color:var(--vermilion)}
 
 /* ============================================================= progress rail */
 .rail{ position:fixed; right:calc(var(--pad) - 4px); top:50%; transform:translateY(-50%); z-index:45;
@@ -431,14 +473,21 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .rail i{ display:block; width:14px; height:1px; background:rgba(223,231,224,.26); transition:.5s var(--ease-out); }
 .rail button.on i{ width:22px; background:var(--bone); }
 .rail button:hover i{ width:22px; background:var(--bone-dim); }
+#floor-indicator{position:fixed;left:max(18px,env(safe-area-inset-left) + 18px);bottom:max(18px,env(safe-area-inset-bottom) + 18px);z-index:45;min-height:30px;padding:7px 10px;border:1px solid rgba(223,231,224,.22);border-radius:999px;background:rgba(7,15,20,.72);color:var(--bone-dim);font-size:10px;letter-spacing:.16em;text-transform:uppercase;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .35s var(--ease-out),transform .35s var(--ease-out),color .35s}
+#floor-indicator.is-ready{opacity:1;transform:none}
+#floor-indicator.is-changing{color:var(--bone)}
 
 /* ============================================================= cursor */
-.cur-dot{ position:fixed; z-index:80; top:0; left:0; width:26px; height:26px; margin:-13px 0 0 -13px;
-  border:1px solid rgba(223,231,224,.42); border-radius:50%; pointer-events:none;
-  transition:width .35s var(--ease-out), height .35s var(--ease-out), margin .35s var(--ease-out),
-             background .35s, border-color .35s, opacity .3s; opacity:0; }
-.cur-dot.act{ width:52px; height:52px; margin:-26px 0 0 -26px; background:rgba(223,231,224,.07); border-color:rgba(223,231,224,.6); }
-@media (hover:hover) and (pointer:fine){ .cur-dot{ opacity:1 } }
+.cur-dot,.cur-ring{position:fixed;z-index:80;top:0;left:0;pointer-events:none;opacity:0;transform:translate3d(-100px,-100px,0)}
+.cur-dot{width:10px;height:10px;margin:-5px 0 0 -5px}
+.cur-ring{width:34px;height:34px;margin:-17px 0 0 -17px}
+.cur-dot i,.cur-ring i{display:block;width:100%;height:100%;border-radius:50%;transform:scale(1);transition:transform .28s var(--ease-out),background .28s,border-color .28s}
+.cur-dot i{background:#c4f078;box-shadow:0 0 0 1px rgba(196,240,120,.18)}
+.cur-ring i{border:1px solid rgba(165,214,190,.62);background:rgba(91,150,137,.08);transition:transform .35s var(--ease-out),background .35s,border-color .35s}
+.cursor-hover .cur-dot i{transform:scale(.55)}
+.cursor-hover .cur-ring i{transform:scale(1.42);background:rgba(91,150,137,.12);border-color:rgba(196,240,120,.72)}
+html.cursor-active,html.cursor-active *{cursor:none!important}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.cursor-active .cur-dot,.cursor-active .cur-ring{opacity:1}}
 
 /* ============================================================= responsive */
 @media (max-width:1080px){
@@ -701,11 +750,12 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 .hero-actions .arrowlink{margin:0;min-height:44px;display:inline-flex;align-items:center;font-size:13px;letter-spacing:.18em}
 .clinic-intro{padding-bottom:clamp(22px,4vw,48px)}
 .clinic-intro .arrowlink{display:inline-flex;margin-top:14px;color:var(--vermilion)}
-.pricing-scene{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,900px);gap:20px;text-align:left;z-index:2}
+.pricing-scene{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,900px);gap:20px;text-align:left;z-index:2}
 .pricing-scene>div{border-top:1px solid var(--vermilion);border-bottom:1px solid var(--line);padding:18px 4px 14px;background:linear-gradient(140deg,rgba(196,240,120,.07),transparent 58%)}
 .pricing-scene span,.pricing-scene small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--bone-dim)}
 .pricing-scene strong{display:block;font-size:clamp(38px,5vw,72px);line-height:1.1;font-weight:400;letter-spacing:-.045em;color:var(--bone)}
 .pricing-scene p{margin:10px 0 0!important;color:var(--vermilion)}
+.pricing-note{grid-column:1/-1;margin:0;color:var(--bone-dim);font-size:.92rem;line-height:1.5}
 .fin .offer{grid-column:1/-1;grid-row:3;margin:0!important;color:var(--bone)}
 .fin>.cta{grid-column:1;grid-row:4!important}
 body[data-layout-closing="b"] .fin{grid-template-columns:1fr;grid-template-rows:auto auto auto auto auto;justify-items:start;align-content:center;text-align:left}
@@ -744,6 +794,9 @@ body[data-layout-closing="b"] .fin .eyebrow{grid-row:1;align-self:start;transfor
 .desk-submit:hover{transform:translateY(-2px)}.desk-submit:active{transform:translateY(1px)}.desk-submit:disabled{opacity:.6;cursor:wait}
 .desk-submit:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .desk-status{min-height:1.5em;color:var(--bone);font-size:14px;line-height:1.6;margin:14px 0 0}.desk-status a{color:var(--vermilion);text-decoration:underline;text-underline-offset:3px}
+.front-desk-sign{min-height:34px;width:210px;margin:0 0 14px;padding:7px 10px;border:1px solid rgba(196,240,120,.38);color:var(--vermilion);font-size:10px;letter-spacing:.16em;text-transform:uppercase;text-align:center}
+.front-desk-sign [data-typewriter]{display:inline-block;min-width:18ch}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .scene-active #walkin .front-desk{opacity:0;transform:translateY(20px);transition:opacity .65s ease-out,transform .65s ease-out}
 .scene-active.walk-arrived #walkin .front-desk{opacity:1;transform:none}
 .no-webgl #walkin .front-desk{opacity:1;transform:none}
@@ -754,6 +807,401 @@ body[data-layout-closing="b"] .fin .eyebrow{grid-row:1;align-self:start;transfor
 .city-foreground .city-edge{position:absolute;left:-4vw;bottom:0;width:17vw;height:68vh;background:linear-gradient(90deg,#070d12 30%,#17242a 94%,transparent);clip-path:polygon(0 0,73% 0,73% 21%,88% 21%,88% 100%,0 100%);opacity:.7}
 .city-foreground .city-edge--right{left:auto;right:-4vw;transform:scaleX(-1);height:55vh;opacity:.55}
 @media(max-width:820px){.city-foreground .city-edge{width:12vw;opacity:.4}}
+
+/* Opening and readable chapter surfaces. The poster is the first paint. */
+#gl{visibility:hidden}
+.scene-rendered #gl{visibility:visible}
+.hero,.no-webgl .hero{
+  min-height:100vh;min-height:100svh;min-height:100dvh;isolation:isolate;justify-content:flex-end;align-items:center;
+  padding:0 var(--pad) max(25px,env(safe-area-inset-bottom));
+  background:radial-gradient(ellipse at 50% 42%,#233d42,#071018 72%);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;z-index:-1;
+  background:url('revoltz-assets/generated/city-hero.svg') center / cover no-repeat;
+  opacity:.56;
+}
+.scene-rendered .hero{background:transparent}
+.scene-rendered .hero::before{display:block;background:linear-gradient(180deg,rgba(3,6,9,.28),transparent 32%,rgba(3,6,9,.08) 76%,rgba(3,6,9,.22));opacity:1}
+.opening-overlay{
+  width:min(100%,680px);text-align:center;padding:24px 16px 0;
+  background:radial-gradient(ellipse at 50% 75%,rgba(5,10,14,.85),transparent 72%);
+  color:#f2f6ef;text-shadow:0 2px 12px #05070a;
+}
+.opening-overlay h1{font:700 clamp(2.9rem,9vw,7rem)/1 system-ui,sans-serif;letter-spacing:.13em;text-indent:.13em}
+.opening-overlay p{margin:8px 0 10px;font:500 clamp(1rem,2vw,1.2rem)/1.4 system-ui,sans-serif}
+.opening-scroll{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:.95rem}
+.opening-scroll span{color:#c4f078}
+#pre{
+  position:absolute;inset:auto 0 13px;width:64px;height:2px;margin-inline:auto;z-index:1;
+  background:transparent;pointer-events:none;overflow:hidden;
+}
+.pre-track{display:block;width:100%;height:100%;background:#66806b}
+.pre-track i{display:block;position:absolute;inset:0 100% 0 0;background:#c4f078;transition:right .22s ease}
+.no-webgl #pre{display:none}
+.page .nav{position:sticky;top:0;width:100%;min-height:64px;height:auto;padding-block:8px;background:#091219;transform:none}
+.page .nav::before{display:none}
+.page .nav-burger{display:none}
+.page .nav-links{position:static;display:flex;align-items:center;gap:3px 18px;flex-flow:row wrap;width:auto;padding:0;background:none;border:0;transform:none;opacity:1;visibility:visible;pointer-events:auto}
+.page .nav-link{display:inline-flex;align-items:center;justify-content:center;min-inline-size:44px;min-width:44px;min-block-size:44px;min-height:44px;height:auto;width:auto;padding:0;border:0;font:600 .9rem system-ui,sans-serif}
+.page .nav-link span{height:auto;line-height:1.4;transform:none!important}
+.page .nav-link .alt{display:none}
+.page .nav-link[aria-current]{color:#c4f078}
+.page .brand-tx i{display:none}
+.page .brand-tx b{font-size:.95rem}
+.page [id]{scroll-margin-top:calc(var(--sticky-header-height, 100px) + 12px)}
+.page #hero,.page#top{scroll-margin-top:0}
+.story-section{display:flex;justify-content:flex-start;align-items:center;min-height:min(69svh,720px)}
+.story-section:nth-of-type(even){justify-content:flex-end}
+.story-panel{
+  width:min(100%,740px);padding:clamp(22px,5vw,60px);
+  border:1px solid #5d756e;border-radius:14px;background:#0b171de8;
+  color:#eff5ef;box-shadow:0 18px 55px #02060950;
+}
+.chapter-label{margin:0 0 12px;color:#c4f078;font-size:.9rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.story-panel .h-sec{text-transform:none;letter-spacing:-.045em;font-size:clamp(2rem,5vw,4.2rem)}
+.story-panel p,.story-steps li{line-height:1.6}
+.story-lead,.story-services p,.story-steps p,.story-faq p{color:#d5ded8;font-size:1rem}
+.dinetap-flow-row{display:flex;align-items:center;gap:14px;margin:10px 0 2px;color:#c4f078}
+.dinetap-flow{width:min(100%,250px);height:42px;overflow:visible;flex:none}
+.dinetap-flow line,.dinetap-flow path,.dinetap-flow rect,.dinetap-flow circle{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.commission-badge{display:inline-flex;align-items:center;min-height:30px;padding:5px 9px;border:1px solid rgba(196,240,120,.38);border-radius:999px;color:#dfe7e0;font-size:10px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+@media(max-width:620px){.dinetap-flow-row{align-items:flex-start;flex-direction:column;gap:8px}.dinetap-flow{width:220px}}
+.story-lead{max-width:52ch;margin:16px 0}
+.story-services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.story-services article{padding:16px;border:1px solid #45605a;border-radius:8px;background:#101e25}
+.story-services h3,.story-steps h3{color:#f0f5ed;font-size:1.18rem;font-weight:700}
+.story-services p,.story-steps p{margin:6px 0}
+.story-services a{color:#c4f078;display:inline-flex;min-height:44px;align-items:center}
+.website-directions summary{cursor:pointer;font-weight:600}
+.website-directions ul{padding-inline-start:1.2em}
+.offer-price{margin:16px 0;color:#c4f078;font-size:clamp(1.15rem,2.5vw,1.6rem);font-weight:600}
+.offer-price strong{color:#f2f6ef}
+.sales-button{display:inline-flex;min-height:48px;align-items:center;gap:12px;margin-top:8px;padding:10px 18px;border-radius:7px;background:#c4f078;color:#071018;font-weight:700}
+.sales-button:hover{background:#ddfaad}
+.sales-button:focus-visible{background:#c4f078;color:#071018}
+.story-steps{margin:20px 0 0;padding-left:1.5em}
+.story-steps li{padding:11px 0 10px 8px}
+.story-steps li::marker{color:#c4f078;font-weight:700}
+.story-faq{margin-top:20px}
+.story-faq details{border-top:1px solid #587065}
+.story-faq summary{padding:14px 0;cursor:pointer;font-size:1.05rem;font-weight:700}
+.story-faq summary:focus-visible{outline:2px solid #c4f078;outline-offset:3px}
+.story-faq p{margin:0 0 15px}
+.portfolio-sec,.fin,.walkin,.foot{background-color:#081218db}
+.portfolio-item,.front-desk{background:#101e25f5}
+.scene-active #walkin .front-desk{opacity:1;transform:none}
+body:not(.scene-active) .page [data-rv],.no-webgl .page [data-rv]{opacity:1;transform:none}
+.page [data-rv]:focus-within{opacity:1;transform:none}
+@media(max-width:820px){
+  .page .nav{gap:6px 12px}
+  .page .nav-links{gap:0 12px}
+  .page .nav-link{font-size:.85rem}
+  .story-services{grid-template-columns:1fr}
+  .story-section{min-height:auto}
+  .hero::before{background-size:auto 100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .page [data-rv]{opacity:1;transform:none}
+  #pre{display:none}
+}
+
+/* The fixed scene occupies the open side of each floor; the copy remains in document flow. */
+.floor-panel{display:contents}
+body.scene-active .page section.sec[data-cam]{
+  display:flex;align-items:center;justify-content:flex-end;
+  min-height:100svh;min-height:100dvh;padding:clamp(64px,12svh,120px) var(--pad);
+  background:transparent;
+}
+.scene-active .page section[data-cam]>.story-panel,
+.scene-active .page section[data-cam]>.floor-panel,
+.scene-active .page .walkin-inner{
+  display:block;position:relative;z-index:2;isolation:isolate;width:min(49%,730px);padding:clamp(20px,3vw,42px);
+  border:1px solid #55716d;border-radius:14px;
+  background:linear-gradient(145deg,#13242bf2,#0b151bf0);box-shadow:0 18px 50px #03070ba0;
+}
+.scene-active .page .portfolio-head{display:block;margin-bottom:18px}
+.scene-active .page .portfolio-head h2{max-width:unset;font-size:clamp(2rem,4vw,3.6rem)}
+.scene-active .page .portfolio-head p{margin-top:12px;max-width:55ch}
+.scene-active .page .portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.scene-active .page .portfolio-item{min-height:180px;padding:14px;transform:none}
+.scene-active .page .portfolio-item p{font-size:.875rem;color:#c7d0ca}
+.scene-active .page .portfolio-item-top{flex-wrap:wrap;gap:4px 8px;color:#c7d0ca}
+.scene-active .page .fin .eyebrow{margin:0 0 12px;padding-top:4px;line-height:1.35}
+.scene-active .page .fin h2{font-size:clamp(2.2rem,5vw,4rem);margin-bottom:22px}
+.scene-active .page .pricing-scene{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.scene-active .page .fin .cta{margin:18px 0 0}
+.scene-active .page .walkin-copy{padding:0;margin-bottom:18px}
+.scene-active .page .walkin h2{font-size:clamp(2.3rem,6vw,4.8rem)}
+.scene-active .page .front-desk{padding:clamp(14px,2vw,24px);background:#0e1a21}
+.scene-active .page .foot{background:#081218e8}
+.scene-active .page .city-foreground{display:none}
+.scene-active .page section.sec[data-cam]:not(.floor-arrived):not(:focus-within)>:is(.story-panel,.floor-panel,.walkin-inner){
+  opacity:0;transform:translate3d(0,28px,0)
+}
+.scene-active .page section.sec[data-cam]>:is(.story-panel,.floor-panel,.walkin-inner){
+  transition:opacity .78s var(--ease-out),transform .86s var(--ease-out)
+}
+@media(max-width:820px){
+  body.scene-active .page section.sec[data-cam]{
+    min-height:100svh;min-height:100dvh;padding:clamp(170px,38svh,340px) var(--pad) 64px;align-items:flex-start
+  }
+  .scene-active .page section[data-cam]>.story-panel,
+  .scene-active .page section[data-cam]>.floor-panel,
+  .scene-active .page .walkin-inner{width:100%}
+}
+@media(max-width:440px){
+  .scene-active .page .portfolio-grid,.scene-active .page .pricing-scene{grid-template-columns:1fr}
+  .scene-active .page .portfolio-item{min-height:130px}
+}
+@media(min-width:621px){
+  .page .nav{gap:clamp(18px,3vw,32px)}
+  .page .nav-links{margin-left:0;flex:1;justify-content:space-between;gap:clamp(12px,2vw,28px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .scene-active .page section.sec[data-cam]>:is(.story-panel,.floor-panel,.walkin-inner){opacity:1;transform:none;transition:none}
+}
+
+/* The loader overlays the first-paint poster and never captures input. */
+#pre{inset:0;width:auto;height:auto;display:grid;place-items:center;background:#07101838;z-index:3}
+#pre .pre-in{width:min(220px,65vw);padding:28px 25px;border:1px solid #75978480;border-radius:14px;background:#08131eeb}
+.loader-emblem{display:block;width:44px;height:44px;margin:0 auto 13px;color:#c4f078}
+#pre .pre-label{color:#deeadf;line-height:1.2;letter-spacing:.31em;margin-bottom:16px}
+#pre .pre-track{position:relative;height:2px;background:#66806b}
+#pre.done{transition:none}
+.tour-preparing{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;color:var(--bone-dim);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.sk-spinner-pulse{display:block;width:14px;height:14px;flex:none;border-radius:100%;background:var(--vermilion);animation:sk-pulseScaleOut 1s infinite ease-in-out}
+@keyframes sk-pulseScaleOut{0%{transform:scale(0)}100%{transform:scale(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sk-spinner-pulse{animation:none}.tour-preparing{margin-top:16px}}
+.opening-scroll .cta-arrow{rotate:135deg}
+#grain,#cursor-dot,#cursor-ring{display:none}
+@media (min-width:821px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .scene-rendered #grain,html.cursor-active #cursor-dot,html.cursor-active #cursor-ring{display:block}
+  #grain{opacity:.038}
+  .page .nav-link{display:grid;min-width:44px;justify-items:center;align-items:center}
+  .page .nav-link span,.page .nav-link .alt{position:static;grid-area:1/1;display:block;transition:transform .42s var(--ease-out),opacity .3s}
+  .page .nav-link .alt{font-size:.8em;letter-spacing:.17em;opacity:0;transform:translateY(115%)!important}
+  .page .nav-link:is(:hover,:focus-visible) span:first-child{opacity:0;transform:translateY(-115%)!important}
+  .page .nav-link:is(:hover,:focus-visible) .alt{opacity:1;transform:none!important}
+}
+/* Shared CTA treatment. Contact fields and the submit button retain their existing rules. */
+:is(.opening-scroll,.sales-button,.cta,.story-services .arrowlink,.showcase a){
+  --mag-x:0px;--mag-y:0px;position:relative;isolation:isolate;overflow:hidden;
+  min-height:44px;display:inline-flex;align-items:center;gap:9px;
+  transition:box-shadow .25s,background-color .25s;
+}
+.magnetic-inner{display:inline-flex;align-items:center;gap:9px;transform:translate3d(var(--mag-x),var(--mag-y),0);transition:transform .23s var(--ease-out)}
+.press-inner{display:block;transition:scale .18s var(--ease-out)}
+.portfolio-item>.press-inner{display:flex;flex-direction:column;min-height:100%}
+:is(.opening-scroll,.sales-button,.cta,.story-services .arrowlink,.showcase a)::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(108deg,transparent 25%,#e6ffb22c 48%,transparent 74%);
+  transform:translateX(-110%);transition:transform .62s var(--ease-out)
+}
+:is(.opening-scroll,.sales-button,.cta,.story-services .arrowlink,.showcase a):hover::after{transform:translateX(110%)}
+:is(.opening-scroll,.sales-button,.cta,.story-services .arrowlink,.showcase a):hover{box-shadow:0 0 18px #c4f07824}
+.cta-arrow{flex:none;transition:transform .3s var(--ease-out)}
+:is(.opening-scroll,.sales-button,.cta,.story-services .arrowlink,.showcase a):hover .cta-arrow{transform:translate(2px,-2px)}
+.opening-scroll,.story-services .arrowlink,.showcase a{padding-inline:10px;border-radius:6px}
+#ambience-toggle{
+  position:fixed;right:max(18px,env(safe-area-inset-right) + 18px);bottom:max(24px,env(safe-area-inset-bottom) + 24px);
+  z-index:57;width:44px;height:44px;padding:0;border:1px solid #658178;border-radius:50%;
+  color:#deeadf;background:#08151eee;place-items:center;cursor:pointer
+}
+#ambience-toggle:not([hidden]){display:grid}
+#ambience-toggle .sound-waves{display:none}
+#ambience-toggle[aria-pressed="true"] .sound-off{display:none}
+#ambience-status{display:none;position:fixed;right:max(18px,env(safe-area-inset-right) + 18px);bottom:max(24px,env(safe-area-inset-bottom) + 24px);z-index:56;padding:8px 12px;border:1px solid rgba(223,231,224,.24);border-radius:999px;background:#08151eee;color:#deeadf;font-size:11px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+#ambience-status:not([hidden]){display:block}
+.portfolio-grid,.scene-active .page .portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:none;border:0}
+.scene-active .page #portfolio{isolation:isolate;background:linear-gradient(180deg,rgba(7,15,20,.78),rgba(7,15,20,.92))}
+.scene-active .page #portfolio::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,15,20,.34),rgba(7,15,20,.82) 72%,rgba(7,15,20,.94))}
+.scene-active .page #portfolio>.floor-panel{width:min(62%,900px);background:none;border:0;box-shadow:none;padding:0}
+.scene-active .page #portfolio>.floor-panel{position:relative;z-index:1}
+.scene-active .page #portfolio .showcase-frame{isolation:isolate}
+.scene-active .page #portfolio :is(.sec-head,.portfolio-head){background:#0a1720f2;border-radius:8px;padding:12px 16px}
+.portfolio-grid .showcase,.scene-active .page .portfolio-grid .showcase{
+  min-width:0;min-height:0;display:flex;flex-direction:column;padding:0;
+  transform:none;background:transparent;border:1px solid #55716d;border-radius:9px;overflow:hidden;
+}
+.showcase-preview{
+  position:absolute;top:10px;right:10px;z-index:3;min-block-size:44px;padding:9px 12px;
+  border:1px solid rgba(223,231,224,.42);border-radius:999px;background:rgba(5,7,10,.76);
+  color:var(--bone);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  opacity:0;transform:translateY(-4px);transition:opacity .25s var(--ease-out),transform .25s var(--ease-out),background-color .2s;
+}
+.showcase:is(:hover,:focus-within,.previewing) .showcase-preview{opacity:1;transform:none}
+.showcase-preview:hover,.showcase-preview:focus-visible,.showcase-preview:active{background:var(--vermilion);color:#071018}
+@media (hover:none){.showcase-preview{opacity:1;transform:none}}
+.showcase-frame{
+  position:relative;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(ellipse at 56% 35%,#39545a,#0c1a24 72%);padding:12px 92px 12px 12px
+}
+.showcase-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#b2dacf23,transparent 40%,#0b162690);pointer-events:none}
+.showcase-silhouette{position:relative;z-index:0;width:100%;height:100%;border:1px solid rgba(190,235,210,.58);border-radius:8px;background:linear-gradient(145deg,#5d7d78 0%,#294b55 36%,#0b1a26 100%);box-shadow:0 16px 32px rgba(0,0,0,.36),0 0 30px rgba(196,240,120,.16);overflow:hidden;transform:perspective(700px) rotateY(-7deg)}
+.showcase-silhouette::before{content:'';position:absolute;inset:12px;border:1px solid rgba(223,231,224,.26);background:linear-gradient(180deg,rgba(223,245,231,.22),transparent 26%),repeating-linear-gradient(90deg,rgba(223,245,231,.10) 0 1px,transparent 1px 28px),repeating-linear-gradient(0deg,rgba(223,245,231,.08) 0 1px,transparent 1px 24px)}
+.showcase-silhouette::after{content:'';position:absolute;width:62%;height:44%;left:19%;top:24%;border-radius:50%;background:radial-gradient(circle,rgba(196,240,120,.28),rgba(196,240,120,0) 70%);filter:blur(8px)}
+.showcase-content{flex:1;padding:14px;background:#101e25f8}
+.showcase-content .status{color:#c4f078;font-size:.7rem;font-weight:700;letter-spacing:.07em}
+.showcase-content h3{margin:7px 0 0}
+.showcase-content p{font-size:.9rem}
+.showcase a{margin:9px -5px 0}
+.scene-rendered .showcase-frame[data-live-preview]{background:none}
+@media(max-width:900px){
+  .scene-active .page #portfolio>.floor-panel{width:100%}
+}
+@media(max-width:620px){
+  .portfolio-grid,.scene-active .page .portfolio-grid{grid-template-columns:1fr}
+  .showcase-frame{aspect-ratio:16/8}
+}
+@media(prefers-reduced-motion:reduce){
+  #pre{display:none!important}
+  :is(.opening-scroll,.sales-button,.cta,.story-services .arrowlink,.showcase a),.cta-arrow,.magnetic-inner{translate:none;transform:none;transition:none}
+  :is(.opening-scroll,.sales-button,.cta,.story-services .arrowlink,.showcase a)::after{display:none}
+}
+@media (pointer:coarse){
+  :is(.primary-cta,.sales-button,.showcase-preview,.story-services article,.portfolio-item,.story-faq summary):active > .press-inner,
+  :is(.primary-cta,.sales-button,.showcase-preview,.story-services article,.portfolio-item,.story-faq summary):active > .magnetic-inner{scale:.98}
+  .tap-ripple{position:absolute;width:24px;height:24px;border-radius:50%;background:rgba(196,240,120,.28);pointer-events:none;transform:translate(-50%,-50%) scale(0);animation:tap-ripple .48s ease-out forwards;z-index:0}
+  .primary-cta .magnetic-inner{position:relative;z-index:1}
+  :where(a,button,summary,select,textarea){min-block-size:44px}
+  .brand{min-block-size:44px}
+  .foot li a{display:inline-flex;align-items:center;min-block-size:44px}
+  .story-faq summary,.website-directions summary{display:flex;align-items:center}
+}
+.page :where(a,button,summary){min-block-size:44px}
+.page :where(a,button){min-inline-size:44px}
+.page :where(a,summary){display:inline-flex;align-items:center}
+.page .story-faq summary,.page .website-directions summary{display:flex;width:100%}
+.page .nav-burger{min-inline-size:44px;min-block-size:44px;padding:0}
+.rail button{min-inline-size:44px;min-block-size:44px}
+
+/* ============================================================= glass surfaces
+   A restrained frost keeps copy legible while letting the night scene remain
+   present. The solid translucent fallback below is intentionally readable on
+   browsers without backdrop-filter support. */
+:is(.story-panel,.story-services article,.portfolio-item,
+    .showcase-content,.pricing-scene>div,.story-faq,.front-desk,
+    .scene-active .page #portfolio :is(.sec-head,.portfolio-head)){
+  border:1px solid rgba(223,231,224,.19);
+  background:linear-gradient(145deg,rgba(18,32,37,.72),rgba(7,15,20,.78));
+  box-shadow:0 18px 55px rgba(2,6,9,.36),inset 0 1px 0 rgba(255,255,255,.055);
+  -webkit-backdrop-filter:blur(10px) saturate(1.08);
+  backdrop-filter:blur(10px) saturate(1.08);
+}
+.opening-overlay{border-radius:16px;padding:26px 22px 20px}
+.story-panel{border-color:rgba(196,240,120,.28)}
+.pattern-dots-sm{
+  background-image:radial-gradient(rgba(223,231,224,.11) .7px,transparent .7px),linear-gradient(145deg,rgba(18,32,37,.72),rgba(7,15,20,.78));
+  background-size:12px 12px,auto;
+  background-blend-mode:screen,normal;
+}
+.story-services article{border-radius:10px;background:linear-gradient(145deg,rgba(16,30,37,.66),rgba(7,15,20,.75))}
+.portfolio-item{border-radius:10px;overflow:hidden}
+.showcase-content{border:0;border-top:1px solid rgba(223,231,224,.12);border-radius:0;background:linear-gradient(145deg,rgba(16,30,37,.70),rgba(7,15,20,.82))}
+.pricing-scene>div{border-top-color:var(--vermilion);border-radius:10px;padding-inline:16px}
+.story-faq{padding:6px 18px 10px;border-radius:12px}
+.story-faq details>p{margin-bottom:15px}
+html.faq-enhanced .story-faq details>p{max-height:0;opacity:0;overflow:hidden;margin-bottom:0;will-change:max-height,opacity}
+html.faq-enhanced .story-faq details:not([open])>p{max-height:0;opacity:0}
+html.faq-enhanced .story-faq details[open]>p{max-height:none;opacity:1;overflow:visible;margin-bottom:15px}
+.front-desk{background:linear-gradient(145deg,rgba(18,35,35,.74),rgba(7,13,17,.82))}
+.desk-note{margin:-12px 0 22px;color:var(--bone-dim);font-size:12px;line-height:1.5}
+.floor-links{display:grid;gap:4px;margin-top:22px}
+.floor-links p,.floor-status{margin:0;color:var(--bone-dim);font-size:.88rem;line-height:1.5}
+.floor-status{margin-top:16px;color:var(--vermilion);font-weight:600}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :is(.story-panel,.story-services article,.portfolio-item,
+      .showcase-content,.pricing-scene>div,.story-faq,.front-desk,
+      .scene-active .page #portfolio :is(.sec-head,.portfolio-head)){
+    background:rgba(8,18,24,.94);
+  }
+}
+@media(max-width:820px){
+  :is(.story-panel,.story-services article,.portfolio-item,
+      .showcase-content,.pricing-scene>div,.story-faq,.front-desk){
+    -webkit-backdrop-filter:blur(7px) saturate(1.04);
+    backdrop-filter:blur(7px) saturate(1.04);
+  }
+}
+.portfolio-item,.pricing-scene>div{
+  --spot-x:50%;--spot-y:35%;position:relative;overflow:hidden;
+}
+.portfolio-item::before,.pricing-scene>div::before{
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
+  background:radial-gradient(220px circle at var(--spot-x) var(--spot-y),rgba(196,240,120,.16),transparent 68%);
+  transition:opacity .35s ease;
+}
+.portfolio-item>*,.pricing-scene>div>*{position:relative;z-index:1}
+@media (hover:hover) and (pointer:fine){
+  .portfolio-item:hover::before,.portfolio-item:focus-within::before,.pricing-scene>div:hover::before,.pricing-scene>div:focus-within::before{opacity:1}
+}
+@media (hover:none){.portfolio-item::before,.pricing-scene>div::before{opacity:.55}}
+@keyframes tap-ripple{to{opacity:0;transform:translate(-50%,-50%) scale(9)}}
+.fin>.cta::before{
+  content:'';position:absolute;inset:-2px;z-index:-2;border-radius:inherit;padding:1px;
+  background:conic-gradient(from 0deg,transparent 0 28%,#c4f078 42%,#f4f8ee 51%,transparent 67%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;opacity:0;
+}
+.fin>.cta:is(:hover,:focus-visible)::before{opacity:1;animation:star-border 1.35s linear 1}
+@keyframes star-border{to{transform:rotate(360deg)}}
+.fin>.cta{margin-bottom:max(0px,env(safe-area-inset-bottom))}
+@media(forced-colors:active){
+  :is(a,button,summary,input,select,textarea):focus-visible{outline:2px solid CanvasText;outline-offset:3px}
+  .portfolio-item,.pricing-scene>div,.story-panel,.front-desk{border:1px solid CanvasText}
+}
+
+/* Phone art direction: keep the frame airy enough for the building, reserve
+   the safe areas, and make the sticky directory a single calm rail. */
+.scene-rendered .hero::before{background:linear-gradient(180deg,rgba(3,6,9,.28),transparent 32%,rgba(3,6,9,.08) 76%,rgba(3,6,9,.22))}
+#vignette{background:radial-gradient(150% 118% at 50% 44%,transparent 34%,rgba(2,4,6,.27) 78%,rgba(2,4,6,.38) 100%)}
+.pricing-scene span,.pricing-scene small{color:#dbe9df}
+.pricing-scene p{color:#d8f59a}
+.pricing-note{color:#f0f7ec;font-weight:600;padding:10px 12px;border-left:2px solid var(--vermilion);background:rgba(196,240,120,.09)}
+.fin>.cta{background:var(--vermilion);border-color:var(--vermilion);color:#071018;box-shadow:0 12px 30px rgba(196,240,120,.2)}
+.fin>.cta:is(:hover,:focus-visible){background:#ddfaad;border-color:#ddfaad;color:#071018}
+.foot{padding-bottom:calc(clamp(26px,4vh,40px) + env(safe-area-inset-bottom))}
+
+@media(max-width:620px){
+  :root{--nav-h:72px}
+  .page .nav{height:72px;min-height:72px;padding-block:10px;gap:4px;overflow:hidden}
+  .page .brand{flex:0 0 64px;min-width:64px;min-block-size:44px;gap:0}
+  .page .brand-tx b{font-size:.70rem;letter-spacing:.08em;white-space:nowrap}
+  .page .nav-links{flex:1 1 auto;min-width:0;width:auto;margin-left:0;display:flex;flex-wrap:nowrap;gap:0;overflow:visible;justify-content:space-evenly;padding:0}
+  .page .nav-link{flex:0 0 44px;width:44px;min-inline-size:44px;min-block-size:44px;padding:0;font-size:.64rem;letter-spacing:0;white-space:nowrap;overflow:visible}
+  .page .nav-link span{white-space:nowrap;transform:scaleX(.72)}
+  .page [id]{scroll-margin-top:calc(var(--sticky-header-height,72px) + 24px)}
+  .opening-overlay{padding:22px 18px 18px}
+  .opening-overlay p{max-width:34ch;margin-inline:auto;line-height:1.35;text-wrap:balance}
+  #ambience-toggle{right:18px;top:auto;bottom:calc(env(safe-area-inset-bottom) + 76px);box-shadow:0 10px 26px rgba(0,0,0,.34)}
+  body.scene-active .page section.sec[data-cam]{padding-top:calc(clamp(210px,46svh,390px) + 28px);padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+  .scene-active .page #eternity>.floor-panel{position:relative;margin-top:16px;padding-top:32px;background:rgba(7,15,20,.96);z-index:2;isolation:isolate;-webkit-backdrop-filter:blur(12px) saturate(1.04);backdrop-filter:blur(12px) saturate(1.04)}
+  .scene-active .page #eternity .eyebrow{margin-top:0}
+  .pricing-scene>div{padding-block:16px}
+  .pricing-note{margin-top:10px}
+  .foot-base{padding-bottom:max(28px,calc(20px + env(safe-area-inset-bottom)))}
+  .walkin{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+  :is(.story-panel,.story-services article,.portfolio-item,.showcase-content,.pricing-scene>div,.story-faq,.front-desk){
+    background:linear-gradient(145deg,rgba(18,32,37,.84),rgba(7,15,20,.90));
+    -webkit-backdrop-filter:blur(4px) saturate(1.02);
+    backdrop-filter:blur(4px) saturate(1.02);
+  }
+}
+.scene-active #fg-sky .city-foreground{display:none}
+@keyframes revoltz-cover-kenburns{from{transform:scale(1.001)}to{transform:scale(1.035)}}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .portfolio-item>.press-inner{transform:perspective(900px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg));transition:transform .42s var(--ease-out)}
+  .showcase.rv-in .showcase-image{animation:revoltz-cover-kenburns 16s ease-out both}
+}
+@media(max-width:620px){
+  #floor-indicator{left:auto;right:18px;top:calc(var(--nav-h) + 10px);bottom:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  #floor-indicator{transition:none;transform:none}
+  .showcase-frame .showcase-image{animation:none!important;transition:none}
+}
 </style>
 <noscript><style>
   #pre,#gl,#grain,.nav-burger,.peek-play{display:none!important}
@@ -769,172 +1217,194 @@ body[data-layout-closing="b"] .fin .eyebrow{grid-row:1;align-self:start;transfor
   .word-fb{display:block;position:absolute;left:0;right:0;bottom:16%;z-index:1;font:600 clamp(45px,13vw,210px)/.78 'Onest',system-ui,sans-serif;letter-spacing:-.035em;text-align:center;pointer-events:none;color:#dfe7e0}
   @media(max-width:820px){.nav-links{position:absolute;top:var(--nav-h);left:0;right:0;bottom:auto;width:100%;padding:10px var(--pad);display:flex;flex-direction:row;flex-wrap:wrap;gap:8px 20px;transform:none;opacity:1;visibility:visible;pointer-events:auto;background:#05070a;border:0}.nav-links .nav-link{width:auto;padding:6px 0;border:0;font-size:12px}.nav-links .alt{display:none}.hero-top{padding-top:calc(var(--nav-h) + 92px)}}
 </style></noscript>
+<style>
+/* Portfolio cover photos keep the existing frame treatment and add only a restrained image lift. */
+.showcase-frame .showcase-image{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;border-radius:7px;opacity:0;object-fit:cover;object-position:center;box-shadow:inset 0 0 0 1px rgba(196,240,120,.28),0 0 24px rgba(196,240,120,.12);transform:scale(1.001);transition:opacity .3s ease,transform .65s var(--ease-out)}
+.showcase-frame .showcase-image.is-loaded{opacity:1}
+.showcase-frame::after{z-index:2}
+.showcase:is(:hover,:focus-within,.previewing) .showcase-image{transform:scale(1.045)}
+</style>
 </head>
 <body data-layout-hero="b" data-layout-story="b" data-layout-gallery="b"
       data-layout-curriculum="b" data-layout-closing="b" data-layout-footer="b">
 
 <canvas id="gl" aria-hidden="true"></canvas>
-<div id="vignette"></div>
-<div id="grain"></div>
-<div class="cur-dot" id="cursor"></div>
+<div id="grain" aria-hidden="true"></div>
+<div id="floor-progress" aria-hidden="true"></div>
+<div class="cur-dot" id="cursor-dot" aria-hidden="true"><i></i></div>
+<div class="cur-ring" id="cursor-ring" aria-hidden="true"><i></i></div>
+<span id="ambience-status" role="status" aria-live="polite" hidden></span>
+<audio id="ambience-audio" preload="none" loop playsinline src="revoltz-assets/ambience.mp3" aria-label="Revoltz ambience"></audio>
+<button type="button" id="ambience-toggle" aria-label="Toggle sound" aria-pressed="false">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="sound-off" d="m16 9 5 6m0-6-5 6"/></svg>
+</button>
+<div id="floor-indicator" class="is-ready" aria-live="polite" aria-atomic="true"><span>00 / ENTRANCE</span></div>
 
 <!-- ============================================================ preloader -->
-<div id="pre">
-  <div class="pre-in">
-    <div class="pre-mark">
-      <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
-        <circle cx="22" cy="24" r="9.5" stroke="#c4f078" stroke-width="1.2"/>
-        <path d="M6 12h32M9.5 17h25M22 8v28" stroke="#dfe7e0" stroke-width="1.2"/>
-      </svg>
-    </div>
-    <div class="pre-label">REVOLTZ</div>
-    <div class="pre-bar"><i id="pre-fill"></i></div>
-    <div class="pre-meta">
-      <span>Building the Revoltz world</span><b><span id="pre-pct">0</span>%</b>
-    </div>
-  </div>
-</div>
+
 
 <!-- ============================================================ nav -->
+
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="page" id="top">
+<main id="main" tabindex="-1">
+
+<!-- ============================================================ hero -->
+<section class="hero" id="hero" data-cam="0" aria-label="Revoltz">
+  <div class="opening-overlay">
+    <h1 class="sr-only">Revoltz — QR menus, clinic booking, websites and AI tools for businesses.</h1>
+    <p id="hero-tagline">QR menus for cafes. Online booking for clinics. Websites and AI tools for every business.</p>
+
+    <a class="opening-scroll primary-cta" href="#portfolio"><span class="magnetic-inner">See our work <svg class="cta-arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 12.5l9-9m-6 0h6v6" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
+  </div>
+  <div id="pre" aria-hidden="true">
+    <div class="pre-in">
+      <svg class="loader-emblem" viewBox="0 0 48 48" fill="none"><path d="M24 4 44 15v18L24 44 4 33V15z" stroke="currentColor"/><path d="M15 34V14h13l6 5v5l-7 4 8 7M15 27h12" stroke="currentColor" stroke-width="2"/></svg>
+      <div class="pre-label">REVOLTZ</div>
+      <div class="tour-preparing"><span class="sk-spinner-pulse" aria-hidden="true"></span><span>Preparing the tour</span></div>
+      <span class="pre-track"><i id="pre-fill"></i></span>
+    </div>
+  </div>
+</section>
+<script>
+  if (!document.documentElement.classList.contains('preloader-skip')) setTimeout(() => document.getElementById('pre')?.classList.add('done'), 900);
+</script>
+
 <header class="nav" id="nav">
   <a class="brand" href="#top" data-cursor>
-    <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
-      <circle cx="22" cy="25" r="8.6" fill="#c4f078" fill-opacity=".9"/>
-      <path d="M5 13h34M9 18.4h26M22 8.5v27" stroke="#dfe7e0" stroke-width="1.5"/>
-      <path d="M14 35.5h16" stroke="#dfe7e0" stroke-width="1.2" stroke-opacity=".6"/>
-    </svg>
     <span class="brand-tx"><b>REVOLTZ</b><i>SOFTWARE / WEBSITES / INDIA</i></span>
   </a>
   <nav class="nav-links" id="navlinks">
-    <a class="nav-link" href="#gate" data-cursor><span>DineTap</span><span class="alt">EXPLORE</span></a>
-    <a class="nav-link" href="#portfolio" data-cursor><span>Work</span><span class="alt">PORTFOLIO</span></a>
-    <a class="nav-link" href="#pathways" data-cursor><span>ClinicTap</span><span class="alt">EXPLORE</span></a>
-    <a class="nav-link" href="#lessons" data-cursor><span>Websites</span><span class="alt">EXPLORE</span></a>
-    <a class="nav-link" href="#eternity" data-cursor><span>Pricing</span><span class="alt">EXPLORE</span></a>
+    <a class="nav-link" href="#gate" data-cursor><span>Tour</span><span class="alt" aria-hidden="true">TOUR</span></a>
+    <a class="nav-link" href="#portfolio" data-cursor><span>Work</span><span class="alt" aria-hidden="true">WORK</span></a>
+    <a class="nav-link" href="#faq"><span>FAQs</span><span class="alt" aria-hidden="true">FAQS</span></a>
+    <a class="nav-link" href="#walkin"><span>Contact</span><span class="alt" aria-hidden="true">CONTACT</span></a>
+    <a class="nav-link" href="#eternity" data-cursor><span>Pricing</span><span class="alt" aria-hidden="true">PRICING</span></a>
   </nav>
   <button class="nav-burger" aria-label="Menu" data-cursor><i></i><i></i></button>
 </header>
 
-<div class="page" id="top">
-
-<!-- ============================================================ hero -->
-<section class="hero" id="hero" data-cam="0">
-  <div class="hero-top">
-    <div class="eyebrow" data-rv="fade"><span class="dot"></span> Chapter 00 — Revoltz</div>
-    <h1 class="display h-hero">
-      <span class="mask-line"><span>We build our own</span></span>
-      <span class="mask-line"><span>AI software.</span></span>
-      <span class="mask-line"><span>Then we build yours.</span></span>
-    </h1>
-    <p class="hero-sub body" data-rv="up">Independent software and websites for Indian cafes, clinics and local businesses.</p>
-    <div class="hero-actions"><a class="cta" data-wa href="https://wa.me/917709921427" data-cursor>Talk on WhatsApp ↗</a><a class="arrowlink" href="https://dinetap.revoltz.cc/" target="_blank" rel="noopener" data-cursor>See DineTap live ↗</a></div>
-  </div>
-
-  <div class="hero-spacer"></div>
-
-  <div class="hero-foot">
-    <div class="hero-cue" data-rv="fade"><span>Scroll to enter</span><span class="track"><i></i></span></div>
-    <div class="chapters" id="chips">
-      <div class="chip" data-chip="0" data-rv="up"><span class="num">01</span>
-        <span class="tx"><b>DineTap</b><p>QR menus and table ordering.</p></span></div>
-      <div class="chip" data-chip="1" data-rv="up"><span class="num">02</span>
-        <span class="tx"><b>ClinicTap</b><p>Simpler clinic appointments.</p></span></div>
-      <div class="chip" data-chip="2" data-rv="up"><span class="num">03</span>
-        <span class="tx"><b>Websites</b><p>Your business, on the web.</p></span></div>
-      <div class="chip" data-chip="3" data-rv="up"><span class="num">04</span>
-        <span class="tx"><b>Pricing</b><p>Simple, visible prices.</p></span></div>
+<section class="sec story-section" id="what-we-do" data-cam="1" aria-labelledby="story-title">
+  <div class="story-panel pattern-dots-sm">
+    <p class="chapter-label" data-rv="fade">Lobby / Reception</p>
+    <h2 id="story-title" class="display h-sec" data-rv="up">Welcome to the Revoltz building.</h2>
+    <p class="story-lead" data-rv="up">Start in reception, meet the products on their floors, and finish at the rooftop.</p>
+    <div class="story-services">
+      <article id="pathways" data-rv="up"><div class="press-inner"><h3>ClinicTap</h3><p>Early access at Rs 799/month per clinic. Patients can see services and fees, choose a doctor and time, and book ahead online from a booking link.</p><a class="arrowlink" href="https://wa.me/917709921427?text=Hi%2C%20I%27d%20like%20to%20see%20the%20ClinicTap%20demo." target="_blank" rel="noopener">Ask for a ClinicTap demo on WhatsApp <svg class="cta-arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 12.5l9-9m-6 0h6v6" stroke="currentColor" stroke-width="1.5"/></svg></a></div></article>
+      <article id="lessons" data-rv="up"><div class="press-inner"><h3>Websites</h3><p>A website built around your business, with its own presence and a clear way for customers to reach you.</p><a class="arrowlink" href="#eternity">See website pricing ↓</a><details class="website-directions"><summary><span class="press-inner">Website design directions</span></summary><ul><li>Minimal editorial — Quiet type. Confident spacing.</li><li>Bold &amp; playful — A louder identity for a lively place.</li><li>Warm local business — Familiar, human and easy to use.</li><li>Dark premium — Atmosphere with a purpose.</li><li>Your own direction — Tell us what your customers need.</li></ul></details></div></article>
+      <article id="ai-automation" data-rv="up"><h3>AI automation</h3><p>Tell us which tasks your team repeats every day — we build custom AI tools to handle them. Every project gets a custom quote.</p><a class="arrowlink" href="#walkin">Discuss a custom build <svg class="cta-arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 12.5l9-9m-6 0h6v6" stroke="currentColor" stroke-width="1.5"/></svg></a></article>
     </div>
   </div>
-
-  <a class="peek" href="#gate" data-view="3" data-rv="fade" data-cursor aria-label="Preview DineTap">
-    <!-- data-frame, or the live view is blitted over the whole anchor and
-         runs on down behind the caption instead of stopping at the frame -->
-    <span class="peek-fr" data-frame></span>
-    <span class="peek-play"><svg viewBox="0 0 22 22" fill="none"><path d="M8 5.6 16.4 11 8 16.4z" fill="#dfe7e0"/></svg></span>
-    <span class="peek-cap"><b class="jp">DINETAP</b><i>QR menus &amp; table ordering</i></span>
-  </a>
-
-  <div class="word-fb" aria-hidden="true">REVOLTZ</div>
-
-  <div class="hero-side" data-rv="up"><span class="v">INDEPENDENT / INDIA</span></div>
 </section>
 
-<!-- ============================================================ chapter I -->
-<section class="sec" id="gate" data-cam="1">
-  <!-- foreground: the wall arrives first, the pine at the edge, the grass last -->
-  <div class="fg city-foreground" data-fg="gate" aria-hidden="true"><span class="city-edge" data-fg-in="left"></span><span class="city-edge city-edge--right" data-fg-in="right"></span></div>
-  <div class="sec-head" data-rv="fade"><span class="k"><b>01</b> — DineTap</span><span class="rule"></span><span class="k">PRODUCT / LIVE</span></div>
-  <div class="gate-grid">
-    <h2 class="display h-sec" data-rv="up">A menu on every table. Orders in your hands.</h2>
-    <div class="gate-copy">
-      <p class="lead" data-rv="up">DineTap gives cafes a QR menu and table ordering without commission on each order.</p>
-      <p class="body" data-rv="up">Guests scan, browse and order from their phones. You stay in control of the menu and the service.</p>
-      <a class="arrowlink" href="https://dinetap.revoltz.cc/" target="_blank" rel="noopener" data-cursor><span>See DineTap live</span><span class="ar">↗</span></a>
+<!-- ============================================================ floor 01 -->
+<section class="sec story-section" id="gate" data-cam="2" aria-labelledby="dinetap-title">
+  <div class="story-panel offer-panel">
+    <p class="chapter-label" data-rv="fade">Floor 01 / DineTap</p>
+    <h2 id="dinetap-title" class="display h-sec" data-rv="up">DineTap floor: QR menu + table ordering for Indian cafés</h2>
+    <p class="offer-price" data-rv="up"><strong>Rs 999/month.</strong> Rs 4,999 for 6 months, or Rs 8,999/year. Zero commission on orders. Try it free for one month. No automatic charges.</p>
+    <div class="dinetap-flow-row" data-dinetap-tools data-rv="up">
+      <svg class="dinetap-flow" viewBox="0 0 250 42" role="img" aria-label="Table to kitchen ordering flow"><rect x="8" y="12" width="30" height="18" rx="2"/><circle cx="23" cy="21" r="4"/><path d="M54 21h54m-8-6 8 6-8 6M142 12h20v18h-20zM174 21h54m-8-6 8 6-8 6"/></svg>
+      <span class="commission-badge"><span data-countup>0</span>% order commission</span>
+    </div>
+    <p class="story-lead" data-rv="up">Guests scan the table QR, browse the menu on their phone, place an order, and the kitchen gets the ticket. DineTap also supports dish search, vegetarian filtering, cart ordering and order tracking.</p>
+    <div class="floor-links" data-rv="up">
+      <a class="arrowlink" href="https://dinetap.revoltz.cc/customer.html?restaurant=cafe-chaska&table=T01" target="_blank" rel="noopener">See it live — Cafe Chaska demo <svg class="cta-arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 12.5l9-9m-6 0h6v6" stroke="currentColor" stroke-width="1.5"/></svg></a>
     </div>
   </div>
-  <div class="gate-stats" data-rv="up"><div><b>₹999</b><span>Per month</span></div><div><b>0%</b><span>Commission</span></div><div><b>QR</b><span>Menus</span></div><div><b>LIVE</b><span>Table ordering</span></div></div>
 </section>
 
-<!-- ============================================================ portfolio -->
-<section class="sec portfolio-sec" id="portfolio">
-  <div class="sec-head" data-rv="fade"><span class="k"><b>01A</b> — Portfolio</span><span class="rule"></span><span class="k">REAL WORK / HONEST LABELS</span></div>
-  <div class="portfolio-head"><h2 class="display h-sec" data-rv="up">Things we have put in the world.</h2><p class="body-lg" data-rv="up">A small, honest showcase of work that is live, in demo, or this site itself. No invented case studies.</p></div>
+<!-- ============================================================ floor 02 -->
+<section class="sec story-section" id="how-it-works" data-cam="3" aria-labelledby="steps-title">
+  <div class="story-panel">
+    <p class="chapter-label" data-rv="fade">Floor 02 / ClinicTap</p>
+    <h2 id="steps-title" class="display h-sec" data-rv="up">Let patients book appointments online.</h2>
+    <p class="story-lead" data-rv="up">Patients can book ahead online after seeing services and fees, choosing a doctor and time, and receiving a booking confirmation. Staff can see the booked appointments in one place.</p>
+    <ol class="story-steps">
+      <li data-rv="up"><h3>Reception and services</h3><p>Patients open the booking link and see services, fees and open times.</p></li>
+      <li data-rv="up"><h3>Pick a doctor and time</h3><p>They choose the doctor and appointment slot that works for them.</p></li>
+      <li data-rv="up"><h3>Booking confirmation</h3><p>The appointment is confirmed, while the team sees the day in its dashboard.</p></li>
+    </ol>
+    <a class="sales-button" href="https://clinictap.onrender.com/b/smilecare" target="_blank" rel="noopener" data-rv="up"><span class="press-inner">See it live — sample booking page <svg class="cta-arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 12.5l9-9m-6 0h6v6" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
+    <p class="floor-status">Early access — Rs 799/month per clinic.</p>
+  </div>
+</section>
+
+<!-- ============================================================ floor 03 -->
+<section class="sec portfolio-sec" id="portfolio" data-cam="4" aria-labelledby="portfolio-title">
+  <div class="floor-panel">
+  <div class="sec-head" data-rv="fade"><span class="k"><b>Floor 03</b> — Work</span><span class="rule"></span><span class="k">REAL WORK / NEXT COMMISSION</span></div>
+  <div class="portfolio-head"><h2 id="portfolio-title" class="display h-sec" data-rv="up">Walk through the work.</h2><p class="body-lg" data-rv="up">Two work samples from Revoltz, plus an open space for the next business we build for.</p></div>
   <div class="portfolio-grid">
-    <article class="portfolio-item" data-rv="up"><div class="portfolio-item-top"><span>01 / DineTap</span><span class="status">LIVE TRIAL</span></div><h3>Chai Cafe</h3><p>Nandurbar · DineTap QR menu · 126 items</p><a href="https://dinetap.revoltz.cc/customer.html?restaurant=chai-cafe&amp;table=T01" target="_blank" rel="noopener" data-cursor>Open menu <span>↗</span></a></article>
-    <article class="portfolio-item" data-rv="up"><div class="portfolio-item-top"><span>02 / DineTap</span><span class="status">DEMO</span></div><h3>Cafe Chaska</h3><p>DineTap demo menu · approximately 62 items</p><a href="https://dinetap.revoltz.cc/customer.html?restaurant=cafe-chaska&amp;table=T01" target="_blank" rel="noopener" data-cursor>Open demo <span>↗</span></a></article>
-    <article class="portfolio-item" data-rv="up"><div class="portfolio-item-top"><span>03 / ClinicTap</span><span class="status">DEMO</span></div><h3>ClinicTap</h3><p>Clinic appointment booking demo for a clearer day at the clinic.</p><a href="https://clinictap.onrender.com" target="_blank" rel="noopener" data-cursor>Open demo <span>↗</span></a></article>
-    <article class="portfolio-item" data-rv="up"><div class="portfolio-item-top"><span>04 / Revoltz</span><span class="status">WORK SAMPLE</span></div><h3>This site</h3><p>The Revoltz site itself: a live work sample for independent businesses in India.</p><a href="https://revoltz-ai.github.io/Revoltz/" target="_blank" rel="noopener" data-cursor>Open site <span>↗</span></a></article>
+    <article class="portfolio-item showcase" data-rv="up" data-view="0">
+      <div class="press-inner"><div class="showcase-frame showcase-site" data-frame><img class="showcase-image" src="revoltz-assets/cover-revoltz-site.jpg" width="1672" height="941" alt="Cover view of the Revoltz cinematic website" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" onerror="this.hidden=true"><span class="showcase-silhouette"></span><button class="showcase-preview" type="button" aria-label="Preview the Revoltz site floor" aria-pressed="false"><span class="press-inner">Preview floor</span></button></div>
+      <div class="showcase-content"><span class="status">work sample</span><h3>This Revoltz site</h3><p>The cinematic 3D site you are exploring.</p><a href="#top" data-cursor>Replay the tour <svg class="cta-arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 12.5l9-9m-6 0h6v6" stroke="currentColor" stroke-width="1.5"/></svg></a></div></div>
+    </article>
+    <article class="portfolio-item showcase" data-rv="up" data-view="2">
+      <div class="press-inner"><div class="showcase-frame showcase-site" data-frame><img class="showcase-image" src="revoltz-assets/cover-previous-site.jpg" width="1672" height="941" alt="Cover view of Revoltz's previous website" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" onerror="this.hidden=true"><span class="showcase-silhouette"></span><button class="showcase-preview" type="button" aria-label="Preview the previous Revoltz website floor" aria-pressed="false"><span class="press-inner">Preview floor</span></button></div>
+      <div class="showcase-content"><span class="status">previous Revoltz work</span><h3>Our previous website</h3><p>Revoltz's earlier website, built before this cinematic tour.</p><a href="https://revoltz-ai.github.io/revoltz-legacy/" target="_blank" rel="noopener" data-cursor>View our previous website <svg class="cta-arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 12.5l9-9m-6 0h6v6" stroke="currentColor" stroke-width="1.5"/></svg></a></div></div>
+    </article>
+    <article class="portfolio-item showcase" data-rv="up" data-view="1">
+      <div class="press-inner"><div class="showcase-frame showcase-site" data-frame><span class="showcase-silhouette"></span><button class="showcase-preview" type="button" aria-label="Preview the future client website floor" aria-pressed="false"><span class="press-inner">Preview floor</span></button></div>
+      <div class="showcase-content"><span class="status">future work sample</span><h3>Your website here</h3><p>A considered digital home for the next business we build with.</p><a href="#walkin" data-cursor>Start a website conversation <svg class="cta-arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 12.5l9-9m-6 0h6v6" stroke="currentColor" stroke-width="1.5"/></svg></a></div></div>
+    </article>
+  </div>
   </div>
 </section>
 
-<!-- ============================================================ chapter II -->
-<section class="sec" id="pathways" data-cam="2">
-  <!-- foreground: the garden frames the mosaic from the sides and the two lower corners -->
-  <div class="fg city-foreground" data-fg="pathways" aria-hidden="true"><span class="city-edge" data-fg-in="left"></span><span class="city-edge city-edge--right" data-fg-in="right"></span></div>
-  <div class="sec-head" data-rv="fade"><span class="k"><b>02</b> — ClinicTap</span><span class="rule"></span><span class="k">EARLY ACCESS</span></div>
-  <div class="cur-head clinic-intro"><h2 class="display h-sec" data-rv="up">A clearer day at the clinic.</h2><p class="body-lg" data-rv="up">Simpler appointment booking for clinics. ClinicTap is in early access; join the waitlist to hear when it is ready.</p><a class="arrowlink" data-wa href="https://wa.me/917709921427" data-cursor>Join the waitlist ↗</a></div>
-  <div class="cards" id="cards">
-    <article class="card" data-rv="up" data-view="0"><div class="card-fr" data-frame><span class="card-ar">01 ↗</span><div class="card-lab"><b>Book</b><span>01 / 03</span></div></div><div class="card-meta"><span>Choose a time</span><span>CLINICTAP</span></div></article>
-    <article class="card" data-rv="up" data-view="1"><div class="card-fr" data-frame><span class="card-ar">02 ↗</span><div class="card-lab"><b>Confirm</b><span>02 / 03</span></div></div><div class="card-meta"><span>Keep the schedule clear</span><span>EARLY ACCESS</span></div></article>
-    <article class="card" data-rv="up" data-view="2"><div class="card-fr" data-frame><span class="card-ar">03 ↗</span><div class="card-lab"><b>Welcome</b><span>03 / 03</span></div></div><div class="card-meta"><span>Make the visit easier</span><span>INDIA</span></div></article>
-  </div>
-</section>
+<!-- ============================================================ floor 02 is the ClinicTap product floor above -->
 
-<!-- ============================================================ chapter III -->
-<section class="sec" id="lessons" data-cam="3">
-  <!-- foreground: a low periphery for the atlas — wall fragment, basalt, one stand of grass -->
-  <div class="fg city-foreground" data-fg="lessons" aria-hidden="true"><span class="city-edge" data-fg-in="left"></span><span class="city-edge city-edge--right" data-fg-in="right"></span></div>
-  <div class="sec-head" data-rv="fade"><span class="k"><b>03</b> — Websites</span><span class="rule"></span><span class="k">DESIGN DIRECTIONS</span></div>
-  <div class="cur-head"><h2 class="display h-sec" data-rv="up">We'll build yours. ₹4,999 one-time.</h2><p class="body-lg" data-rv="up">A website built around your business, with its own presence and a clear way for customers to reach you.</p></div>
-  <div class="cur" id="cur">
-    <div class="les" data-les="0"><span class="k">01</span><h3>Minimal editorial</h3><p>Quiet type. Confident spacing.</p><span class="t">STYLE</span><i class="bar"></i></div>
-    <div class="les" data-les="1"><span class="k">02</span><h3>Bold &amp; playful</h3><p>A louder identity for a lively place.</p><span class="t">STYLE</span><i class="bar"></i></div>
-    <div class="les" data-les="2"><span class="k">03</span><h3>Warm local business</h3><p>Familiar, human and easy to use.</p><span class="t">STYLE</span><i class="bar"></i></div>
-    <div class="les" data-les="3"><span class="k">04</span><h3>Dark premium</h3><p>Atmosphere with a purpose.</p><span class="t">STYLE</span><i class="bar"></i></div>
-    <div class="les" data-les="4"><span class="k">05</span><h3>Your own direction</h3><p>Tell us what your customers need.</p><span class="t">TALK</span><i class="bar"></i></div>
-  </div>
-</section>
 
-<!-- ============================================================ chapter IV -->
-<section class="sec fin" id="eternity" data-cam="4">
+<!-- ============================================================ floor 03 is the work floor above -->
+
+
+<!-- ============================================================ floor 04 -->
+<section class="sec fin" id="eternity" data-cam="5">
   <!-- foreground: the closing horizon: hill, ruins, grass, and the last branch -->
   <div class="fg city-foreground" data-fg="eternity" aria-hidden="true"><span class="city-edge" data-fg-in="left"></span><span class="city-edge city-edge--right" data-fg-in="right"></span></div>
-  <div class="eyebrow" data-rv="fade">Chapter 04 — Pricing &amp; contact</div>
-  <h2 class="display" data-rv="up">Make your next move.</h2>
+  <div class="floor-panel">
+  <div class="eyebrow" data-rv="fade">Floor 04 / Rooftop — Pricing</div>
+  <h2 class="display" data-rv="up">The rooftop view.</h2>
   <div class="pricing-scene" data-rv="up">
-    <div><span>01 / WEBSITE</span><strong>₹4,999</strong><small>one-time build</small><p>Care plan ₹399/month</p></div>
-    <div><span>02 / AI AUTOMATION</span><strong>₹2,999</strong><small>setup</small><p>₹499/month</p></div>
+    <div><span>01 / DineTap</span><strong>Rs 999</strong><small>per month · zero commission on orders</small><p>Rs 4,999 / 6 months · Rs 8,999 / year<br>One month free. No automatic charges.</p></div>
+    <div><span>02 / ClinicTap</span><strong>Rs 799</strong><small>per month per clinic · early access</small><p>Clinic appointment booking</p></div>
+    <div><span>03 / WEBSITES</span><strong>₹4,999</strong><small>one-time build</small><p>Optional care plan ₹399/month</p></div>
+    <div><span>04 / AI AUTOMATION</span><strong>Custom</strong><small>Price depends on the work</small><p>Custom quote for AI tools and automation</p></div>
   </div>
-  <p class="offer" data-rv="up">First 5 clients: 50% off setup.</p>
-  <a class="cta" data-wa href="https://wa.me/917709921427" data-rv="fade" data-cursor><i></i><span>Talk on WhatsApp</span><span>↗</span></a>
+  <p class="pricing-note" data-rv="fade">Founding offer: 50% off setup for the first 5 customers.</p>
+  <a class="cta primary-cta" data-wa href="https://wa.me/917709921427" data-rv="fade" data-cursor><span class="magnetic-inner">Talk on WhatsApp <svg class="cta-arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 12.5l9-9m-6 0h6v6" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
+  </div>
 </section>
 
-<!-- Final chapter: the visitor arrives at the building's front desk. -->
-<section class="sec walkin" id="walkin" data-cam="5">
+<!-- Exit: the visitor arrives at the building's front desk. -->
+<section class="sec story-section" id="faq" data-cam="6" aria-labelledby="faq-title">
+  <div class="story-panel">
+    <p class="chapter-label" data-rv="fade">Directory / FAQ</p>
+    <h2 id="faq-title" class="display h-sec" data-rv="up">Questions before you leave.</h2>
+    <div class="story-faq" data-rv="up">
+      <details><summary><span class="press-inner">How much does DineTap cost?</span></summary><p>Rs 999 per month, Rs 4,999 for 6 months, or Rs 8,999 per year. Zero commission on orders. Try it free for one month. No automatic charges.</p></details>
+      <details><summary><span class="press-inner">Does DineTap charge commission?</span></summary><p>There is zero commission on orders. Try it free for one month, with no automatic charges.</p></details>
+      <details><summary><span class="press-inner">What does DineTap include?</span></summary><p>A QR menu, ordering from a phone at the table, and an order ticket for the kitchen.</p></details>
+      <details><summary><span class="press-inner">What is ClinicTap?</span></summary><p>ClinicTap is in early access at Rs 799 per month per clinic. Patients can see services and fees, choose a doctor and time, and receive a booking confirmation; staff see the appointments.</p></details>
+      <details><summary><span class="press-inner">How much is a custom website?</span></summary><p>₹4,999 for a one-time build, with an optional ₹399/month care plan.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec walkin" id="walkin" data-cam="7">
   <div class="walkin-inner">
-    <div class="walkin-copy"><span class="eyebrow">Chapter 05 / The walk-in</span><h2 class="display" data-rv="up">Come on in.</h2><p>Tell us what you are building. This is the front desk of Revoltz, and your note goes straight to the team.</p></div>
+    <div class="walkin-copy"><span class="eyebrow">FRONT DESK</span><h2 class="display" data-rv="up">Leave a note before you go.</h2><p>This is the front desk of Revoltz. Tell us what you are building before you leave the building.</p></div>
     <div class="front-desk">
       <h3>Start a conversation.</h3><p>Share a little about your business and we will get back to you.</p>
+      <p class="desk-note">We only use your details to reply. No spam, and please no patient details.</p>
+      <div class="front-desk-sign" aria-hidden="true"><span data-typewriter>Front desk online</span></div>
+      <nav class="direct-contact" aria-label="Direct contact">
+        <a href="https://www.instagram.com/revoltz.ai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg><span>@revoltz.ai</span></a>
+        <a href="mailto:hello@revoltz.cc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>hello@revoltz.cc</span></a>
+      </nav>
+      <span class="sr-only">Front desk online</span>
       <form id="contact-form">
         <div class="desk-fields">
           <label>Name <input name="name" autocomplete="name" required maxlength="120"></label>
@@ -953,17 +1423,19 @@ body[data-layout-closing="b"] .fin .eyebrow{grid-row:1;align-self:start;transfor
   </div>
 </section>
 
+</main>
+
 <!-- ============================================================ footer -->
-<footer class="foot" data-cam="6">
+<footer class="foot" data-cam="8">
   <!-- foreground: one planting along the lower edge of the colophon -->
   <div class="fg city-foreground" data-fg="foot" aria-hidden="true"><span class="city-edge" data-fg-in="left"></span><span class="city-edge city-edge--right" data-fg-in="right"></span></div>
   <div class="foot-grid">
     <div class="foot-brand"><p><strong>REVOLTZ.</strong><br>Independent software, built in India.</p></div>
-    <div><h3>Products</h3><ul><li><a href="https://dinetap.revoltz.cc/" target="_blank" rel="noopener">DineTap</a></li><li><a href="#pathways">ClinicTap</a></li></ul></div>
-    <div><h3>Explore</h3><ul><li><a href="#lessons">Websites</a></li><li><a href="#eternity">Pricing</a></li></ul></div>
-    <div><h3>Contact</h3><ul><li><a data-wa href="https://wa.me/917709921427">WhatsApp ↗</a></li></ul></div>
+    <div><h3>Products</h3><ul><li><a href="#gate">DineTap</a></li><li><a href="#how-it-works">ClinicTap</a></li><li><a href="#ai-automation">AI automation</a></li></ul></div>
+    <div><h3>Explore</h3><ul><li><a href="#portfolio">Websites</a></li><li><a href="#eternity">Pricing</a></li></ul></div>
+    <div><h3>Contact</h3><ul><li><a data-wa href="https://wa.me/917709921427">WhatsApp ↗</a></li><li><a href="https://www.instagram.com/revoltz.ai" target="_blank" rel="noopener"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>Instagram @revoltz.ai</a></li><li><a href="mailto:hello@revoltz.cc"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>hello@revoltz.cc</a></li></ul></div>
   </div>
-  <div class="foot-base"><span>© 2026 Revoltz AI</span><span>Built in India</span><span>Software · Websites · Automation</span></div>
+  <div class="foot-base"><span>© 2026 Revoltz</span><span>Built in India</span><span class="founder-note">Built solo in India by a 21-year-old founder.</span><span>DineTap · ClinicTap · Websites · AI automation</span></div>
 </footer>
 
 </div><!-- /.page -->
@@ -973,24 +1445,7 @@ body[data-layout-closing="b"] .fin .eyebrow{grid-row:1;align-self:start;transfor
      can rise past the nav. #fg-sky sits above the whole layout instead. -->
 <div id="fg-sky" aria-hidden="true"></div>
 
-<div class="rail" id="rail"></div>
 
-<script>
-// Independent guard: still works if the Three.js file or the scene script never runs.
-window.__revoltzLoaderTimeout = setTimeout(function () {
-  window.__revoltzLoaderTimedOut = true;
-  if (typeof window.__revoltzFallback === 'function') {
-    window.__revoltzFallback(new Error('Scene startup timed out'));
-    return;
-  }
-  document.documentElement.classList.add('no-webgl');
-  document.body.classList.add('no-webgl');
-  document.body.classList.remove('is-locked');
-  document.getElementById('pre').classList.add('done');
-  document.querySelectorAll('[data-rv], .mask-line').forEach(function (el) { el.classList.add('rv-in'); });
-}, 8000);
-</script>
-<script src="revoltz-assets/three.min.js"></script>
 <script>
 // Revoltz WhatsApp contact; update this single constant to change every WhatsApp CTA.
 const WHATSAPP_NUMBER = "917709921427";
@@ -1065,1517 +1520,315 @@ const AUDIT_API_BASE_URL = "https://revoltz-agencyos.onrender.com";
     }
   });
 })();
-/* =====================================================================
-   Revoltz night building, adapted from the original MIT-licensed scene engine.
-   Everything on this page is generated at runtime: no photographs,
-   no video, no external assets beyond three.js and two subset fonts.
-   ===================================================================== */
-(function () {
-'use strict';
-
-/* ------------------------------------------------------------ 0 · basics */
-const Q      = new URLSearchParams(location.search);
-const qs     = (k, d) => { const v = Q.get(k); return v === null ? d : v; };
-const qn     = (k, d) => { const v = Q.get(k); return v === null ? d : parseFloat(v); };
-const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const COARSE = matchMedia('(hover: none)').matches;
-
-const clamp  = (v, a, b) => v < a ? a : (v > b ? b : v);
-const sat    = v => clamp(v, 0, 1);
-const lerp   = (a, b, t) => a + (b - a) * t;
-const smooth = (e0, e1, x) => { const t = sat((x - e0) / (e1 - e0)); return t * t * (3 - 2 * t); };
-const easeOut= t => 1 - Math.pow(1 - t, 3);
-const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-const TAU    = Math.PI * 2;
-/* frame-rate independent damping */
-const damp   = (cur, to, rate, dt) => lerp(cur, to, 1 - Math.exp(-rate * dt));
-
-function mulberry32(a) {
-  return function () {
-    a |= 0; a = a + 0x6D2B79F5 | 0;
-    let t = Math.imul(a ^ a >>> 15, 1 | a);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+</script>
+<script>
+(() => {
+  const fail = () => {
+    document.documentElement.classList.add('no-webgl');
+    document.getElementById('pre').classList.add('done');
+    document.dispatchEvent(new Event('revoltz-static'));
   };
-}
-/* classic 2-D gradient noise */
-function cvs(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
-const hex = (r, g, b) => 'rgb(' + (r | 0) + ',' + (g | 0) + ',' + (b | 0) + ')';
-
-/* stacked, up-scaled value noise — 30× faster than a per-pixel fbm and
-   indistinguishable once it is multiplied under a dark base colour */
-function texGlow(inner, mid) {
-  const S = 256, c = cvs(S, S), x = c.getContext('2d');
-  const g = x.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
-  g.addColorStop(0, inner || 'rgba(255,255,255,1)');
-  g.addColorStop(.28, mid || 'rgba(255,255,255,.36)');
-  g.addColorStop(.62, 'rgba(255,255,255,.07)');
-  g.addColorStop(1, 'rgba(255,255,255,0)');
-  x.fillStyle = g; x.fillRect(0, 0, S, S);
-  return c;
-}
-
-/* one wisp — a round mote, not a streak. The whole read is a hard bright
-   point sitting in a soft halo, so the falloff is deliberately uneven: almost
-   all of the light is spent inside the first eighth of the radius and the rest
-   is a wide, very faint bloom. A smooth gradient across the full radius gives
-   an evenly lit blob with no centre to it. */
-function texWisp() {
-  const S = 128, c = cvs(S, S), x = c.getContext('2d');
-  const g = x.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
-  g.addColorStop(0,   'rgba(255,255,255,1)');      /* the point itself */
-  g.addColorStop(.07, 'rgba(236,250,250,.92)');
-  g.addColorStop(.16, 'rgba(190,230,238,.40)');
-  g.addColorStop(.34, 'rgba(132,192,212,.13)');
-  g.addColorStop(.62, 'rgba(88,146,172,.035)');
-  g.addColorStop(1,   'rgba(70,120,142,0)');
-  x.fillStyle = g; x.fillRect(0, 0, S, S);
-  return c;
-}
-
-/* ---------------------------------------------- 3 · the foreground cut-outs
-   These are the "transparent PNG" layers: painted at high resolution with
-   a ragged alpha edge, then hung in front of the type as real geometry so
-   they parallax and sway.                                                */
-const canvas = document.getElementById('gl');
-/* The layout viewport, not the window. On mobile `innerWidth` follows the
-   initial containing block, which can run wider than the visual viewport —
-   measured at 437 against a 390 screen — while `clientWidth` tracks what CSS
-   actually lays out against. Sizing the canvas from `innerWidth` therefore
-   renders a frame wider than the phone shows and drops the right edge of the
-   scene off-screen, which is how the wordmark lost its last letter. Every
-   size, aspect and pointer mapping below goes through these. */
-const vpW = () => document.documentElement.clientWidth  || innerWidth;
-const vpH = () => document.documentElement.clientHeight || innerHeight;
-let renderer, scene, camera, maxAniso = 1;
-const HI = qs('q', COARSE ? 'low' : 'high');
-const LOW = HI === 'low';
-const WANT_POST    = qs('post', '1') !== '0';
-const WANT_SHADOW  = qs('shadow', LOW ? '0' : '1') !== '0';
-const DPR_CAP      = Math.min(2, Math.max(.5, qn('dpr', LOW ? 1.4 : 1.8) || 1));
-/* the renderer trades resolution for frame rate on its own — the scene is
-   fill-bound (five big alpha-blended veils plus a bloom chain), so pixels
-   are the only knob worth turning on unknown hardware */
-const PERF = { scale: 1, acc: 0, n: 0, locked: qs('adapt', '1') === '0' };
-
-function initGL() {
-  if (qs('nogl', '0') !== '0' || !window.THREE) throw new Error('webgl disabled');
-  renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !WANT_POST, alpha: false, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, DPR_CAP));
-  /* updateStyle stays on: the stylesheet sizes the canvas at 100% of the
-     initial containing block, which is the very box that runs wide on a
-     phone. Writing the CSS size in pixels pins the element to the layout
-     viewport the buffer was built for. */
-  renderer.setSize(vpW(), vpH(), true);
-  renderer.outputEncoding = WANT_POST ? THREE.LinearEncoding : THREE.sRGBEncoding;
-  renderer.toneMapping = WANT_POST ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.0;
-  renderer.setClearColor(0x05070a, 1);
-  if (WANT_SHADOW) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
-  maxAniso = renderer.capabilities.getMaxAnisotropy();
-  scene = new THREE.Scene();
-    /* Density puts the hall back in the air; the colour is what decides how
-     dark it is back there. At this depth most of the building's pixel is
-     fog rather than its own material — darkening the timber and the tiles
-     moved the hall by 0.18 of a luminance unit, the fog colour moves it
-     properly. And it reaches by distance, so the foreground does not
-     follow it down. */
-  scene.fog = new THREE.FogExp2(0x050a0e, 0.0168);
-  scene.background = new THREE.Color(0x060a0d);
-  camera = new THREE.PerspectiveCamera(36, vpW() / vpH(), .35, 220);
-  scene.add(camera);
-}
-
-function tx(canvasEl, o) {
-  o = o || {};
-  const t = new THREE.CanvasTexture(canvasEl);
-  t.wrapS = t.wrapT = o.wrap || THREE.ClampToEdgeWrapping;
-  if (o.repeat) t.repeat.set(o.repeat[0], o.repeat[1]);
-  t.anisotropy = Math.min(o.aniso || 8, maxAniso);
-  if (o.srgb !== false) t.encoding = THREE.sRGBEncoding;
-  t.needsUpdate = true;
-  return t;
-}
-/* HDR-bright emitters: values above 1 survive because the scene is rendered
-   into a half-float buffer, and they are what the bloom feeds on */
-const hdr = (r, g, b) => new THREE.Color().setRGB(r, g, b);
-
-/* A {map, normal, rough} set hung on a standard material at one tiling. The
-   colour is a multiplier on an already-dark albedo, so it is how a shared
-   board or block library is re-tinted per use rather than regenerated.
-   roughness stays at 1: the map carries the variation, and anything less
-   scales the whole surface toward a polish it should not have. */
-/* ========================================================== 5 · the world */
-const WORLD = {};                 /* named handles the page can animate */
-const WORD_Z = 3.0;
-function buildWordmark() {
-  /* The word is set to the frame width, so a short word is a *taller* word.
-     Four letters at the old tracking put a 400-pixel cap height across the
-     scene; the letters are spaced out instead, which keeps the type edge to
-     edge while the caps come back down to the height of the headline block. */
-  const SZ = 320, TRACK = .055, PAD = 26;
-  const m = cvs(4, 4).getContext('2d');
-  m.font = '600 ' + SZ + 'px Onest, sans-serif';
-  m.textBaseline = 'alphabetic'; m.textAlign = 'left';
-  const word = 'REVOLTZ', gl = [];
-  let pen = 0, ascMax = 0, descMax = 0, xMin = 1e9, xMax = -1e9;
-  for (const ch of word) {
-    const t = m.measureText(ch);
-    const g = { ch: ch, adv: t.width, asc: t.actualBoundingBoxAscent, desc: t.actualBoundingBoxDescent,
-                l: t.actualBoundingBoxLeft, r: t.actualBoundingBoxRight, pen: pen };
-    gl.push(g);
-    ascMax = Math.max(ascMax, g.asc); descMax = Math.max(descMax, g.desc);
-    xMin = Math.min(xMin, pen - g.l); xMax = Math.max(xMax, pen + g.r);
-    pen += t.width + TRACK * SZ;
+  const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+  const toggle = document.getElementById('ambience-toggle');
+  const status = document.getElementById('ambience-status');
+  const audio = document.getElementById('ambience-audio');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let context, gain, mediaSource, started = false, starting = false, muted = true, stopped = false, attempt = 0;
+  let ignoreNextToggle = false;
+  const interactionEvents = ['pointerdown', 'touchend', 'click', 'keydown'];
+  function syncUi() {
+    if (stopped) return;
+    const running = !context || context.state === 'running';
+    const audible = started && !muted && running;
+    toggle.setAttribute('aria-pressed', String(audible));
+    status.textContent = '';
   }
-  const group = new THREE.Group();
-  WORD.glyphs = [];
-  gl.forEach((g, i) => {
-    const cw = Math.ceil(g.l + g.r) + PAD * 2, chh = Math.ceil(g.asc + g.desc) + PAD * 2;
-    const c = cvs(cw, chh), x = c.getContext('2d');
-    x.font = '600 ' + SZ + 'px Onest, sans-serif';
-    x.textBaseline = 'alphabetic'; x.textAlign = 'left';
-    /* the vertical wash is baked per glyph so the whole word shares one ramp */
-    const gy0 = PAD + g.asc - ascMax, gy1 = PAD + g.asc + descMax * .4;
-    const grad = x.createLinearGradient(0, gy0, 0, gy1);
-    grad.addColorStop(0, 'rgb(226,236,229)');
-    grad.addColorStop(.52, 'rgb(198,214,203)');
-    grad.addColorStop(1, 'rgb(150,170,157)');
-    x.fillStyle = grad;
-    x.fillText(g.ch, PAD + g.l, PAD + g.asc);
-
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(cw, chh),
-      new THREE.MeshBasicMaterial({ map: tx(c, { aniso: 16 }), transparent: true,
-        depthWrite: false, side: THREE.DoubleSide, fog: true, opacity: 1 }));
-    mesh.position.set(g.pen + (g.r - g.l) / 2, (g.asc - g.desc) / 2 + (PAD - PAD) , 0);
-    mesh.position.y = (g.asc - g.desc) / 2;
-    mesh.renderOrder = 12;
-    mesh.frustumCulled = false;
-    mesh.userData.baseY = mesh.position.y;
-    group.add(mesh);
-    WORD.glyphs.push(mesh);
-  });
-  group.position.z = WORD_Z;
-  scene.add(group);
-  WORD.group = group;
-  WORD.ink = { xMin: xMin, xMax: xMax, cx: (xMin + xMax) / 2, w: xMax - xMin, asc: ascMax };
-}
-const WORD = { glyphs: [], group: null, ink: null, reveal: 0 };
-
-/* --------------------------------------------------------- atmospherics */
-const WISP_D = 3.4;
-const WISP = { list: [], i: 0, acc: 0, ex: 0, ey: 0, lx: 0, ly: 0, idle: 0, seen: false };
-function buildWisps() {
-  if (COARSE) return;
-  /* The motes are round, so nothing here is oriented: no per-particle angle,
-     no rotated lookup. They are also small — a few pixels of core inside a
-     faint halo — which is what lets the count go up without the additive fill
-     that a screenful of big sprites costs. */
-  const N = LOW ? 90 : 190;
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3));
-  g.setAttribute('aA', new THREE.BufferAttribute(new Float32Array(N), 1));
-  g.setAttribute('aS', new THREE.BufferAttribute(new Float32Array(N), 1));
-  const pts = new THREE.Points(g, new THREE.ShaderMaterial({
-    uniforms: { uTex: { value: tx(texWisp()) }, uPx: { value: vpH() } },
-    transparent: true, blending: THREE.AdditiveBlending,
-    depthWrite: false, depthTest: false, fog: false,
-    vertexShader:
-      'attribute float aA; attribute float aS;\n' +
-      'uniform float uPx; varying float vA;\n' +
-      'void main(){ vA = aA;\n' +
-      ' vec4 mv = modelViewMatrix * vec4(position,1.0);\n' +
-      ' gl_PointSize = uPx * aS / max(-mv.z, 0.4);\n' +
-      ' gl_Position = projectionMatrix * mv; }',
-    fragmentShader:
-      'uniform sampler2D uTex; varying float vA;\n' +
-      'void main(){ if (vA <= 0.0) discard;\n' +
-      ' vec4 t = texture2D(uTex, gl_PointCoord);\n' +
-      ' gl_FragColor = vec4(t.rgb, t.a * vA); }'
-  }));
-  pts.frustumCulled = false; pts.renderOrder = 9;
-  pts.layers.set(1);                    /* near the lens: never in the mirror */
-  camera.add(pts);
-  WISP.mesh = pts;
-  for (let i = 0; i < N; i++) WISP.list.push({ life: 0, max: 1, vx: 0, vy: 0, sz: 0, ph: 0 });
-}
-/* the pointer, in camera space, on the plane the trail hangs on */
-function wispPoint(nx, ny) {
-  const hh = Math.tan(camera.fov * Math.PI / 360) * WISP_D;
-  return [nx * hh * camera.aspect, ny * hh];
-}
-function updateWisps(dt) {
-  if (!WISP.mesh) return;
-  const g = WISP.mesh.geometry;
-  const P = g.attributes.position.array, A = g.attributes.aA.array;
-  const S = g.attributes.aS.array;
-  const L = WISP.list, N = L.length;
-
-  const pt = wispPoint(RIG.tmx, RIG.tmy);
-  if (!WISP.seen) { WISP.ex = WISP.lx = pt[0]; WISP.ey = WISP.ly = pt[1]; WISP.seen = true; }
-  /* the emitter trails the pointer slightly, which is what gives the drift
-     its lag on a fast flick instead of snapping rigidly to the cursor */
-  WISP.ex = damp(WISP.ex, pt[0], 16, dt);
-  WISP.ey = damp(WISP.ey, pt[1], 16, dt);
-
-  const dx = WISP.ex - WISP.lx, dy = WISP.ey - WISP.ly;
-  const moved = Math.hypot(dx, dy);
-  const ang = moved > 1e-5 ? Math.atan2(dy, dx) : 0;
-  const spawn = (x, y, a, weak) => {
-    const i = WISP.i; WISP.i = (i + 1) % N;      /* slot and state must pair:
-       advancing first would put the position in the next slot and the life in
-       this one, and every mote appears where the one before it started */
-    const w = L[i], k = i * 3;
-    /* The plane the trail hangs on is only about 2.2 units tall, so the
-       scatter has to be read against that: a few hundredths of a unit is a
-       thread stitched to the cursor, not a drift of motes. */
-    P[k] = x + (Math.random() + Math.random() - 1) * .30;
-    P[k + 1] = y + (Math.random() + Math.random() - 1) * .30;
-    P[k + 2] = -WISP_D + (Math.random() - .5) * .9;
-    w.life = 0; w.max = (weak ? 2.1 : 1.45) + Math.random() * 1.3;
-    w.vx = -Math.cos(a) * .09 + (Math.random() - .5) * .38;
-    w.vy = -Math.sin(a) * .09 + (Math.random() - .5) * .32 + .02;
-    w.sz = (weak ? .018 : .024) + Math.random() * .026;
-    w.ph = Math.random() * TAU;
-  };
-
-  WISP.acc += moved;
-  const STEP = .030;
-  let guard = 0;
-  while (WISP.acc >= STEP && guard++ < 14) {
-    WISP.acc -= STEP;
-    /* lay each one at the distance along the segment it is actually owed, so a
-       flick draws a spaced-out line instead of a clump at one end of it */
-    const t = moved > 1e-6 ? Math.min(1, guard * STEP / moved) : 0;
-    spawn(WISP.lx + dx * t, WISP.ly + dy * t, ang, false);
+  function level(seconds) {
+    if (!gain || !context) return;
+    const now = context.currentTime;
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setValueAtTime(gain.gain.value, now);
+    gain.gain.linearRampToValueAtTime(muted ? 0 : .46, now + seconds);
+    syncUi();
   }
-  /* the faintest breath when the hand is still, so the cursor keeps an aura.
-     Rarely, and barely buoyant: emit often here and a stationary pointer
-     grows a permanent column of smoke up the middle of the frame. */
-  WISP.idle += dt;
-  if (WISP.idle > .42) { WISP.idle = 0; spawn(WISP.ex, WISP.ey, Math.random() * TAU, true); }
-  WISP.lx = WISP.ex; WISP.ly = WISP.ey;
-
-  for (let i = 0; i < N; i++) {
-    const w = L[i], k = i * 3;
-    if (w.life >= w.max) { A[i] = 0; continue; }
-    w.life += dt;
-    const u = w.life / w.max;
-    /* curl, so the drift frays rather than blowing along one straight line */
-    P[k]     += (w.vx + Math.sin(clock * 1.3 + w.ph) * .17) * dt;
-    P[k + 1] += (w.vy + Math.cos(clock * 1.1 + w.ph * 1.7) * .14) * dt;
-    /* light damping: they have to coast to carry the scatter outward, where
-       the old rate stopped every mote within a tenth of a unit of its spawn */
-    w.vx *= 1 - .5 * dt; w.vy = w.vy * (1 - .5 * dt) + .022 * dt;    /* it rises */
-    A[i] = smooth(0, .12, u) * (1 - smooth(.22, 1, u)) * .9;
-    S[i] = w.sz * (1 + u * .55);       /* a mote softens, it does not swell */
-  }
-  g.attributes.position.needsUpdate = true;
-  g.attributes.aA.needsUpdate = true;
-  g.attributes.aS.needsUpdate = true;
-}
-
-/* ====================================================== cloth · the plates
-   Canvas UI's Cloth, ported off React and off the experimental html-in-canvas
-   path it ships with. That path exists so the effect can hang arbitrary live
-   HTML on the fabric — it captures the subtree with drawElementImage(), which
-   is Chrome-behind-a-flag only, and the component falls back to a flat render
-   everywhere else.
-
-   Here the fabric only ever carries a still, so the capture is not needed at
-   all: the plate is drawn cover-cropped into a 2-D canvas with the card's own
-   two scrims baked on, and that canvas is uploaded straight to the texture.
-   The simulation, both shader passes and the option set are the component's,
-   unchanged. The result is that the effect runs in every WebGL2 browser
-   rather than one flag.
-
-   The grid is the component's 96 squared. Three of these on one page is a
-   third of a million cell updates a second, so each one hard-stops when its
-   card leaves the viewport and again once the wind dies and the fabric has
-   settled — both already in the component, and both load-bearing here. */
-const CLOTH_VERT = `#version 300 es
-precision highp float;
-layout(location = 0) in vec2 aGrid;
-layout(location = 1) in vec4 aData;
-layout(location = 2) in vec2 aOffset;
-uniform vec2 uRes; uniform vec2 uOut; uniform float uBleed; uniform float uFocal;
-out vec2 vUv; out vec3 vNormal; out float vFold; out vec2 vLocal;
-void main () {
-  vUv = aGrid;
-  float z = aData.x;
-  vec2 nxy = aData.yz;
-  vNormal = vec3(nxy, sqrt(max(1.0 - dot(nxy, nxy), 0.04)));
-  vFold = aData.w;
-  vLocal = aGrid * uRes;
-  vec2 px = vLocal + aOffset + vec2(uBleed);
-  vec2 ndc = (px / uOut) * 2.0 - 1.0;
-  ndc.y = -ndc.y;
-  float w = (uFocal - z) / uFocal;
-  gl_Position = vec4(ndc, -z / uFocal, w);
-}`;
-const CLOTH_SDF = `
-float fabricDist (vec2 p, vec2 size, float radius) {
-  vec2 half_ = size * 0.5;
-  float r = min(radius, min(half_.x, half_.y));
-  vec2 q = abs(p - half_) - (half_ - vec2(r));
-  return length(max(q, vec2(0.0))) + min(max(q.x, q.y), 0.0) - r;
-}`;
-const CLOTH_FRAG = `#version 300 es
-precision highp float;
-in vec2 vUv; in vec3 vNormal; in float vFold; in vec2 vLocal;
-out vec4 outColor;
-uniform sampler2D uContent; uniform float uMaxX; uniform float uLight;
-uniform float uSheen; uniform vec3 uBacking; uniform vec2 uRes;
-uniform float uRadius; uniform float uDark; uniform float uEdge;
-${CLOTH_SDF}
-void main () {
-  vec2 uv = clamp(vUv, vec2(0.001), vec2(uMaxX - 0.001, 0.999));
-  vec4 tex = texture(uContent, uv);
-  vec3 fabric = mix(uBacking, tex.rgb, tex.a);
-  vec3 n = normalize(vNormal);
-  vec3 lightDir = normalize(vec3(-0.3, 0.42, 0.86));
-  float diffFlat = 0.58 + 0.42 * lightDir.z;
-  float diff = 0.58 + 0.42 * dot(n, lightDir);
-  float shade = mix(1.0, (diff / diffFlat) * vFold, uLight);
-  vec3 lit = fabric * shade;
-  vec3 halfway = normalize(lightDir + vec3(0.0, 0.0, 1.0));
-  float specFlat = pow(halfway.z, 34.0);
-  float spec = max(pow(max(dot(n, halfway), 0.0), 34.0) - specFlat, 0.0) / (1.0 - specFlat);
-  lit += uSheen * spec * mix(vec3(1.0), fabric, 0.35);
-  float broadFlat = pow(halfway.z, 6.0);
-  float broad = max(pow(max(dot(n, halfway), 0.0), 6.0) - broadFlat, 0.0) / (1.0 - broadFlat);
-  lit += uDark * uLight * 0.3 * broad * vec3(1.0);
-  float d = fabricDist(vLocal, uRes, uRadius);
-  float hemT = smoothstep(0.0, 6.0, -d);
-  lit *= mix(1.0, mix(0.93, 1.0, hemT), uLight * (1.0 - uDark));
-  lit += vec3(uDark * uLight * 0.08 * (1.0 - hemT));
-  /* The card's outline, drawn here rather than as a rule on the box: off the
-     same distance field that cuts the fabric out, so it rides every fold,
-     takes the perspective with it and rounds itself on the corners. A CSS
-     outline can only ever trace the flat rectangle the cloth has left. */
-  /* A hairline: the band is under a pixel wide and pulled tight against the
-     cut, so it reads as an edge on the fabric rather than a drawn stroke. */
-  float rim = smoothstep(1.05, 0.2, abs(d + 0.7));
-  lit += rim * uEdge * vec3(0.874, 0.906, 0.878);
-
-  float alpha = clamp(0.5 - d, 0.0, 1.0);
-  outColor = vec4(clamp(lit, 0.0, 1.0), 1.0) * alpha;
-}`;
-const CLOTH_SHADOW_VERT = `#version 300 es
-precision highp float;
-layout(location = 0) in vec2 aGrid;
-layout(location = 1) in vec4 aData;
-layout(location = 2) in vec2 aOffset;
-uniform vec2 uRes; uniform vec2 uOut; uniform float uBleed;
-out vec2 vLocal; out float vLift;
-void main () {
-  float z = aData.x;
-  vLift = z;
-  vLocal = aGrid * uRes;
-  vec2 px = vLocal + aOffset + vec2(uBleed) + vec2(10.0, 14.0) + vec2(0.3, 0.42) * z;
-  vec2 ndc = (px / uOut) * 2.0 - 1.0;
-  ndc.y = -ndc.y;
-  gl_Position = vec4(ndc, 0.0, 1.0);
-}`;
-const CLOTH_SHADOW_FRAG = `#version 300 es
-precision highp float;
-in vec2 vLocal; in float vLift;
-out vec4 outColor;
-uniform float uShadow; uniform vec2 uRes; uniform float uRadius; uniform float uDark;
-${CLOTH_SDF}
-void main () {
-  float d = fabricDist(vLocal, uRes, uRadius);
-  float a = uShadow * smoothstep(0.0, 30.0, -d);
-  a *= mix(1.0, 0.55, clamp(vLift / 50.0, 0.0, 1.0));
-  a *= mix(1.0, 0.55, uDark);
-  outColor = vec4(vec3(uDark) * a, a);
-}`;
-
-const CL_SEG = 96, CL_NODES = CL_SEG + 1, CL_DT = 1 / 120;
-const CL_WAVE = 30, CL_STIFF = 0.55, CL_GAIN = 5.0, CL_BLEED = 48;
-const CLOTH_DEFAULTS = {
-  pin: 'top', wind: 3, speed: .5, amplitude: 30, drape: 40, brush: 2.05,
-  brushSize: 150, damping: 1, light: .5, sheen: .1, shadow: .25,
-  cornerRadius: 20, backing: 'auto', perspective: 1200
-};
-
-const POST = { levels: [] };
-const QUAD_VS = 'varying vec2 vUv;\nvoid main(){ vUv = uv; gl_Position = vec4( position.xy, 0.0, 1.0 ); }';
-
-function initPost() {
-  POST.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  POST.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), null);
-  POST.quad.frustumCulled = false;
-  POST.qScene = new THREE.Scene(); POST.qScene.add(POST.quad);
-  POST.up = new THREE.ShaderMaterial({
-    uniforms: { tS: { value: null }, uAmt: { value: 1 } }, vertexShader: QUAD_VS,
-    fragmentShader: 'uniform sampler2D tS; uniform float uAmt; varying vec2 vUv;\nvoid main(){ gl_FragColor = vec4(texture2D(tS,vUv).rgb*uAmt, 1.0); }',
-    blending: THREE.AdditiveBlending, transparent: true, depthTest: false, depthWrite: false
-  });
-  if (!WANT_POST) return;
-  const w = renderer.domElement.width, h = renderer.domElement.height;
-  const O = { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, type: THREE.HalfFloatType, depthBuffer: false, stencilBuffer: false };
-  POST.scene = new THREE.WebGLRenderTarget(w, h, Object.assign({}, O, { depthBuffer: true, samples: LOW ? 0 : 2 }));
-  let lw = Math.max(2, w >> 1), lh = Math.max(2, h >> 1);
-  const N = 4;
-  for (let i = 0; i < N; i++) {
-    POST.levels.push({ a: new THREE.WebGLRenderTarget(lw, lh, O), b: new THREE.WebGLRenderTarget(lw, lh, O), w: lw, h: lh });
-    lw = Math.max(2, lw >> 1); lh = Math.max(2, lh >> 1);
-  }
-  POST.bright = new THREE.ShaderMaterial({
-    uniforms: { tS: { value: null }, uThr: { value: .86 }, uKnee: { value: .50 } },
-    vertexShader: QUAD_VS,
-    fragmentShader:
-      'uniform sampler2D tS; uniform float uThr; uniform float uKnee; varying vec2 vUv;\n' +
-      'void main(){ vec3 c = texture2D(tS, vUv).rgb;\n' +
-      ' float l = dot(c, vec3(0.2126,0.7152,0.0722));\n' +
-      ' float k = smoothstep(uThr, uThr+uKnee, l);\n' +
-      ' gl_FragColor = vec4(c*k, 1.0); }'
-  });
-  POST.blur = new THREE.ShaderMaterial({
-    uniforms: { tS: { value: null }, uDir: { value: new THREE.Vector2(1, 0) } },
-    vertexShader: QUAD_VS,
-    fragmentShader:
-      'uniform sampler2D tS; uniform vec2 uDir; varying vec2 vUv;\n' +
-      'void main(){ vec3 c = texture2D(tS, vUv).rgb * 0.2270270270;\n' +
-      ' c += texture2D(tS, vUv + uDir*1.3846153846).rgb * 0.3162162162;\n' +
-      ' c += texture2D(tS, vUv - uDir*1.3846153846).rgb * 0.3162162162;\n' +
-      ' c += texture2D(tS, vUv + uDir*3.2307692308).rgb * 0.0702702703;\n' +
-      ' c += texture2D(tS, vUv - uDir*3.2307692308).rgb * 0.0702702703;\n' +
-      ' gl_FragColor = vec4(c, 1.0); }'
-  });
-  POST.comp = new THREE.ShaderMaterial({
-    uniforms: {
-      tS: { value: null }, tB: { value: null }, uRes: { value: new THREE.Vector2(w, h) },
-      uT: { value: 0 }, uBloom: { value: .34 }, uCA: { value: 1 }, uGrain: { value: .020 },
-      uVig: { value: 1 }, uExp: { value: .62 }, uFade: { value: 1 }, uSat: { value: 1.05 }
-    },
-    vertexShader: QUAD_VS,
-    fragmentShader:
-      'uniform sampler2D tS; uniform sampler2D tB; uniform vec2 uRes;\n' +
-      'uniform float uT, uBloom, uCA, uGrain, uVig, uExp, uFade, uSat;\n' +
-      'varying vec2 vUv;\n' +
-      'vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14), 0.0, 1.0); }\n' +
-      'void main(){\n' +
-      ' vec2 d = vUv - 0.5; float r2 = dot(d,d);\n' +
-      ' float ca = uCA * (0.30 + r2*2.6) * 0.0013;\n' +
-      ' vec3 c;\n' +
-      ' c.r = texture2D(tS, vUv + d*ca).r;\n' +
-      ' c.g = texture2D(tS, vUv).g;\n' +
-      ' c.b = texture2D(tS, vUv - d*ca).b;\n' +
-      ' c += texture2D(tB, vUv).rgb * uBloom;\n' +
-      ' c *= uExp;\n' +
-      ' c = aces(c);\n' +
-      ' float l = dot(c, vec3(0.2126,0.7152,0.0722));\n' +
-      ' c = mix(vec3(l), c, uSat);\n' +
-      ' c = mix(c, c*vec3(0.74,1.03,1.11), smoothstep(0.55,0.0,l)*0.80);\n' +    /* teal shadows */
-      ' c = mix(c, c*vec3(1.035,0.995,0.968), smoothstep(0.50,1.0,l)*0.26);\n' + /* warm highs   */
-      ' float v = smoothstep(1.22, 0.26, length(d*vec2(1.0,0.94))*1.42);\n' +
-      ' c *= mix(1.0, v, uVig);\n' +
-      ' float g = fract(sin(dot(vUv*uRes + uT*137.0, vec2(12.9898,78.233)))*43758.5453);\n' +
-      ' c += (g-0.5)*uGrain;\n' +
-      ' c *= uFade;\n' +
-      ' vec3 e = pow(max(c,0.0), vec3(1.0/2.2));\n' +
-      /* A touch of contrast, applied after the encode rather than before it:
-         in linear the same curve mostly crushes the shadows, and this frame is
-         nearly all shadow. Pivoted low, at 0.30, so it deepens the night
-         without dimming the building sign. */
-      ' e = clamp((e - 0.30) * 1.00 + 0.30, 0.0, 1.0);\n' +
-      ' gl_FragColor = vec4( e, 1.0 );\n' +
-      '}'
-  });
-}
-function pass(mat, target, additive) {
-  POST.quad.material = mat;
-  renderer.setRenderTarget(target || null);
-  if (!additive) renderer.clear(true, false, false);
-  renderer.render(POST.qScene, POST.cam);
-}
-function renderPost() {
-  const L = POST.levels;
-  POST.bright.uniforms.tS.value = POST.scene.texture;
-  pass(POST.bright, L[0].a);
-  for (let i = 0; i < L.length; i++) {
-    if (i > 0) { POST.up.blending = THREE.NoBlending; POST.up.uniforms.uAmt.value = 1; POST.up.uniforms.tS.value = L[i - 1].a; pass(POST.up, L[i].a); }
-    POST.blur.uniforms.tS.value = L[i].a; POST.blur.uniforms.uDir.value.set(1 / L[i].w, 0); pass(POST.blur, L[i].b);
-    POST.blur.uniforms.tS.value = L[i].b; POST.blur.uniforms.uDir.value.set(0, 1 / L[i].h); pass(POST.blur, L[i].a);
-  }
-  POST.up.blending = THREE.AdditiveBlending; POST.up.uniforms.uAmt.value = .52;
-  for (let i = L.length - 1; i > 0; i--) { POST.up.uniforms.tS.value = L[i].a; pass(POST.up, L[i - 1].a, true); }
-  POST.comp.uniforms.tS.value = POST.scene.texture;
-  POST.comp.uniforms.tB.value = L[0].a;
-  pass(POST.comp, null);
-}
-
-/* ================================================= 8 · the camera rig */
-const CAM = [
-  { p: [0, 4.5, 15], t: [0, 12.2, -31], fov: 38 },
-  { p: [-3.3, 3.0, -10], t: [0, 3.6, -30], fov: 48 },
-  { p: [2.6, 10.0, -9], t: [0, 10.4, -30], fov: 48 },
-  { p: [-3.2, 17.0, -8], t: [0, 17.5, -30], fov: 48 },
-  { p: [0, 25.1, -5], t: [0, 24.0, -43], fov: 46 },
-  { p: [0, 3.1, 10], t: [0, 3.1, -22], fov: 42 },
-  { p: [0, 4.5, 15], t: [0, 12.2, -31], fov: 38 }
-];
-const RIG = { prog: 0, smooth: 0, mx: 0, my: 0, tmx: 0, tmy: 0, intro: 0, focus: -1, focusAmt: 0 };
-let curveP, curveT, tmpCam;
-
-function buildRig() {
-  curveP = new THREE.CatmullRomCurve3(CAM.map(c => new THREE.Vector3(c.p[0], c.p[1], c.p[2])), false, 'catmullrom', .42);
-  curveT = new THREE.CatmullRomCurve3(CAM.map(c => new THREE.Vector3(c.t[0], c.t[1], c.t[2])), false, 'catmullrom', .42);
-  tmpCam = new THREE.PerspectiveCamera(CAM[0].fov, vpW() / vpH(), .35, 220);
-  camera.layers.enable(1); camera.layers.enable(2);
-}
-const _p = new THREE.Vector3(), _t = new THREE.Vector3(), _d = new THREE.Vector3();
-/* Every waypoint is composed for a wide frame. On a tall one the same
-   numbers crop the gate in half, so the rig steps back along its own view
-   axis and opens up a little instead of letting the sides fall away. */
-function aspectFix() { return clamp((1.62 - vpW() / vpH()) / 1.05, 0, 1); }
-function fitAspect(p, t, fov) {
-  const nf = aspectFix();
-  if (nf <= 0) return fov;
-  _d.subVectors(p, t).normalize();
-  p.addScaledVector(_d, nf * 8.2);
-  p.y += nf * 1.1;
-  return fov * (1 + nf * .40);
-}
-function applyCamera() {
-  const N = CAM.length - 1;
-  const u = clamp(RIG.smooth / N, 0, 1);
-  curveP.getPoint(u, _p); curveT.getPoint(u, _t);
-  const i = clamp(Math.floor(RIG.smooth), 0, N - 1), f = clamp(RIG.smooth - i, 0, 1);
-  let fov = lerp(CAM[i].fov, CAM[i + 1].fov, f);
-
-  fov = fitAspect(_p, _t, fov);
-
-  /* the opening dolly: a long lens easing in from further back */
-  const io = 1 - RIG.intro;
-  _p.z += io * 5.6; _p.y += io * 0.65; fov += io * 8;
-
-  /* parallax — a hand-held drift, never enough to break the frame */
-  const par = 1 - smooth(0, 1.6, RIG.smooth) * .55;
-  _p.x += RIG.mx * 0.62 * par; _p.y += RIG.my * 0.34 * par;
-  _t.x -= RIG.mx * 0.20 * par; _t.y -= RIG.my * 0.12 * par;
-
-  camera.position.copy(_p);
-  camera.lookAt(_t);
-  if (Math.abs(camera.fov - fov) > 1e-4) { camera.fov = fov; camera.updateProjectionMatrix(); }
-}
-
-/* ============================================== 9 · scroll ↔ chapters */
-const SECS = [].slice.call(document.querySelectorAll('[data-cam]'));
-let anchors = [], maxScroll = 1, activeSec = 0;
-function measure() {
-  maxScroll = Math.max(1, document.documentElement.scrollHeight - vpH());
-  anchors = SECS.map((el, i) => {
-    if (i === 0) return 0;
-    if (i === SECS.length - 1) return maxScroll;
-    return clamp(el.offsetTop + el.offsetHeight * .5 - vpH() * .5, 0, maxScroll);
-  });
-  for (let i = 1; i < anchors.length; i++) anchors[i] = Math.max(anchors[i], anchors[i - 1] + 1);
-}
-function progressFor(y) {
-  if (y <= anchors[0]) return 0;
-  for (let i = 0; i < anchors.length - 1; i++)
-    if (y <= anchors[i + 1]) return i + (y - anchors[i]) / (anchors[i + 1] - anchors[i]);
-  return anchors.length - 1;
-}
-
-/* ============================================ 10 · the wordmark layout */
-function layoutWord() {
-  if (!WORD.group) return;
-  const c = CAM[0];
-  const hp = new THREE.Vector3(c.p[0], c.p[1], c.p[2]);
-  const ht = new THREE.Vector3(c.t[0], c.t[1], c.t[2]);
-  tmpCam.fov = fitAspect(hp, ht, c.fov);
-  tmpCam.aspect = vpW() / vpH();
-  tmpCam.position.copy(hp);
-  tmpCam.lookAt(ht);
-  tmpCam.updateProjectionMatrix(); tmpCam.updateMatrixWorld(true);
-  const hit = (nx, ny) => {
-    const v = new THREE.Vector3(nx, ny, .5).unproject(tmpCam).sub(tmpCam.position).normalize();
-    return tmpCam.position.clone().addScaledVector(v, (WORD_Z - tmpCam.position.z) / v.z);
-  };
-  const L = hit(-1, 0), R = hit(1, 0);
-  /* Judge the frame by its shape, not its width. What forces the word up and
-     in is a *tall* frame, and a 768-wide tablet held upright is as tall as a
-     phone — on a width test it took the desktop baseline and sat below the
-     fold with only the top of the G showing. */
-  const narrow = vpW() / vpH() < 1.05;
-  /* Four wide-tracked letters reach the frame edge exactly; pushing past it,
-     as the six-letter word could afford to, decapitates the K and the E. The
-     narrow branch is held a little inside the edge because a phone frame has
-     no gutter to lose the tracking that trails the final letter into. */
-  const fill = narrow ? .84 : 1.00;
-  const s = (R.x - L.x) * fill / WORD.ink.w;
-  /* on a tall frame the mounds sit near mid-height, so the baseline has to
-     ride above them or the wordmark disappears below the frame */
-  const base = hit(0, narrow ? -.16 : -.585);
-  WORD.group.scale.setScalar(s);
-  WORD.group.position.set(-WORD.ink.cx * s, base.y, WORD_Z);
-  WORD.rise = WORD.ink.asc * s * 1.25;
-}
-
-/* =================================================== 11 · page wiring */
-const $  = s => document.querySelector(s);
-const $$ = s => [].slice.call(document.querySelectorAll(s));
-const nav = $('#nav'), preEl = $('#pre'), preFill = $('#pre-fill'), prePct = $('#pre-pct');
-
-function wireReveals() {
-  splitHeadingWords();
-  const groups = new Map();
-  const items = $$('[data-rv], .mask-line');
-  items.forEach(el => {
-    const key = el.parentElement;
-    const arr = groups.get(key) || []; arr.push(el); groups.set(key, arr);
-  });
-  groups.forEach(arr => arr.forEach((el, i) => el.dataset.rvd = i * 85));
-  const io = new IntersectionObserver(es => {
-    es.forEach(e => {
-      if (!e.isIntersecting) return;
-      io.unobserve(e.target);
-      const d = parseFloat(e.target.dataset.rvd || 0);
-      setTimeout(() => e.target.classList.add('rv-in'), REDUCE ? 0 : d);
-    });
-  }, { rootMargin: '0px 0px -10% 0px', threshold: .04 });
-  items.forEach(el => { if (!el.closest('#hero')) io.observe(el); });
-}
-
-/* Word-level masks let every display heading arrive at a human reading pace.
-   The original text remains the accessible label, while the visual words are
-   explicitly presentational. The existing section observer still controls
-   when each heading starts. */
-function splitHeadingWords() {
-  if (REDUCE) return;
-  $$('h1.display, h2.display').forEach(heading => {
-    const lines = heading.querySelectorAll('.mask-line');
-    const targets = lines.length ? [].slice.call(lines) : [heading];
-    targets.forEach(target => {
-      if (target.dataset.wordReady === 'true') return;
-      const phrase = target.textContent.replace(/\s+/g, ' ').trim();
-      if (!phrase) return;
-      target.dataset.wordReady = 'true';
-      target.classList.add('word-reveal');
-      target.setAttribute('aria-label', phrase);
-      target.textContent = '';
-      phrase.split(' ').forEach((word, i) => {
-        if (i) target.appendChild(document.createTextNode(' '));
-        const mask = document.createElement('span');
-        const inner = document.createElement('span');
-        mask.className = 'word-mask'; mask.setAttribute('aria-hidden', 'true');
-        inner.className = 'word'; inner.textContent = word;
-        inner.style.setProperty('--word-delay', (i * 72) + 'ms');
-        mask.appendChild(inner); target.appendChild(mask);
-      });
-    });
-  });
-}
-
-/* Foreground PNGs are section-owned until their chapter is called. At that
-   point the active stage becomes a fixed lower viewport plane; its predecessor
-   remains there just long enough to blur and fade out before returning home.
-
-   While it holds that plane the stage is re-parented into #fg-sky, which lives
-   outside .page and so is not capped by its stacking context — that is the
-   only way a cut-out can pass in front of the nav and the chapter rail. The
-   move costs nothing in layout: the stage is position:fixed either way, and
-   its placement rules key off [data-fg], not off the section it came from. */
-function wireForegroundStages() {
-  const pairs = $$('.sec .fg, .foot .fg').map(stage => ({
-    section:stage.closest('.sec, .foot'), stage
-  })).filter(pair => pair.section);
-  if (!pairs.length) return;
-
-  const sky = $('#fg-sky');
-  const ratios = new Map(pairs.map(pair => [pair.section, 0]));
-  const homes = new WeakMap(pairs.map(pair => [pair.stage, pair.section]));
-  const timers = new WeakMap();
-  let activeStage = null;
-
-  const lift = stage => {
-    if (!sky || stage.parentNode === sky) return;
-    sky.appendChild(stage);
-    /* A re-inserted element has no previous computed style, so the entrance
-       would land already finished. Resolve the parked state in its new parent
-       first and the pieces have something to rise from. */
-    void stage.offsetWidth;
-  };
-  const park = stage => {
-    const home = homes.get(stage);
-    if (home && stage.parentNode !== home) home.insertBefore(stage, home.firstChild);
-  };
-
-  const retire = stage => {
-    if (!stage || stage === activeStage) return;
-    const pending = timers.get(stage);
-    if (pending) clearTimeout(pending);
-    stage.classList.remove('fg-active');
-    if (REDUCE) { park(stage); return; }
-    stage.classList.add('fg-retiring');
-    timers.set(stage, setTimeout(() => {
-      stage.classList.remove('fg-retiring');
-      timers.delete(stage);
-      park(stage);
-    }, 820));
-  };
-
-  const activate = stage => {
-    if (!stage || stage === activeStage) return;
-    const pending = timers.get(stage);
-    if (pending) clearTimeout(pending);
-    stage.classList.remove('fg-retiring');
-    lift(stage);
-    stage.classList.add('fg-active');
-    const prior = activeStage;
-    activeStage = stage;
-    retire(prior);
-  };
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => ratios.set(entry.target, entry.isIntersecting ? entry.intersectionRatio : 0));
-    const next = pairs.reduce((best, pair) =>
-      (ratios.get(pair.section) || 0) > (ratios.get(best.section) || 0) ? pair : best
-    );
-    const nextRatio = ratios.get(next.section) || 0;
-    if (nextRatio > 0) activate(next.stage);
-    else if (activeStage) {
-      const prior = activeStage;
-      activeStage = null;
-      retire(prior);
-    }
-  }, { rootMargin:'-12% 0px -12% 0px', threshold:[0, .12, .32, .55] });
-
-  pairs.forEach(pair => observer.observe(pair.section));
-}
-
-/* ------------------------------------------------------ leaving the hero
-   Everything along the foot of the hero is spent the moment the walk starts:
-   the cue has been read, the four chapters have been offered, the preview has
-   been seen, and the scrim under them is only there to hold the type off the
-   sanctuary. Letting the block slide away together reads as the page moving;
-   giving each piece its own window empties the foot one element at a time
-   instead, which reads as the hero standing down.
-
-   The preview window is not staggered with the rest. It is the largest,
-   flattest thing in the frame and a slow fade just dims it in place, so it
-   goes early, goes quickly, and dissolves rather than fades: the blur is what
-   makes the frame look like it is letting go of it rather than turning it
-   down.
-
-   Nothing is written until the scroll actually leaves zero, and everything is
-   handed back the moment it returns: these elements carry the page's own
-   entrance reveal, and an inline opacity set at rest would pre-empt it. */
-function wireHeroExit() {
-  const hero = $('#hero'); if (!hero) return;
-  /* at = where in the exit it starts, span = how long it takes to go */
-  const seq = [
-    { el: $('.peek'),      at: .00, span: .26, blur: 10 },
-    { el: $('.hero-cue'),  at: .10, span: .30, shift: true },
-    ...$$('.chip').map((el, i) => ({ el: el, at: .20 + i * .10, span: .30, shift: true })),
-    { el: $('.chapters'),  at: .60, span: .30 },  /* shifting it carries the chips twice */
-    { el: $('.hero-side'), at: .70, span: .30 }   /* its transform is the centring -50% */
-  ].filter(o => o.el);
-  let on = false;
-  const apply = () => {
-    const t = clamp(scrollY / Math.max(1, vpH() * .58), 0, 1);
-    if (t <= 0) {
-      if (!on) return;
-      seq.forEach(o => {
-        o.el.style.opacity = ''; o.el.style.transform = ''; o.el.style.filter = '';
-        o.el.style.pointerEvents = ''; o.el.style.transition = '';
-      });
-      on = false; return;
-    }
-    on = true;
-    seq.forEach(o => {
-      /* these carry the reveal's own .9s opacity transition, which would
-         animate every value written here — the fade would then trail the
-         scroll by most of a second and stop reading as scroll-driven */
-      o.el.style.transition = 'none';
-      const a = 1 - smooth(o.at, o.at + o.span, t);
-      o.el.style.opacity = a.toFixed(3);
-      if (o.shift) o.el.style.transform = 'translate3d(0,' + ((1 - a) * 15).toFixed(1) + 'px,0)';
-      if (o.blur) o.el.style.filter = a > .999 ? '' : 'blur(' + ((1 - a) * o.blur).toFixed(1) + 'px)';
-      o.el.style.pointerEvents = a < .05 ? 'none' : '';
-    });
-  };
-  addEventListener('scroll', apply, { passive: true });
-  addEventListener('resize', apply, { passive: true });
-  apply();
-}
-
-function wireNav() {
-  let last = 0;
-  const rail = $('#rail');
-  const names = ['Revoltz', 'DineTap', 'ClinicTap', 'Websites', 'Pricing', 'Contact'];
-  SECS.forEach((s, i) => {
-    const b = document.createElement('button');
-    b.innerHTML = '<i></i>'; b.title = names[i] || '';
-    b.setAttribute('aria-label', names[i] || 'section');
-    b.addEventListener('click', () => scrollTo({ top: anchors[i], behavior: REDUCE ? 'auto' : 'smooth' }));
-    rail.appendChild(b);
-  });
-  const dots = $$('#rail button');
-  const links = $$('.nav-link');
-  const burger = $('.nav-burger');
-  const closeMenu = () => {
-    nav.classList.remove('menu-open');
-    burger.classList.remove('active');
-    burger.setAttribute('aria-expanded', 'false');
-    document.documentElement.classList.remove('nav-open');
-  };
-  const setMenu = open => {
-    /* clear the scroll-hide before the sheet opens: leaving it set would ease
-       the bar back down on close, promoting it again under the outgoing sheet */
-    if (open) nav.classList.remove('hide');
-    nav.classList.toggle('menu-open', open);
-    burger.classList.toggle('active', open);
-    burger.setAttribute('aria-expanded', String(open));
-    document.documentElement.classList.toggle('nav-open', open);
-  };
-  burger.setAttribute('aria-controls', 'navlinks');
-  burger.setAttribute('aria-expanded', 'false');
-  burger.addEventListener('click', () => {
-    if (vpW() > 820) return;
-    setMenu(!nav.classList.contains('menu-open'));
-  });
-  links.forEach(link => link.addEventListener('click', closeMenu));
-  addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
-  addEventListener('resize', () => { if (vpW() > 820) closeMenu(); }, { passive:true });
-  /* Which chapter each link actually points at, read off its href. The old
-     rule was positional — link i lit for section i+1 — which silently assumed
-     one link per section in matching order. With five links over four chapters
-     every entry past the third lit for its neighbour: standing in the next chapter. Reading the destination cannot drift. */
-  const linkSec = links.map(l => SECS.indexOf(document.querySelector(l.getAttribute('href'))));
-  window.addEventListener('scroll', () => {
-    const y = scrollY;
-    nav.classList.toggle('stuck', y > 40);
-    /* and don't even mark it hidden while the menu is open, or the class lands
-       the moment the sheet closes and the bar blinks away under the thumb */
-    nav.classList.toggle('hide',
-      !nav.classList.contains('menu-open') && y > last + 4 && y > vpH() * .8);
-    last = y;
-    const a = Math.round(progressFor(y));
-    if (a !== activeSec) {
-      activeSec = a;
-      dots.forEach((d, i) => d.classList.toggle('on', i === a));
-      links.forEach((l, i) => l.classList.toggle('on', linkSec[i] === a));
-    }
-  }, { passive: true });
-  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-    const t = document.querySelector(a.getAttribute('href'));
-    if (!t) return;
-    e.preventDefault();
-    scrollTo({ top: a.getAttribute('href') === '#top' ? 0 : t.offsetTop - 40, behavior: REDUCE ? 'auto' : 'smooth' });
-  }));
-}
-
-function wireFocus() {
-  const set = i => { RIG.focus = i; };
-  $$('[data-chip]').forEach(el => {
-    el.addEventListener('mouseenter', () => { set(+el.dataset.chip); $$('[data-chip]').forEach(o => o.classList.toggle('on', o === el)); });
-    el.addEventListener('mouseleave', () => { set(-1); el.classList.remove('on'); });
-  });
-  $$('[data-les]').forEach(el => {
-    el.addEventListener('mouseenter', () => set(+el.dataset.les % 4));
-    el.addEventListener('mouseleave', () => set(-1));
-  });
-}
-
-function wireCursor() {
-  const dot = $('#cursor');
-  if (COARSE) { dot.style.display = 'none'; return; }
-  let x = vpW() / 2, y = vpH() / 2, tx2 = x, ty = y;
-  addEventListener('pointermove', e => {
-    tx2 = e.clientX; ty = e.clientY;
-    RIG.tmx = (e.clientX / vpW()) * 2 - 1;
-    RIG.tmy = -((e.clientY / vpH()) * 2 - 1);
-  }, { passive: true });
-  $$('[data-cursor]').forEach(el => {
-    el.addEventListener('mouseenter', () => dot.classList.add('act'));
-    el.addEventListener('mouseleave', () => dot.classList.remove('act'));
-  });
-  let cursorFrame = 0;
-  function tick() {
-    cursorFrame = 0;
-    if (document.hidden) return;
-    x = lerp(x, tx2, .18); y = lerp(y, ty, .18);
-    dot.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
-    if (Math.abs(x - tx2) + Math.abs(y - ty) > .4) cursorFrame = requestAnimationFrame(tick);
-  }
-  addEventListener('pointermove', () => { if (!cursorFrame) cursorFrame = requestAnimationFrame(tick); }, { passive:true });
-  addEventListener('pagehide', () => cancelAnimationFrame(cursorFrame));
-}
-
-function makeGrain() {
-  const S = 180, c = cvs(S, S), x = c.getContext('2d');
-  const im = x.createImageData(S, S), d = im.data, r = mulberry32(9);
-  for (let i = 0; i < S * S; i++) {
-    const v = 110 + r() * 90;
-    d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v; d[i * 4 + 3] = 255;
-  }
-  x.putImageData(im, 0, 0);
-  $('#grain').style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
-}
-
-/* ============================================ 12 · the card viewports */
-const CARDS = [];
-function buildCards() {
-  const defs = [
-    { p: [-2, 9.8, -12], t: [0, 10.4, -31], fov: 40 },
-    { p: [3, 10, -12], t: [3, 10.3, -30], fov: 40 },
-    { p: [-4, 10.3, -13], t: [-4, 10.5, -31], fov: 40 },
-    { p: [0, 6.2, 7], t: [0, 12, -31], fov: 32 }
-  ];
-  $$('[data-view]').forEach(el => {
-    const d = defs[+el.dataset.view]; if (!d) return;
-    const c = new THREE.PerspectiveCamera(d.fov, 4 / 5, .3, 200);
-    c.position.set(d.p[0], d.p[1], d.p[2]);
-    c.lookAt(d.t[0], d.t[1], d.t[2]);
-    c.layers.set(0);
-    c.userData = { home: c.position.clone(), look: new THREE.Vector3(d.t[0], d.t[1], d.t[2]), push: 0, want: 0 };
-    CARDS.push({ cam: c, el: el.querySelector('[data-frame]') || el, rect: null });
-    el.addEventListener('mouseenter', () => c.userData.want = 1);
-    el.addEventListener('mouseleave', () => c.userData.want = 0);
-  });
-}
-/* A render target keeps its own viewport/scissor — renderer.setScissor()
-   only ever reaches the default framebuffer, so the region has to be set on
-   whichever surface we are actually drawing into, and re-bound to take. */
-const _push = new THREE.Vector3();
-function setRegion(rt, x, y, w, h) {
-  if (rt) {
-    const pr = renderer.getPixelRatio();
-    rt.viewport.set(x * pr, y * pr, w * pr, h * pr);
-    rt.scissor.set(x * pr, y * pr, w * pr, h * pr);
-    rt.scissorTest = true;
-    renderer.setRenderTarget(rt);
-  } else {
-    renderer.setViewport(x, y, w, h);
-    renderer.setScissor(x, y, w, h);
-    renderer.setScissorTest(true);
-  }
-}
-function clearRegion(rt) {
-  if (rt) {
-    rt.viewport.set(0, 0, rt.width, rt.height);
-    rt.scissor.set(0, 0, rt.width, rt.height);
-    rt.scissorTest = false;
-    renderer.setRenderTarget(rt);
-  } else {
-    renderer.setScissorTest(false);
-    renderer.setViewport(0, 0, vpW(), vpH());
-    renderer.setScissor(0, 0, vpW(), vpH());
-  }
-}
-function cardBuffer(C, w, h) {
-  const pr = Math.min(renderer.getPixelRatio(), 2);
-  const W = Math.max(8, Math.round(w * pr)), H = Math.max(8, Math.round(h * pr));
-  if (C.rt && C.rt.width === W && C.rt.height === H) return C.rt;
-  if (C.rt) C.rt.dispose();
-  C.rt = new THREE.WebGLRenderTarget(W, H, {
-    minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
-    type: THREE.HalfFloatType, depthBuffer: true, stencilBuffer: false
-  });
-  C.dirty = true;
-  return C.rt;
-}
-function aimCard(C, aspect) {
-  const c = C.cam, u = c.userData;
-  c.aspect = aspect; c.updateProjectionMatrix();
-  _push.subVectors(u.look, u.home).normalize();
-  c.position.copy(u.home).addScaledVector(_push, u.push * .55);
-  c.lookAt(u.look);
-}
-/* Each viewport keeps its own buffer and only re-renders when it is moving
-   or when its slot in the refresh rota comes round — the views are static,
-   so paying for four scene traversals every frame buys nothing. */
-/* The blit lands in the composite at the element's screen rect, and the canvas
-   knows nothing about the DOM stacked over it — so a card the page has faded
-   goes on painting a live view into the frame with no card around it, which is
-   what put a second lit scene in the corner once the hero exit started dimming
-   the preview. Cull on the element's effective opacity, not just its rect.
-
-   Below full opacity is the right place to stop: the card's own still is
-   opaque, so the view behind it only ever shows through by (1 − alpha). At
-   alpha just under one that is nothing, and the cut is invisible. */
-function cardAlpha(el) {
-  let a = 1;
-  for (let n = el; n && n !== document.body; n = n.parentElement) {
-    const s = getComputedStyle(n);
-    if (s.display === 'none' || s.visibility === 'hidden') return 0;
-    a *= +s.opacity;
-    if (a < .001) return 0;
-  }
-  return a;
-}
-function renderCards(rt) {
-  if (!CARDS.length) return;
-  let drew = false;
-  for (let i = 0; i < CARDS.length; i++) {
-    const C = CARDS[i], r = C.el.getBoundingClientRect();
-    if (r.bottom < -40 || r.top > vpH() + 40 || r.width < 4) continue;
-    if (cardAlpha(C.el) < .995) continue;
-    /* a card carrying cloth has no background left of its own, so the blit
-       would show through the fabric's rounded corners and past its edges */
-    if (C.el.classList.contains('on-cloth')) continue;
-    if (!WANT_POST) {                              /* debug path: straight in */
-      setRegion(rt, r.left, vpH() - r.bottom, r.width, r.height);
-      renderer.clear(true, true, false);
-      aimCard(C, r.width / r.height);
-      renderer.render(scene, C.cam);
-      drew = true; continue;
-    }
-    const buf = cardBuffer(C, r.width, r.height);
-    const u = C.cam.userData;
-    if (C.dirty || Math.abs(u.push - u.want) > .002 || (FRAME + i * 7) % 24 === 0) {
-      aimCard(C, r.width / r.height);
-      renderer.setRenderTarget(buf);
-      renderer.clear(true, true, false);
-      renderer.render(scene, C.cam);
-      C.dirty = false;
-    }
-    setRegion(rt, r.left, vpH() - r.bottom, r.width, r.height);
-    POST.up.blending = THREE.NoBlending;
-    POST.up.uniforms.uAmt.value = 1;
-    POST.up.uniforms.tS.value = buf.texture;
-    pass(POST.up, rt);
-    drew = true;
-  }
-  if (drew) clearRegion(rt);
-}
-
-/* ==================================================== 13 · the machine */
-let running = false, tPrev = 0, clock = 0, fadeIn = 0;
-const INTRO = { t0: 0 };
-
-function resize() {
-  const w = vpW(), h = vpH();
-  document.documentElement.style.setProperty('--vw', w + 'px');
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, DPR_CAP) * PERF.scale);
-  renderer.setSize(w, h, true);
-  camera.aspect = w / h; camera.updateProjectionMatrix();
-  const pw = renderer.domElement.width, ph = renderer.domElement.height;
-  if (WANT_POST && POST.scene) {
-    POST.scene.setSize(pw, ph);
-    POST.comp.uniforms.uRes.value.set(pw, ph);
-    let lw = Math.max(2, pw >> 1), lh = Math.max(2, ph >> 1);
-    POST.levels.forEach(L => { L.a.setSize(lw, lh); L.b.setSize(lw, lh); L.w = lw; L.h = lh; lw = Math.max(2, lw >> 1); lh = Math.max(2, lh >> 1); });
-  }
-  /* multisampling is the first thing to go when the budget tightens */
-  if (POST.scene) {
-    const want = (!LOW && PERF.scale > .78) ? 2 : 0;
-    if (POST.scene.samples !== want) { POST.scene.samples = want; POST.scene.dispose(); }
-  }
-  CARDS.forEach(C => { C.dirty = true; });
-  if (WANT_SHADOW && WORLD.key) WORLD.key.shadow.needsUpdate = true;
-  if (WORLD.embers) WORLD.embers.material.uniforms.uSize.value = h * renderer.getPixelRatio() * .5;
-  if (WISP.mesh) WISP.mesh.material.uniforms.uPx.value = h * renderer.getPixelRatio();
-  layoutWord();
-  measure();
-}
-
-function updateWorld(dt) {
-  WORLD.uT.value = clock;
-
-  // Movement is tied to chapter progress, so it stops when scrolling stops.
-  if (WORLD.walker) {
-    const walk = smooth(4.02, 4.88, RIG.smooth);
-    WORLD.walker.position.set(-5.2 * (1 - walk), 0, 8 - 27 * walk);
-    WORLD.walker.scale.setScalar(1 - .53 * walk);
-    const stride = Math.sin(walk * Math.PI * 8) * .28 * (1 - walk);
-    WORLD.walker.userData.legs[0].rotation.x = stride;
-    WORLD.walker.userData.legs[1].rotation.x = -stride;
-    WORLD.doorPanels[0].position.x = -1.07 - smooth(.72, .98, walk) * .8;
-    WORLD.doorPanels[1].position.x = 1.07 + smooth(.72, .98, walk) * .8;
-    WORLD.doorGlow.material.opacity = .05 + .6 * smooth(.68, .97, walk);
-  }
-  document.body.classList.toggle('walk-arrived', RIG.prog >= 4.72);
-
-  /* haze slides across the courtyard */
-  if (WORLD.haze) WORLD.haze.forEach(h => {
-    h.position.x = h.userData.x0 + Math.sin(clock * h.userData.sp + h.userData.ph) * 5.5;
-    h.quaternion.copy(camera.quaternion);
-  });
-
-  /* the type rises, then dissolves as the camera enters the building */
-  if (WORD.group) {
-    const near = smooth(0.02, 0.92, RIG.smooth);
-    WORD.glyphs.forEach((g, i) => {
-      const st = clamp((WORD.reveal - i * .075) / .62, 0, 1);
-      const e = easeOut(st);
-      g.position.y = g.userData.baseY - (1 - e) * (WORD.ink.asc * 1.15);
-      g.material.opacity = e * (1 - near * .96);
-      g.visible = g.material.opacity > .004;
-    });
-  }
-  updateWisps(dt);
-  if (CARDS.length) CARDS.forEach(C => { const u = C.cam.userData; u.push = damp(u.push, u.want, 3.4, dt); });
-}
-
-let FRAME = 0;
-function render() {
-  FRAME++;
-  renderer.setRenderTarget(WANT_POST ? POST.scene : null);
-  renderer.clear(true, true, false);
-  renderer.render(scene, camera);
-  renderCards(WANT_POST ? POST.scene : null);
-  renderer.setRenderTarget(null);
-  if (WANT_POST) {
-    POST.comp.uniforms.uT.value = clock;
-    POST.comp.uniforms.uFade.value = fadeIn;
-    renderPost();
-  }
-}
-
-function frame(now) {
-  if (!running) return;
-  const raw = (now - tPrev) / 1000 || 0;
-  const dt = Math.min(raw, .05);              /* animation never jumps … */
-  tPrev = now; clock += dt;
-  fadeIn = INTRO.t0 ? sat((now - INTRO.t0) / 700) : 1;
-
-  if (!PERF.locked && clock > 2.2) {
-    PERF.acc += raw; PERF.n++;      /* … but the governor reads the truth */
-    if (PERF.n >= 40 || PERF.acc > .9) {
-      const avg = PERF.acc / PERF.n; PERF.acc = 0; PERF.n = 0;
-      if (avg > .0230 && PERF.scale > .55) { PERF.scale = Math.max(.55, PERF.scale * (avg > .05 ? .64 : .85)); resize(); }
-      else if (avg < .0138 && PERF.scale < 1) { PERF.scale = Math.min(1, PERF.scale + .08); resize(); }
-    }
-  }
-  RIG.prog = progressFor(scrollY);
-  RIG.smooth = REDUCE ? RIG.prog : damp(RIG.smooth, RIG.prog, 5.2, dt);
-  RIG.mx = damp(RIG.mx, RIG.tmx, 2.6, dt);
-  RIG.my = damp(RIG.my, RIG.tmy, 2.6, dt);
-  if (INTRO.t0) {
-    const el = (now - INTRO.t0) / 1000;
-    RIG.intro = sat(el / 2.4);
-    WORD.reveal = Math.min(1.2, el / 1.5);
-  }
-
-  applyCamera();
-  updateWorld(dt);
-  render();
-  if (!revealed) { revealed = true; clearTimeout(watchdog); }
-  queue();
-}
-let pendingFrame = 0, sceneOnscreen = true;
-function queue() {
-  if (running && !document.hidden) pendingFrame = requestAnimationFrame(now => {
-    try { frame(now); }
-    catch (err) { fallback(err); }
-  });
-}
-function stopRendering() { running = false; cancelAnimationFrame(pendingFrame); pendingFrame = 0; }
-function resumeRendering() { if (!running && !document.hidden && sceneOnscreen) { running = true; tPrev = performance.now(); queue(); } }
-
-/* ======================================================== 14 · booting */
-/* Scene engine and choreography: MIT License, Copyright (c) 2026 Meng To. See LICENSE. */
-const CITY = { base: -30, front: -22, floors: [0, 7, 14, 21] };
-const cityMat = (color, roughness = .8, metalness = .08) =>
-  new THREE.MeshStandardMaterial({ color, roughness, metalness });
-const CITY_M = {
-  concrete: cityMat(0x182329), asphalt: cityMat(0x0c1419), steel: cityMat(0x243a40, .36, .72),
-  glass: new THREE.MeshBasicMaterial({ color: 0x13232a, transparent: true, opacity: .28, depthWrite: false, side: THREE.DoubleSide }),
-  lime: new THREE.MeshBasicMaterial({ color: hdr(1.20, 2.0, .55), toneMapped: false }),
-  amber: new THREE.MeshBasicMaterial({ color: hdr(1.5, .64, .24), toneMapped: false }),
-  cream: cityMat(0xb5afa1), wood: cityMat(0x654c39), blue: cityMat(0x719c9e),
-  screen: new THREE.MeshBasicMaterial({ color: hdr(.25, .65, .60), toneMapped: false })
-};
-function cityBox(parent, w, h, d, x, y, z, mat) {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-  m.position.set(x, y, z); parent.add(m); return m;
-}
-function cityPane(parent, w, h, x, y, z, mat) {
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
-  m.position.set(x, y, z); parent.add(m); return m;
-}
-function cityText(text, w, h, color, size = 92) {
-  const c = cvs(1024, 256), x = c.getContext('2d');
-  x.clearRect(0, 0, 1024, 256);
-  x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '700 ' + size + 'px Onest, sans-serif';
-  x.fillStyle = color; x.shadowColor = color; x.shadowBlur = 28;
-  x.fillText(text, 512, 124, 970);
-  return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tx(c), transparent: true, depthWrite: false, toneMapped: false }));
-}
-function buildCityLights() {
-  scene.fog = new THREE.FogExp2(0x071018, .011);
-  scene.background = new THREE.Color(0x070d14);
-  scene.add(new THREE.HemisphereLight(0x668fa0, 0x1b110e, .52));
-  const key = new THREE.DirectionalLight(0x8bb1bd, 1.05);
-  key.position.set(-14, 30, 18); key.target.position.set(0, 10, -30);
-  scene.add(key.target); scene.add(key); WORLD.key = key;
-  if (WANT_SHADOW) { key.castShadow = true; key.shadow.mapSize.set(LOW ? 512 : 1024, LOW ? 512 : 1024);
-    Object.assign(key.shadow.camera, { left: -27, right: 27, top: 36, bottom: -12, near: 1, far: 95 }); }
-  [[0, 3, -19, 0xffad61, 2.5, 18], [0, 10, -19, 0xb8dcd0, 2.0, 17],
-   [0, 17, -19, 0x86bad0, 2.2, 17], [0, 24, -25, 0xffb96e, 1.6, 19],
-   [-10, 6, 3, 0xffb86e, 2.4, 22]].forEach(([x,y,z,c,intensity,range]) => {
-    const l = new THREE.PointLight(c, intensity, range, 2); l.position.set(x,y,z); scene.add(l);
-  });
-}
-function buildCityStreet() {
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(260, 220), CITY_M.asphalt);
-  ground.rotation.x = -Math.PI / 2; ground.position.set(0, -.12, -25); ground.receiveShadow = true; scene.add(ground);
-  cityBox(scene, 56, .24, 7, 0, .02, -11, CITY_M.concrete);
-  for (let i = -4; i <= 4; i++) cityBox(scene, .13, .015, 1.8, i * 5.0, .02, 4, CITY_M.cream);
-  // Narrow shopfronts, sign bands and irregular balconies give the street a local scale.
-  const rnd = mulberry32(98);
-  for (let side of [-1, 1]) for (let i = 0; i < 5; i++) {
-    const x = side * (20 + i * 10), z = -28 - (i % 2) * 10;
-    const h = 10 + rnd() * 17;
-    cityBox(scene, 8.5, h, 10, x, h/2, z, i%2 ? CITY_M.steel : CITY_M.concrete);
-    for (let y = 2.5; y < h-1; y += 3.5) for (let dx of [-2.4, 0, 2.4]) {
-      if (rnd() > .27) cityPane(scene, 1.35, 1.65, x+dx, y, z+5.02, rnd()>.55 ? CITY_M.amber : CITY_M.screen);
-    }
-    cityBox(scene, 8.7, .18, .55, x, 3.6, z+5.35, CITY_M.steel);
-  }
-  // Repeated small blocks form a skyline; no bitmap or distant texture upload.
-  for (let i = 0; i < 34; i++) {
-    const x = (i-17) * 6.2, h = 7 + rnd()*25;
-    const z = -68-rnd()*12;
-    cityBox(scene, 5.2, h, 7, x, h/2, z, CITY_M.concrete);
-    for (let y=3; y<h-2; y+=4) if (rnd()>.35)
-      cityPane(scene, 2.6, .8, x, y, z+3.51, rnd()>.5 ? CITY_M.amber : CITY_M.screen);
-  }
-  // A single understated crane describes an early-stage company still being built.
-  cityBox(scene,.14,29,.14,19,14.5,-47,CITY_M.steel);
-  cityBox(scene,20,.12,.12,14,27.6,-47,CITY_M.steel);
-  cityBox(scene,.06,5,.06,5,25,-47,CITY_M.steel);
-}
-function buildCityBuilding() {
-  const g = new THREE.Group(); scene.add(g); WORLD.building = g;
-  const z = CITY.base, front = CITY.front;
-  for (const y of CITY.floors) {
-    const slab = cityBox(g, 25, .35, 16, 0, y-.15, z, CITY_M.concrete); slab.receiveShadow = true;
-    cityBox(g, 25.8, .18, .6, 0, y+6.92, front, CITY_M.steel);
-  }
-  cityBox(g, 25.5, .6, 17, 0, 28, z, CITY_M.concrete);
-  for (const x of [-12.4,12.4]) cityBox(g,.65,28,16,x,14,z,CITY_M.steel);
-  cityBox(g,25,.4,16,0,3.55,z,CITY_M.steel);
-  for (const y of [0,7,14]) {
-    const cy=y+3.45;
-    cityBox(g,24.8,.32,.3,0,y+.18,front,CITY_M.steel);
-    cityBox(g,24.8,.25,.3,0,y+6.73,front,CITY_M.steel);
-    for (let x=-9.4;x<=9.5;x+=4.7) cityBox(g,.17,6.45,.28,x,cy,front+.1,CITY_M.steel);
-    for (let x=-9.3;x<=9.3;x+=4.65) cityPane(g,4.5,6.2,x,cy,front+.05,CITY_M.glass);
-  }
-  cityBox(g, 20, 1.25, .5, 0, 26.2, front+.2, CITY_M.steel);
-  const sign = cityText('REVOLTZ', 18, 2.3, '#c4f078', 114);
-  sign.position.set(0,26.2,front+.53); g.add(sign);
-  cityBox(g, 23, 1.1, 2.2, 0, .7, front+1.2, CITY_M.concrete);
-  cityBox(g, 7, .14, 3, 0, 6.85, front+2.1, CITY_M.steel);
-  // Warm floor strips let the building read as occupied from the street.
-  for (const y of [1.3,8.3,15.3])
-    cityBox(g, 22, .06, .18, 0, y, front+.35, y<7?CITY_M.amber:CITY_M.screen);
-  // Entrance belongs to the existing building group; no new scene or asset.
-  cityBox(g, 5.1, 5.1, .18, 0, 3.45, front+1.85, CITY_M.steel);
-  const glow = cityPane(g, 4.2, 4.65, 0, 3.5, front+2.02,
-    new THREE.MeshBasicMaterial({color:0xc4f078, transparent:true, opacity:.05, depthWrite:false}));
-  WORLD.doorGlow = glow;
-  const panels = [-1, 1].map(side => cityBox(g, 2.05, 4.6, .1, side*1.07, 3.5, front+2.15, CITY_M.glass));
-  WORLD.doorPanels = panels;
-  for (const x of [-2.58, 0, 2.58]) cityBox(g,.07,4.85,.08,x,3.5,front+2.24,CITY_M.lime);
-  cityBox(g,5.3,.08,.12,0,5.94,front+2.24,CITY_M.lime);
-}
-function buildWalkInFigure() {
-  const figure = new THREE.Group(); scene.add(figure); WORLD.walker = figure;
-  const silhouette = new THREE.MeshBasicMaterial({color:0x071013});
-  const rim = new THREE.MeshBasicMaterial({color:0x8cae86});
-  const head = new THREE.Mesh(new THREE.SphereGeometry(.31,10,8),silhouette);
-  head.position.y = 2.55; figure.add(head);
-  cityBox(figure,.62,1.15,.32,0,1.62,0,silhouette);
-  cityBox(figure,.07,1.12,.04,-.32,1.62,.17,rim);
-  for (const x of [-.38,.38]) cityBox(figure,.17,1.05,.19,x,1.55,0,silhouette);
-  const legs = [-.19,.19].map(x => {
-    const pivot = new THREE.Group(); pivot.position.set(x,1.08,0); figure.add(pivot);
-    cityBox(pivot,.2,1.06,.22,0,-.53,0,silhouette); return pivot;
-  });
-  figure.userData.legs = legs; figure.position.set(-5.2,0,8);
-}
-function buildCafeFloor() {
-  const g = WORLD.building, z = -26;
-  cityBox(g,22,.2,12,0,0,-30,CITY_M.wood);
-  cityBox(g,12,1.25,2.4,0,.85,-33,CITY_M.wood); // counter
-  cityBox(g,12,.14,.20,0,1.58,-31.76,CITY_M.amber);
-  for (let x of [-7,0,7]) {
-    const stem = new THREE.Mesh(new THREE.CylinderGeometry(.14,.19,1.1,10),CITY_M.steel);
-    stem.position.set(x,.7,z);g.add(stem);
-    const top = new THREE.Mesh(new THREE.CylinderGeometry(1.18,1.18,.12,20),CITY_M.wood);
-    top.position.set(x,1.34,z);g.add(top);
-    for (const dx of [-1.6,1.6]) cityBox(g,.8,.16,.8,x+dx,.64,z,CITY_M.wood);
-    const cup = new THREE.Mesh(new THREE.CylinderGeometry(.19,.15,.36,12),CITY_M.cream);
-    cup.position.set(x,1.59,z);g.add(cup);
-  }
-  const menu = cityText('SCAN · ORDER',8,1.8,'#e9cba1',86);
-  menu.position.set(-4,4.8,-37.85);g.add(menu);
-  // A real QR-like motif, intentionally decorative rather than a scannable code.
-  const qr = cvs(128,128), ctx=qr.getContext('2d');ctx.fillStyle='#f2e8d8';ctx.fillRect(0,0,128,128);
-  ctx.fillStyle='#1a2929'; const rnd=mulberry32(119);
-  for(let y=0;y<12;y++) for(let x=0;x<12;x++) if(rnd()>.46) ctx.fillRect(7+x*9,7+y*9,7,7);
-  for(const [x,y] of [[6,6],[87,6],[6,87]]) {ctx.fillStyle='#1a2929';ctx.fillRect(x,y,35,35);ctx.fillStyle='#f2e8d8';ctx.fillRect(x+6,y+6,23,23);ctx.fillStyle='#1a2929';ctx.fillRect(x+12,y+12,11,11);}
-  const plaque = new THREE.Mesh(new THREE.PlaneGeometry(1.35,1.35),new THREE.MeshBasicMaterial({map:tx(qr),side:THREE.DoubleSide}));
-  plaque.position.set(0,2.42,-24.3);plaque.rotation.x=-.35;g.add(plaque);
-  for (let i=0;i<4;i++) cityBox(g,.7,.9,.03,2+i*.8,3.8,-37.9,CITY_M.cream); // order tickets
-}
-function buildClinicFloor() {
-  const g=WORLD.building;
-  cityBox(g,22,.12,12,0,7.04,-30,CITY_M.cream);
-  cityBox(g,12,1.2,2,2,7.9,-31,CITY_M.blue);
-  cityBox(g,12,.16,.25,2,8.58,-29.88,CITY_M.screen);
-  for(let x of [-7,-4,6,9]) {
-    cityBox(g,1.35,.16,1.25,x,7.55,-25,CITY_M.blue);
-    cityBox(g,1.35,1.15,.16,x,8.1,-25.55,CITY_M.blue);
-  }
-  const mark=cityText('CLINICTAP',8,1.6,'#a8e0db',78);mark.position.set(-3,11.6,-37.88);g.add(mark);
-  for(let i=0;i<4;i++) cityBox(g,1.1,1.1,.04,7+i*1.4,11,-37.8,i===1?CITY_M.lime:CITY_M.cream);
-}
-function buildStudioFloor() {
-  const g=WORLD.building;
-  cityBox(g,22,.12,12,0,14.04,-30,CITY_M.wood);
-  const screenColors=[CITY_M.lime,CITY_M.screen,CITY_M.amber];
-  for(let i=0;i<5;i++) {
-    const x=-8+i*4;
-    cityBox(g,3.3,.14,2.2,x,15.6,-27,CITY_M.wood);
-    cityBox(g,2.8,1.5,.11,x,16.65,-27.7,screenColors[i%3]);
-    cityBox(g,.15,.6,.15,x,15.95,-27.7,CITY_M.steel);
-  }
-  const sign=cityText('YOUR SITE, IN PROGRESS',13,1.8,'#c4f078',72);
-  sign.position.set(0,19.2,-37.8);g.add(sign);
-  cityBox(g,8,3,.15,8,17.6,-22,CITY_M.cream); // shopfront sign in the studio
-  const print=cityText('OPEN',5,1.3,'#1b3337',94);print.position.set(8,17.6,-21.85);g.add(print);
-}
-function buildCityRoof() {
-  const g=WORLD.building;
-  cityBox(g,25,.35,16,0,21.9,-30,CITY_M.concrete);
-  for(const x of [-12,12]) cityBox(g,.2,1.1,16,x,22.6,-30,CITY_M.steel);
-  cityBox(g,25,.16,.16,0,23.1,-22,CITY_M.steel);
-  cityBox(g,6,1,.9,-5,22.55,-31,CITY_M.wood);
-  for(const x of [-9,0,9]) {
-    const bulb=new THREE.Mesh(new THREE.SphereGeometry(.11,8,6),CITY_M.amber);
-    bulb.position.set(x,24,-23);g.add(bulb);
-  }
-}
-function buildCityAtmosphere() {
-  const rnd=mulberry32(500), n=LOW?80:160, p=new Float32Array(n*3);
-  for(let i=0;i<n;i++) { p[i*3]=(rnd()-.5)*70;p[i*3+1]=rnd()*30;p[i*3+2]=-10-rnd()*80; }
-  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(p,3));
-  const dust=new THREE.Points(geo,new THREE.PointsMaterial({color:0xd9baa0,size:.055,transparent:true,opacity:.55,sizeAttenuation:true,depthWrite:false}));
-  scene.add(dust);
-  const steam=tx(texGlow('rgba(180,215,210,.34)','rgba(140,170,180,.05)'));
-  WORLD.haze=[];
-  for(let i=0;i<4;i++) {
-    const h=new THREE.Mesh(new THREE.PlaneGeometry(12,6),new THREE.MeshBasicMaterial({map:steam,transparent:true,depthWrite:false,opacity:.11,blending:THREE.AdditiveBlending,fog:false}));
-    h.position.set(-8+i*5,2+i*.8,-13-i*7);h.userData={x0:h.position.x,sp:.08,ph:i*1.8};scene.add(h);WORLD.haze.push(h);
-  }
-}
-
-const JOBS = [
-  ['Reading the type', () => document.fonts && document.fonts.load('600 320px Onest')],
-  ['Lighting the street', () => { initGL(); WORLD.uT = {value:0}; buildRig(); buildCityLights(); }],
-  ['Opening the street', () => buildCityStreet()],
-  ['Raising Revoltz', () => buildCityBuilding()],
-  ['Entering the building', () => buildWalkInFigure()],
-  ['Opening the cafe', () => buildCafeFloor()],
-  ['Opening the clinic', () => buildClinicFloor()],
-  ['Lighting the studio', () => buildStudioFloor()],
-  ['Opening the roof', () => buildCityRoof()],
-  ['Setting the word', () => buildWordmark()],
-  ['Filling the air', () => { buildCityAtmosphere(); buildWisps(); }],
-  ['Finishing the frame', () => {
-    initPost(); buildCards();
-    WORD.glyphs.forEach(m => m.layers.set(2));
-    layoutWord(); measure();
-    if (WANT_SHADOW && WORLD.key) { WORLD.key.shadow.autoUpdate = false; WORLD.key.shadow.needsUpdate = true; }
-  }]
-];
-
-let revealed = false, failed = false, watchdog = 0;
-function boot() {
-  // A stalled font promise, scene job, or first frame must never hold the page hostage.
-  watchdog = window.__revoltzLoaderTimeout;
-  if (window.__revoltzLoaderTimedOut) return fallback(new Error('Scene startup timed out'));
-  try {
-    if (REDUCE) { measure(); wireNav(); fallback(new Error('Reduced motion')); return; }
-    makeGrain();
-    wireReveals(); wireForegroundStages(); wireNav(); wireHeroExit(); wireFocus(); wireCursor();
-    document.body.classList.add('is-locked');
-    let i = 0;
-    const step = () => {
-      if (failed) return;
-      const j = JOBS[i];
-      const done = () => {
-        if (failed) return;
-        i++;
-        const p = i / JOBS.length;
-        preFill.style.right = ((1 - p) * 100).toFixed(1) + '%';
-        prePct.textContent = Math.round(p * 100);
-        if (i < JOBS.length) setTimeout(step, 16);
-        else setTimeout(() => { if (!failed) { try { start(); } catch (err) { fallback(err); } } }, 220);
-      };
-      try {
-        const r = j[1]();
-        (r && typeof r.then === 'function') ? r.then(done, fallback) : done();
-      } catch (err) { fallback(err); }
+  function fadeElement(seconds) {
+    const start = performance.now();
+    const step = now => {
+      audio.volume = Math.min(1, (now - start) / (seconds * 1000)) * .46;
+      if (audio.volume < .46) requestAnimationFrame(step);
     };
-    setTimeout(step, 60);
-  } catch (err) { fallback(err); }
-}
-
-function fallback(err) {
-  if (failed) return;
-  failed = true;
-  clearTimeout(watchdog);
-  stopRendering();
-  console.error('[revoltz] showing static chapter posters', err);
-  document.documentElement.classList.add('no-webgl');
-  document.body.classList.add('no-webgl');
-  document.body.classList.remove('is-locked');
-  preEl.classList.add('done');
-  $$('[data-rv], .mask-line').forEach(e => e.classList.add('rv-in'));
-  window.__revoltz = { fallback: true, error: String(err && err.message || err) };
-}
-
-function start() {
-  document.body.classList.add('scene-active');
-  addEventListener('resize', () => { resize(); }, { passive: true });
-  addEventListener('orientationchange', () => setTimeout(resize, 250));
-  document.addEventListener('visibilitychange', () => document.hidden ? stopRendering() : resumeRendering());
-  // An embedded page can be out of view while its document remains visible.
-  const sceneObserver = new IntersectionObserver(entries => {
-    sceneOnscreen = entries[0].isIntersecting;
-    sceneOnscreen ? resumeRendering() : stopRendering();
-  });
-  sceneObserver.observe($('#gl'));
-  addEventListener('pagehide', () => { stopRendering(); sceneObserver.disconnect(); });
-  addEventListener('pageshow', () => { sceneObserver.observe($('#gl')); resumeRendering(); });
-  resize();
-
-  const shot = Q.get('shot');
-  if (shot !== null) {                       /* deterministic states for review */
-    RIG.intro = 1; WORD.reveal = 1.2; fadeIn = 1; INTRO.t0 = 0;
-    const n = clamp(parseInt(shot, 10) || 0, 0, SECS.length - 1);
-    scrollTo(0, anchors[n]);
-    RIG.smooth = RIG.prog = progressFor(anchors[n]);
-    $$('[data-rv], .mask-line').forEach(e => e.classList.add('rv-in'));
-    document.body.classList.remove('is-locked');
-    preEl.classList.add('done');
-  } else {
-    preEl.classList.add('done');
-    setTimeout(() => {
-      document.body.classList.remove('is-locked');
-      $('#hero').querySelectorAll('[data-rv], .mask-line').forEach((e, i) =>
-        setTimeout(() => e.classList.add('rv-in'), REDUCE ? 0 : 120 + i * 95));
-    }, REDUCE ? 0 : 340);
+    audio.volume = 0;
+    requestAnimationFrame(step);
   }
-  running = true; tPrev = performance.now();
-  INTRO.t0 = shot !== null ? 0 : (REDUCE ? performance.now() - 4000 : performance.now());
-  queue();
-  window.__revoltz = { RIG: RIG, WORLD: WORLD, WORD: WORD, CAM: CAM, POST: POST, renderer: renderer, scene: scene, camera: camera, anchors: () => anchors };
-}
+  function showUnavailable() {
+    stopped = true;
+    toggle.hidden = true;
+    status.hidden = false;
+    status.textContent = 'Audio unavailable';
+    try { audio.pause(); audio.muted = true; } catch {}
+    if (context) { context.onstatechange = null; context.close().catch(() => {}); }
+  }
+  function keepAudioRetryable() {
+    starting = false;
+    muted = true;
+    audio.muted = true;
+    if (context && gain) gain.gain.value = 0;
+    syncUi();
+  }
+  function removeFirstInteractionListeners() {
+    interactionEvents.forEach(name => document.removeEventListener(name, onFirstInteraction, true));
+  }
+  function unmuteAndFade() {
+    if (stopped) return;
+    muted = false;
+    audio.muted = false;
+    if (context) {
+      try { Promise.resolve(context.resume()).catch(() => {}); } catch {}
+      try {
+        // Keep play() directly inside the trusted gesture for iOS Safari.
+        const playing = audio.play();
+        Promise.resolve(playing).then(() => { level(.9); removeFirstInteractionListeners(); }, keepAudioRetryable).catch(keepAudioRetryable);
+      } catch { keepAudioRetryable(); }
+    } else {
+      try {
+        const playing = audio.play();
+        Promise.resolve(playing).then(() => { fadeElement(.9); syncUi(); removeFirstInteractionListeners(); }, keepAudioRetryable).catch(keepAudioRetryable);
+      } catch { keepAudioRetryable(); }
+    }
+    syncUi();
+  }
+  function startAmbience(fromGesture = false, mutedPass = false) {
+    if (stopped || started || (starting && !fromGesture)) return;
+    if (starting && fromGesture) { attempt++; starting = false; }
+    const thisAttempt = ++attempt;
+    starting = true;
+    status.hidden = true;
+    if (fromGesture && context && mediaSource) {
+      started = true;
+      starting = false;
+      context.onstatechange = syncUi;
+      unmuteAndFade();
+      return;
+    }
+    try {
+      audio.loop = true;
+      muted = mutedPass;
+      audio.muted = mutedPass;
+      audio.volume = fromGesture || mutedPass ? 0 : 1;
+      if (AudioContextCtor) {
+        if (!context || !mediaSource) {
+          context = new AudioContextCtor();
+          gain = context.createGain();
+          gain.connect(context.destination);
+          mediaSource = context.createMediaElementSource(audio);
+          mediaSource.connect(gain);
+        }
+        gain.gain.value = fromGesture || mutedPass ? 0 : .46;
+        // Resume may be blocked outside a gesture; the first interaction retries it.
+        try { Promise.resolve(context.resume()).catch(() => {}); } catch {}
+      }
+      // This play() is intentionally synchronous here; muted autoplay is allowed to try on load,
+      // while a gesture call remains eligible for iOS Safari when muted autoplay is blocked.
+      const playing = audio.play();
+      Promise.resolve(playing).then(() => {
+        if (thisAttempt !== attempt) return;
+        started = true;
+        starting = false;
+        if (context) context.onstatechange = syncUi;
+        if (fromGesture) {
+          if (context) level(.9); else fadeElement(.9);
+          syncUi();
+          removeFirstInteractionListeners();
+        } else syncUi();
+      }, () => {
+        if (thisAttempt !== attempt) return;
+        starting = false;
+        if (fromGesture) keepAudioRetryable();
+        else if (!mutedPass) { starting = false; startAmbience(false, true); }
+        else showUnavailable();
+      }).catch(showUnavailable);
+    } catch {
+      if (thisAttempt !== attempt) return;
+      starting = false;
+      if (fromGesture) keepAudioRetryable();
+      else if (!mutedPass) startAmbience(false, true);
+      else showUnavailable();
+    }
+  }
+  function onFirstInteraction(event) {
+    if (event.target?.closest?.('#ambience-toggle')) ignoreNextToggle = true;
+    if (started) unmuteAndFade();
+    else startAmbience(true);
+  }
+  function wireFirstInteraction() {
+    interactionEvents.forEach(name => document.addEventListener(name, onFirstInteraction, { passive: name !== 'keydown', capture: true }));
+  }
+  if (reduced || new URLSearchParams(location.search).get('nogl') === '1') {
+    toggle.hidden = true;
+    status.hidden = true;
+    audio.muted = true;
+    try { audio.pause(); } catch {}
+    fail();
+    return;
+  }
+  toggle.addEventListener('click', () => {
+    if (ignoreNextToggle) { ignoreNextToggle = false; return; }
+    if (!started) { startAmbience(true); return; }
+    muted = !muted;
+    if (muted) { audio.muted = true; if (context) level(.3); else audio.volume = 0; syncUi(); return; }
+    unmuteAndFade();
+  });
+  wireFirstInteraction();
+  startAmbience();
+  // Leave a full rendering opportunity for the poster and opening copy.
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const runtime = document.createElement('script');
+    runtime.src = 'revoltz-assets/three.min.js';
+    const watchdog = setTimeout(() => {
+      window.__revoltzLoaderTimedOut = true;
+      if (window.__revoltzFallback) window.__revoltzFallback(new Error('Scene startup timed out'));
+      else fail();
+    }, 6500);
+    window.__revoltzLoaderTimeout = watchdog;
+    const loadFailed = () => { clearTimeout(watchdog); fail(); };
+    runtime.onerror = loadFailed;
+    runtime.onload = () => {
+      if (window.__revoltzLoaderTimedOut) return;
+      const scene = document.createElement('script');
+      scene.src = 'revoltz-assets/cinematic.js';
+      scene.onerror = loadFailed;
+      document.head.append(scene);
+    };
+    document.head.append(runtime);
+  }));
+})();
+</script>
+<script src="revoltz-assets/lenis.min.js"></script>
+<script>
+(() => {
+  const nav = document.getElementById('nav');
+  const targetIds = new Set(['top','what-we-do','gate','portfolio','faq','walkin','eternity','pathways','lessons']);
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const touch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+  const makeScroller = () => !motion.matches && !touch && window.Lenis ? new window.Lenis({autoRaf:false,anchors:true,duration:1.08,lerp:0,smoothWheel:true,syncTouch:false,touchMultiplier:1}) : null;
+  let scroller = makeScroller();
+  window.__revoltzLenisRaf = time => scroller?.raf(time);
+  motion.addEventListener('change', () => { scroller?.destroy(); scroller = makeScroller(); window.__revoltzLenisRaf = time => scroller?.raf(time); });
+  let ready = false, pending = location.hash, pendingBehavior = 'auto';
+  const measureHeader = () => {
+    const height = Math.ceil(nav?.getBoundingClientRect().height || 0);
+    document.documentElement.style.setProperty('--sticky-header-height', height + 'px');
+    return height;
+  };
+  const alignHash = (behavior) => {
+    const id = (location.hash || pending || '').slice(1);
+    if (!targetIds.has(id)) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    measureHeader();
+    const top = id === 'top' ? 0 : Math.max(0, target.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sticky-header-height')) || 0) - 8);
+    if (scroller) scroller.scrollTo(top, { immediate: behavior !== 'smooth', duration: 1.08 });
+    else scrollTo({ top, behavior: motion.matches ? 'auto' : behavior });
+  };
+  const settle = () => {
+    requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => {
+      ready = true;
+      alignHash(pendingBehavior);
+      pending = '';
+    }, 80)));
+  };
+  document.addEventListener('revoltz-rendered', settle, { once: true});
+  document.addEventListener('revoltz-static', settle, { once: true});
+  if (document.documentElement.classList.contains('no-webgl')) settle();
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href^="#"]');
+    if (!link) return;
+    const hash = link.getAttribute('href');
+    if (!targetIds.has(hash.slice(1))) return;
+    event.preventDefault();
+    pending = hash; pendingBehavior = ready ? 'smooth' : 'auto';
+    history.pushState(null, '', hash);
+    if (ready) alignHash('smooth');
+  });
+  addEventListener('hashchange', () => {
+    // Back and forward use the browser's restored position, without an old inertia target.
+    pending = location.hash; pendingBehavior = 'auto';
+    if (ready) requestAnimationFrame(() => { scroller?.reset(); if (pending) alignHash('auto'); });
+  }, { passive: true });
+  addEventListener('resize', () => { measureHeader(); }, { passive: true });
+  measureHeader();
+})();
+</script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const flow = document.querySelector('[data-dinetap-tools] .dinetap-flow');
+  const countTarget = document.querySelector('[data-dinetap-tools] [data-countup]');
+  const typeTarget = document.querySelector('[data-typewriter]');
+  let flowInView = false, vivusReady = false, vivusFailed = false, flowDone = false;
+  let countInView = false, countReady = false, countFailed = false, countDone = false;
+  let started = false;
 
-window.__revoltzFallback = fallback;
-if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 0);
-else addEventListener('DOMContentLoaded', boot);
+  const loadAsync = (src, integrity, done) => {
+    const script = document.createElement('script');
+    script.src = src; script.async = true; script.integrity = integrity; script.crossOrigin = 'anonymous';
+    script.onload = () => done(true);
+    script.onerror = () => done(false);
+    document.head.appendChild(script);
+  };
+  const staticType = () => { if (typeTarget) typeTarget.textContent = 'Front desk online'; };
+  const drawFlow = () => {
+    if (!flow || flowDone || !flowInView) return;
+    if (reduce.matches || vivusFailed) { flowDone = true; return; }
+    if (!vivusReady) return;
+    flowDone = true;
+    try { new Vivus(flow, {type:'oneByOne', duration:60, start:'autostart'}); }
+    catch { /* the inline SVG is already a complete fallback */ }
+  };
+  const finishCount = () => {
+    if (!countTarget || countDone || !countInView) return;
+    if (reduce.matches || countFailed) { countTarget.textContent = '0'; countDone = true; return; }
+    if (!countReady) return;
+    countDone = true;
+    const CountUpCtor = window.countUp?.CountUp || window.CountUp;
+    if (!CountUpCtor) { countTarget.textContent = '0'; return; }
+    try {
+      countTarget.textContent = '100';
+      const counter = new CountUpCtor(countTarget, 0, {startVal:100, duration:.9, useEasing:true});
+      if (counter.error) throw counter.error;
+      counter.start();
+    } catch { countTarget.textContent = '0'; }
+  };
+  const initTypewriter = () => {
+    if (!typeTarget || reduce.matches || !window.Typewriter) { staticType(); return; }
+    try {
+      typeTarget.textContent = '';
+      new window.Typewriter(typeTarget, {loop:false, delay:52}).typeString('Front desk online').start();
+    } catch { staticType(); }
+  };
+  const observe = () => {
+    if (!('IntersectionObserver' in window)) {
+      flowInView = countInView = true; drawFlow(); finishCount(); return;
+    }
+    if (flow) new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) { flowInView = true; drawFlow(); }
+    }, {rootMargin:'0px 0px -12% 0px', threshold:.2}).observe(flow);
+    if (countTarget) new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) { countInView = true; finishCount(); }
+    }, {rootMargin:'0px 0px -12% 0px', threshold:.45}).observe(countTarget);
+  };
+  const startEnhancements = () => {
+    if (started) return;
+    started = true;
+    observe();
+    if (reduce.matches) { staticType(); return; }
+    loadAsync('https://cdn.jsdelivr.net/npm/vivus@0.4.6/dist/vivus.min.js', 'sha384-H2/JUQ2ozWNVrMrubXyimhDIGYpdzhYNhsR90WosBU5Iq1GilD0bTJ0+5jgXW+zq', ok => { vivusReady = ok; vivusFailed = !ok; drawFlow(); });
+    loadAsync('https://cdn.jsdelivr.net/npm/countup.js@2.9.0/dist/countUp.umd.js', 'sha384-cZn+k4IHBZGsuT+b6toxynBSqLie8V/r2I1Zd6sKhpMw730McyK/W8zU4zOYEmb2', ok => { countReady = ok; countFailed = !ok; finishCount(); });
+    loadAsync('https://unpkg.com/typewriter-effect@3.3.0/dist/core.js', 'sha384-TFyJw8rxGwCfcx5JvDJt8yIBHHp0BkEAEA8cKUNJMX6we9f4SVz8em1APGzsYNbI', ok => { if (ok) initTypewriter(); else staticType(); });
+  };
+  document.addEventListener('revoltz-rendered', () => requestAnimationFrame(startEnhancements), {once:true});
+  document.addEventListener('revoltz-static', () => requestAnimationFrame(startEnhancements), {once:true});
+  if (document.documentElement.classList.contains('no-webgl')) requestAnimationFrame(startEnhancements);
 })();
 </script>
 </body>

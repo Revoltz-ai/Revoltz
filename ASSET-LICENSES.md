@@ -10,6 +10,7 @@ The repository-authored `assets/preview.jpg` and `assets/preview.webm` document 
 
 - Fragment Mono, Instrument Serif, Newsreader, Lexend, and Onest font software: SIL Open Font License 1.1. Copyright notices and the license text are in `FONT-LICENSES.md`.
 - Bundled Three.js runtime files: MIT License, with the upstream copyright and SPDX header retained in each file.
+- Locally bundled Lenis 1.3.28 scrolling runtime and stylesheet: MIT License, Copyright (c) 2024 darkroom.engineering. Full notice: `revoltz-assets/LENIS-LICENSE.txt`.
 
 The public sync explicitly removes the SF Pro font files used by the private source snapshot and uses the system-font fallback instead.
 

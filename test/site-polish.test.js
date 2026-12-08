@@ -24,10 +24,16 @@ test('form markup and wireContactForm remain byte-for-byte unchanged', () => {
 });
 
 test('hero copy, local Lenis assets, anchors and contact-floor staging are present', () => {
+  assert.match(html, /<title>Revoltz - QR menus, clinic booking, websites and AI tools<\/title>/);
+  assert.match(html, /QR menus for cafes\. Online booking for clinics\. Websites and AI tools for every business\./);
   assert.match(html, /Premium websites, DineTap, ClinicTap and AI automation for businesses\./);
   assert.match(html, /id="hero-tagline"/);
   assert.doesNotMatch(html, /<h1 id="opening-title">REVOLTZ<\/h1>/);
   assert.match(html, /id="ambience-toggle" aria-label="Toggle sound"/);
+  assert.match(scene, /uExp: \{ value: \.70 \}/);
+  assert.match(scene, /new THREE\.Fog\(0x071018, LOW \? 20 : 28, LOW \? 132 : 160\)/);
+  assert.match(scene, /new THREE\.HemisphereLight\(0x8aaeb9, 0x1c120f, \.68\)/);
+  assert.match(scene, /new THREE\.DirectionalLight\(0x91bbc4, 1\.18\)/);
   assert.doesNotMatch(html, /Sound on|Sound off|Tap for sound/);
   assert.match(html, /href="#portfolio"><span class="magnetic-inner">See our work/);
   assert.match(html, /04 \/ AI AUTOMATION/);
@@ -53,7 +59,7 @@ test('hero copy, local Lenis assets, anchors and contact-floor staging are prese
 });
 
 function audioHarness(audioPlay=()=>Promise.resolve()) {
-  const events = new Map(),calls = [],attrs = {};
+  const events = new Map(),listeners = new Map(),calls = [],attrs = {};
   const toggle = {hidden:true,setAttribute(key,value){attrs[key]=value;},addEventListener(name,handler){events.set('toggle:'+name,handler);}};
   const status = {hidden:true,textContent:''};
   const audio = {play(){calls.push('play');return audioPlay();},pause(){calls.push('pause');}};
@@ -65,12 +71,12 @@ function audioHarness(audioPlay=()=>Promise.resolve()) {
     close(){return Promise.resolve();}
   }
   const document = {getElementById(id){return id==='ambience-toggle'?toggle:id==='ambience-audio'?audio:status;},
-    addEventListener(name,handler){events.set(name,handler);},removeEventListener(name){events.delete(name);}};
+    addEventListener(name,handler,options){events.set(name,handler);listeners.set(name,options);},removeEventListener(name){events.delete(name);}};
   const code = scripts.find(script => script.includes('const AudioContextCtor'));
   assert.ok(code);
   vm.runInNewContext(code,{window:{AudioContext},document,matchMedia:()=>({matches:false}),
     URLSearchParams,location:{search:''},requestAnimationFrame(){},setTimeout(){},Event});
-  return {events,calls,attrs,toggle,status};
+  return {events,listeners,calls,attrs,toggle,status};
 }
 
 test('audio autoplay ladder and icon toggle reflect playback state', async () => {
@@ -79,6 +85,11 @@ test('audio autoplay ladder and icon toggle reflect playback state', async () =>
   assert.ok(h.calls.indexOf('resume') < h.calls.indexOf('play'));
   assert.ok(h.calls.includes('play'));
   assert.equal(h.attrs['aria-pressed'],'true');
+  for (const name of ['pointerdown','touchend','click','keydown']) assert.equal(h.listeners.get(name).capture,true);
+  h.events.get('touchend')({target:{closest(){return null;}}});
+  await tick();
+  assert.ok(h.calls.filter(call => call === 'play').length >= 2);
+  for (const name of ['pointerdown','touchend','click','keydown']) assert.equal(h.events.has(name),false);
   h.events.get('toggle:click')();
   assert.equal(h.attrs['aria-pressed'],'false');
   h.events.get('toggle:click')();

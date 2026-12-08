@@ -60,7 +60,7 @@ test('hero copy, local Lenis assets, anchors and contact-floor staging are prese
 
 function audioHarness(audioPlay=()=>Promise.resolve()) {
   const events = new Map(),listeners = new Map(),calls = [],attrs = {};
-  const toggle = {hidden:true,setAttribute(key,value){attrs[key]=value;},addEventListener(name,handler){events.set('toggle:'+name,handler);}};
+  const toggle = {hidden:false,setAttribute(key,value){attrs[key]=value;},addEventListener(name,handler){events.set('toggle:'+name,handler);}};
   const status = {hidden:true,textContent:''};
   const audio = {play(){calls.push('play');return audioPlay();},pause(){calls.push('pause');}};
   class AudioContext {
@@ -85,7 +85,10 @@ test('audio autoplay ladder and icon toggle reflect playback state', async () =>
   assert.ok(h.calls.indexOf('resume') < h.calls.indexOf('play'));
   assert.ok(h.calls.includes('play'));
   assert.equal(h.attrs['aria-pressed'],'true');
-  for (const name of ['pointerdown','touchend','click','keydown']) assert.equal(h.listeners.get(name).capture,true);
+  for (const name of ['pointerdown','touchend','click','keydown']) {
+    assert.equal(h.listeners.get(name).capture,true);
+    assert.notEqual(h.listeners.get(name).once,true);
+  }
   h.events.get('touchend')({target:{closest(){return null;}}});
   await tick();
   assert.ok(h.calls.filter(call => call === 'play').length >= 2);
@@ -98,13 +101,17 @@ test('audio autoplay ladder and icon toggle reflect playback state', async () =>
   assert.equal(h.attrs['aria-pressed'],'true');
 });
 
-test('audio play failure hides the control without an unhandled error', async () => {
+test('audio play failure keeps first-interaction listeners retryable', async () => {
   const h=audioHarness(()=>Promise.reject(Error('audio unavailable')));
   await tick();
   h.events.get('toggle:click')();
   await tick();
-  assert.equal(h.toggle.hidden,true);
+  assert.equal(h.toggle.hidden,false);
   assert.equal(h.status.textContent,'');
+  assert.ok(h.events.has('pointerdown'));
+  h.events.get('pointerdown')({target:{closest(){return null;}}});
+  await tick();
+  assert.ok(h.events.has('pointerdown'));
 });
 
 test('hash navigation uses Lenis, while browser history resets inertia', () => {

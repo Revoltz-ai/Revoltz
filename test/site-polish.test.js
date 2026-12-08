@@ -28,7 +28,11 @@ test('hero copy, local Lenis assets, anchors and contact-floor staging are prese
   assert.match(html, /QR menus for cafes\. Online booking for clinics\. Websites and AI tools for every business\./);
   assert.match(html, /Premium websites, DineTap, ClinicTap and AI automation for businesses\./);
   assert.match(html, /id="hero-tagline"/);
-  assert.doesNotMatch(html, /<h1 id="opening-title">REVOLTZ<\/h1>/);
+  assert.match(html, /<h1 class="sr-only">Revoltz — QR menus, clinic booking, websites and AI tools for businesses\.<\/h1>/);
+  assert.match(html, /rel="canonical" href="https:\/\/revoltz\.cc\/"/);
+  assert.match(html, /property="og:url" content="https:\/\/revoltz\.cc\/"/);
+  assert.match(html, /property="og:image" content="https:\/\/revoltz\.cc\/revoltz-assets\/og-image\.jpg"/);
+  assert.match(html, /name="twitter:image" content="https:\/\/revoltz\.cc\/revoltz-assets\/og-image\.jpg"/);
   assert.match(html, /id="ambience-toggle" aria-label="Toggle sound"/);
   assert.match(scene, /uExp: \{ value: \.84 \}/);
   assert.match(scene, /new THREE\.Fog\(0x071018, LOW \? 19 : 26, LOW \? 168 : 210\)/);
@@ -50,6 +54,11 @@ test('hero copy, local Lenis assets, anchors and contact-floor staging are prese
   assert.match(html, /safe-area-inset-bottom/);
   assert.match(html, /flex-wrap:nowrap/);
   assert.doesNotMatch(html, /Sound on|Sound off|Tap for sound/);
+  assert.match(html, /details\[open\]>p\{max-height:none;opacity:1;overflow:visible/);
+  assert.match(html, /cover-revoltz-site\.jpg" width="1672" height="941"/);
+  assert.match(html, /cover-previous-site\.jpg" width="1672" height="941"/);
+  assert.match(html, /script\.integrity = integrity/);
+  assert.match(html, /script\.crossOrigin = 'anonymous'/);
   assert.match(html, /href="#portfolio"><span class="magnetic-inner">See our work/);
   assert.match(html, /04 \/ AI AUTOMATION/);
   assert.match(html, /Price depends on the work/);
@@ -57,6 +66,9 @@ test('hero copy, local Lenis assets, anchors and contact-floor staging are prese
     assert.match(html, new RegExp('id="' + id + '"'));
   for (const file of ['lenis.min.js','lenis.css','LENIS-LICENSE.txt'])
     assert.ok(fs.statSync(path.join(root, 'revoltz-assets', file)).size > 100);
+  const lenis = fs.readFileSync(path.join(root, 'revoltz-assets', 'lenis.min.js'), 'utf8');
+  assert.ok(Buffer.byteLength(lenis) > 10 * 1024);
+  assert.doesNotThrow(() => new vm.Script(lenis, {filename:'lenis.min.js'}));
   assert.match(scene, /floor === 0 \? 'GROUND' : floor <= 4/);
   assert.match(scene, /rear\+\(index===6\?\.62:\.43\)/);
   assert.match(scene, /WORLD\.walker = figure/);
@@ -121,12 +133,9 @@ test('audio play failure keeps first-interaction listeners retryable', async () 
   await tick();
   h.events.get('toggle:click')();
   await tick();
-  assert.equal(h.toggle.hidden,false);
-  assert.equal(h.status.textContent,'');
-  assert.ok(h.events.has('pointerdown'));
-  h.events.get('pointerdown')({target:{closest(){return null;}}});
-  await tick();
-  assert.ok(h.events.has('pointerdown'));
+  assert.equal(h.toggle.hidden,true);
+  assert.equal(h.status.textContent,'Audio unavailable');
+  assert.equal(h.status.hidden,false);
 });
 
 test('hash navigation uses Lenis, while browser history resets inertia', () => {

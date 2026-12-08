@@ -89,7 +89,8 @@ function audioHarness(audioPlay=()=>Promise.resolve()) {
   const events = new Map(),listeners = new Map(),calls = [],attrs = {};
   const toggle = {hidden:false,setAttribute(key,value){attrs[key]=value;},addEventListener(name,handler){events.set('toggle:'+name,handler);}};
   const status = {hidden:true,textContent:''};
-  const audio = {play(){calls.push('play');return audioPlay();},pause(){calls.push('pause');}};
+  const audioEvents = new Map();
+  const audio = {error:null,addEventListener(name,handler){audioEvents.set(name,handler);},play(){calls.push('play');return audioPlay();},pause(){calls.push('pause');}};
   class AudioContext {
     state='suspended';currentTime=0;destination={};
     resume(){calls.push('resume');this.state='running';return Promise.resolve();}
@@ -103,7 +104,7 @@ function audioHarness(audioPlay=()=>Promise.resolve()) {
   assert.ok(code);
   vm.runInNewContext(code,{window:{AudioContext},document,matchMedia:()=>({matches:false}),
     URLSearchParams,location:{search:''},requestAnimationFrame(){},setTimeout(){},Event});
-  return {events,listeners,calls,attrs,toggle,status};
+  return {events,listeners,calls,attrs,toggle,status,audioEvents};
 }
 
 test('audio autoplay ladder and icon toggle reflect playback state', async () => {
@@ -128,7 +129,7 @@ test('audio autoplay ladder and icon toggle reflect playback state', async () =>
   assert.equal(h.attrs['aria-pressed'],'true');
 });
 
-test('audio play failure keeps first-interaction listeners retryable', async () => {
+test('audio source failure shows unavailable', async () => {
   const h=audioHarness(()=>Promise.reject(Error('audio unavailable')));
   await tick();
   h.events.get('toggle:click')();
@@ -136,6 +137,25 @@ test('audio play failure keeps first-interaction listeners retryable', async () 
   assert.equal(h.toggle.hidden,true);
   assert.equal(h.status.textContent,'Audio unavailable');
   assert.equal(h.status.hidden,false);
+});
+
+test('autoplay policy rejection stays playable until a gesture', async () => {
+  let plays=0;
+  const h=audioHarness(() => {
+    plays += 1;
+    return plays < 3 ? Promise.reject(Object.assign(new Error('autoplay blocked'), {name:'NotAllowedError'})) : Promise.resolve();
+  });
+  await tick();
+  await tick();
+  assert.equal(plays,2);
+  assert.equal(h.toggle.hidden,false);
+  assert.equal(h.status.hidden,true);
+  assert.equal(h.status.textContent,'');
+  h.events.get('toggle:click')();
+  await tick();
+  assert.equal(plays,3);
+  assert.equal(h.toggle.hidden,false);
+  assert.equal(h.attrs['aria-pressed'],'true');
 });
 
 test('hash navigation uses Lenis, while browser history resets inertia', () => {

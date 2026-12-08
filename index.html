@@ -1533,7 +1533,7 @@ const AUDIT_API_BASE_URL = "https://revoltz-agencyos.onrender.com";
   const status = document.getElementById('ambience-status');
   const audio = document.getElementById('ambience-audio');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let context, gain, mediaSource, started = false, starting = false, muted = true, stopped = false, attempt = 0;
+  let context, gain, mediaSource, started = false, starting = false, muted = true, stopped = false, attempt = 0, audioLoadFailed = false;
   let ignoreNextToggle = false;
   const interactionEvents = ['pointerdown', 'touchend', 'click', 'keydown'];
   function syncUi() {
@@ -1574,6 +1574,14 @@ const AUDIT_API_BASE_URL = "https://revoltz-agencyos.onrender.com";
     audio.muted = true;
     if (context && gain) gain.gain.value = 0;
     syncUi();
+  }
+  function handlePlayFailure(error, fromGesture, mutedPass, thisAttempt) {
+    if (thisAttempt !== attempt) return;
+    starting = false;
+    const policyBlocked = error?.name === 'NotAllowedError' || error?.name === 'AbortError';
+    if (!policyBlocked || audioLoadFailed || audio.error) { showUnavailable(); return; }
+    if (fromGesture || mutedPass) keepAudioRetryable();
+    else startAmbience(false, true);
   }
   function removeFirstInteractionListeners() {
     interactionEvents.forEach(name => document.removeEventListener(name, onFirstInteraction, true));
@@ -1632,27 +1640,21 @@ const AUDIT_API_BASE_URL = "https://revoltz-agencyos.onrender.com";
       const playing = audio.play();
       Promise.resolve(playing).then(() => {
         if (thisAttempt !== attempt) return;
-        started = true;
-        starting = false;
-        if (context) context.onstatechange = syncUi;
-        if (fromGesture) {
-          if (context) level(.9); else fadeElement(.9);
-          syncUi();
-          removeFirstInteractionListeners();
-        } else syncUi();
-      }, () => {
-        if (thisAttempt !== attempt) return;
-        starting = false;
-        if (fromGesture) keepAudioRetryable();
-        else if (!mutedPass) { starting = false; startAmbience(false, true); }
-        else showUnavailable();
-      }).catch(showUnavailable);
-    } catch {
-      if (thisAttempt !== attempt) return;
-      starting = false;
-      if (fromGesture) keepAudioRetryable();
-      else if (!mutedPass) startAmbience(false, true);
-      else showUnavailable();
+        try {
+          started = true;
+          starting = false;
+          if (context) context.onstatechange = syncUi;
+          if (fromGesture) {
+            if (context) level(.9); else fadeElement(.9);
+            syncUi();
+            removeFirstInteractionListeners();
+          } else syncUi();
+        } catch (error) {
+          handlePlayFailure(error, fromGesture, mutedPass, thisAttempt);
+        }
+      }, error => handlePlayFailure(error, fromGesture, mutedPass, thisAttempt));
+    } catch (error) {
+      handlePlayFailure(error, fromGesture, mutedPass, thisAttempt);
     }
   }
   function onFirstInteraction(event) {
@@ -1671,6 +1673,7 @@ const AUDIT_API_BASE_URL = "https://revoltz-agencyos.onrender.com";
     fail();
     return;
   }
+  audio.addEventListener('error', () => { audioLoadFailed = true; showUnavailable(); }, { once: true });
   toggle.addEventListener('click', () => {
     if (ignoreNextToggle) { ignoreNextToggle = false; return; }
     if (!started) { startAmbience(true); return; }

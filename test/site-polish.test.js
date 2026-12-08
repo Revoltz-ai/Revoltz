@@ -25,6 +25,10 @@ test('form markup and wireContactForm remain byte-for-byte unchanged', () => {
 
 test('hero copy, local Lenis assets, anchors and contact-floor staging are present', () => {
   assert.match(html, /Premium websites, DineTap, ClinicTap and AI automation for businesses\./);
+  assert.match(html, /id="hero-tagline"/);
+  assert.doesNotMatch(html, /<h1 id="opening-title">REVOLTZ<\/h1>/);
+  assert.match(html, /id="ambience-toggle" aria-label="Toggle sound"/);
+  assert.doesNotMatch(html, /Sound on|Sound off|Tap for sound/);
   assert.match(html, /href="#portfolio"><span class="magnetic-inner">See our work/);
   assert.match(html, /04 \/ AI AUTOMATION/);
   assert.match(html, /Price depends on the work/);
@@ -69,31 +73,27 @@ function audioHarness(audioPlay=()=>Promise.resolve()) {
   return {events,calls,attrs,toggle,status};
 }
 
-test('toggle tap starts native audio in the gesture and mute reflects playback', async () => {
+test('audio autoplay ladder and icon toggle reflect playback state', async () => {
   const h=audioHarness();
-  await tick();
-  h.events.get('toggle:click')();
   await tick();
   assert.ok(h.calls.indexOf('resume') < h.calls.indexOf('play'));
   assert.ok(h.calls.includes('play'));
-  assert.ok(h.calls.includes('gain:0.46'));
-  assert.equal(h.status.textContent,'Sound on');
   assert.equal(h.attrs['aria-pressed'],'true');
   h.events.get('toggle:click')();
-  assert.equal(h.status.textContent,'Sound off');
   assert.equal(h.attrs['aria-pressed'],'false');
   h.events.get('toggle:click')();
   await tick();
-  assert.equal(h.status.textContent,'Sound on');
+  assert.ok(h.calls.includes('gain:0.46'));
+  assert.equal(h.attrs['aria-pressed'],'true');
 });
 
-test('audio play failure has a visible fallback without an unhandled error', async () => {
+test('audio play failure hides the control without an unhandled error', async () => {
   const h=audioHarness(()=>Promise.reject(Error('audio unavailable')));
   await tick();
   h.events.get('toggle:click')();
   await tick();
   assert.equal(h.toggle.hidden,true);
-  assert.equal(h.status.textContent,'audio unavailable');
+  assert.equal(h.status.textContent,'');
 });
 
 test('hash navigation uses Lenis, while browser history resets inertia', () => {

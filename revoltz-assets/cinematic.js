@@ -776,7 +776,7 @@ function splitHeadingWords() {
 
 let heroSplit = null;
 function loadHeroHeadlineSplit() {
-  const headline = $('#opening-title');
+  const headline = $('#hero-tagline');
   if (REDUCE || !headline || !headline.textContent.trim()) return;
   const phrase = headline.textContent.replace(/\s+/g, ' ').trim();
   headline.setAttribute('aria-label', phrase);
